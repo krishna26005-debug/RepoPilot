@@ -18,13 +18,13 @@ What was actually executed, and what was not. Development host: Windows 11, Pyth
 | 10 | No benchmark leakage | leakage tests over all 16 synthetic cases and the SWE-bench case loader; API never serves labels | passed |
 | 11 | Public demo image | `docker build` then run with `--read-only --cap-drop ALL` | Health 200, non-root, `REPOPILOT_MODE=public`. All 5 pages render, including when opened by direct URL; public badge shown; no execution controls. |
 | 12 | Dashboard visual check | `python scripts/capture_screenshots.py` (Playwright) | All pages inspected at 1440 px and 420 px; fails on in-page app errors or a missing app shell |
-| 13 | Secret scan before publishing | grep for token shapes, `.env` files, personal paths | Only fake test tokens (in redaction tests). No `.env` files. |
+| 13 | Public deployment | https://repopilot-demo.streamlit.app/ opened in a browser (Playwright), every page by direct link | All 5 pages render; "Public demo · read-only" badge; no run controls; 0 app errors |
+| 14 | Secret scan before publishing | grep for token shapes, `.env` files, personal paths | Only fake test tokens (in redaction tests). No `.env` files. |
 
 ## Not verified (and why)
 
 | Item | Status |
 |---|---|
-| Public deployment / URL | **Not deployed.** Steps are in `docs/DEPLOYMENT.md`. |
 | LLM agent with a real model | **Not run.** No model credentials were available. Tested only with a scripted test double. No LLM numbers exist. |
 | Anthropic / OpenAI-compatible providers against live endpoints | Not run (see above). |
 | Repair on real repositories | Not evaluated. Retrieval was evaluated on 36 SWE-bench Lite issues; no patches were generated or graded there. |

@@ -1,6 +1,6 @@
 # Deployment
 
-**Status: not deployed.** No public URL exists yet. Publishing needs a GitHub account and a hosting account, and those steps must be done by the repository owner. Everything below the line "verified locally" was run on the development machine. The hosting steps were not.
+**Status: deployed** on Streamlit Community Cloud at https://repopilot-demo.streamlit.app/ (public read-only mode, Python 3.11, secret `REPOPILOT_MODE = "public"`). Checked on 2026-12-04: all 5 pages load by direct link with the "Public demo · read-only" badge, no execution controls and no app errors. The first deploy started without the secret and ran in local mode (no Docker there, so runs could not execute, but run controls were visible). Setting the secret and rebooting fixed it, so always check the badge after a deploy.
 
 ## What gets deployed
 

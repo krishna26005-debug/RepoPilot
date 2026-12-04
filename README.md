@@ -1,5 +1,9 @@
 # RepoPilot: evidence-driven repository investigation & patch review
 
+[![CI](https://github.com/krishna26005-debug/RepoPilot/actions/workflows/ci.yml/badge.svg)](https://github.com/krishna26005-debug/RepoPilot/actions/workflows/ci.yml)
+
+**Live demo (read-only): https://repopilot-demo.streamlit.app/** It replays recorded runs that were executed in the Docker sandbox; nothing executes on the demo server. On the free tier the app may be asleep: click "Yes, get this app back up" and wait about 30 seconds.
+
 RepoPilot takes a **Python repository and a bug report**. It:
 - finds the files and functions most likely responsible, and says **why** each one ranks where it does
 - **reproduces the bug in an isolated container**
@@ -108,7 +112,7 @@ $env:REPOPILOT_PROVIDER="openai_compatible"; $env:REPOPILOT_MODEL="qwen2.5-coder
 
 ## Tech stack
 
-Python 3.11 · FastAPI · Pydantic v2 · SQLAlchemy/SQLite (FTS5) · `ast` · Docker · pytest · Streamlit · Plotly · GitHub Actions (configured, not yet run).
+Python 3.11 · FastAPI · Pydantic v2 · SQLAlchemy/SQLite (FTS5) · `ast` · Docker · pytest · Streamlit · Plotly · GitHub Actions CI.
 
 ## Documentation
 
@@ -127,7 +131,7 @@ Python 3.11 · FastAPI · Pydantic v2 · SQLAlchemy/SQLite (FTS5) · `ast` · Do
 - The offline repair strategy can only fix single operator or constant bugs. Most real bugs need new code.
 - No LLM results: the agent path is tested only with a scripted test double.
 - Docker shares the host kernel. Tests needing network or extra packages cannot run in the sandbox.
-- Not deployed yet, no GitHub/PR integration, and CI has not run. See [DEPLOYMENT](docs/DEPLOYMENT.md).
+- No GitHub/PR integration. The public demo is read-only and replays recorded runs; live execution needs a local install with Docker.
 - Passing tests is evidence, not proof of correctness. That is why every run ends at human review.
 
 ## License
