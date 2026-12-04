@@ -37,7 +37,7 @@ Measured on **10 held-out cases** of a **synthetic benchmark written for this pr
 
 Real issues are much harder than the synthetic ones. RepoPilot was worse than the baseline on 10 of 36 issues, mostly when the issue describes a symptom far from the fixed helper. See [FAILURE_ANALYSIS](reports/FAILURE_ANALYSIS.md).
 
-![Real-world retrieval](reports/screenshots/real_world.png)
+![Real-world retrieval](reports/screenshots/real_world_summary.png)
 
 ## What it does
 

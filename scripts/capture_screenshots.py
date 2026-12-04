@@ -15,10 +15,31 @@ PAGES = [("overview", ""), ("investigate", "investigate"), ("benchmark", "benchm
 APP_ERROR = "[data-testid='stException'], [data-testid='stAlertContentError']"
 
 
+MIN_PAGE_CHARS = 400  # a rendered page has far more text than this; less means it was captured mid-load
+
+
+def main_text_len(page) -> int:
+    return page.evaluate("() => { const m = document.querySelector('[data-testid=\"stMain\"]'); "
+                         "return m ? m.innerText.length : 0; }")
+
+
 def wait_ready(page, width=1440):
     page.wait_for_selector("[data-testid='stApp']", timeout=60_000)
-    page.wait_for_function("() => !document.querySelector('[data-testid=\"stStatusWidget\"]')", timeout=60_000)
-    page.wait_for_timeout(2500)
+    # The status widget is absent both before a script run starts and after it ends, so it alone is not enough:
+    # wait until the page has real content and its text and height stop changing.
+    page.wait_for_function(f"() => {{ const m = document.querySelector('[data-testid=\"stMain\"]'); "
+                           f"return m && m.innerText.length > {MIN_PAGE_CHARS}; }}", timeout=120_000)
+    last, stable = None, 0
+    for _ in range(120):
+        page.wait_for_timeout(500)
+        busy = page.locator("[data-testid='stStatusWidget']").count()
+        sig = page.evaluate("() => { const m = document.querySelector('[data-testid=\"stMain\"]'); "
+                            "return m.innerText.length + ':' + m.scrollHeight; }")
+        stable = stable + 1 if (sig == last and not busy) else 0
+        last = sig
+        if stable >= 6:  # unchanged for 3 s
+            break
+    page.wait_for_timeout(1000)  # let charts finish their entry animation
     # Streamlit scrolls an inner container, so grow the viewport to the content height for a full capture.
     h = page.evaluate("() => { const m = document.querySelector('[data-testid=\"stMain\"]'); "
                       "return m ? m.scrollHeight : document.body.scrollHeight; }")
@@ -47,8 +68,17 @@ def main():
             # a deep link must still run app.py (theme, sidebar, mode badge), not the page file on its own
             if "RepoPilot" not in page.inner_text("[data-testid='stSidebar']"):
                 errors.append(f"{name}: app shell (sidebar) missing on deep link")
+            if main_text_len(page) < MIN_PAGE_CHARS:
+                errors.append(f"{name}: page content missing (captured before it rendered)")
             page.screenshot(path=str(out / f"{name}.png"), full_page=True)
             print("saved", out / f"{name}.png")
+            if name == "real_world":  # README-sized summary: header, KPIs and both charts
+                box = page.evaluate("() => { const e = [...document.querySelectorAll('.rp-section')].find("
+                                    "x => x.innerText.startsWith('By project')); return e ? e.getBoundingClientRect().top : 0; }")
+                if box:
+                    page.screenshot(path=str(out / "real_world_summary.png"),
+                                    clip={"x": 0, "y": 0, "width": args.width, "height": int(box) - 10})
+                    print("saved", out / "real_world_summary.png")
         # run view tabs on the investigation page
         page.goto(f"{args.url}/investigate")
         wait_ready(page)
@@ -69,6 +99,8 @@ def main():
         print("saved", out / "overview_mobile.png")
         browser.close()
         print("page errors:", errors or "none")
+        if errors:
+            raise SystemExit(1)
 
 
 if __name__ == "__main__":
