@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "case_id": "TB-003",
+  "repository": "taskboard",
+  "title": "Creating a task with a string priority returns 500",
+  "body": "`POST /tasks` with body `{\"title\": \"Deploy\", \"priority\": \"high\"}` crashes with\n`TypeError: '<=' not supported between instances of 'int' and 'str'`. Invalid input should\nproduce a 422 validation error listing the problem, like other invalid fields do.\n",
+  "reproduction_steps": [
+    "create_task(store, {'title': 'Deploy', 'priority': 'high'})",
+    "Observe TypeError"
+  ],
+  "expected_behavior": "Non-integer priorities produce a 422 with a validation message.",
+  "has_reproduction_test": true
+}

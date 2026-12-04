@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "case_id": "IK-002",
+  "split": "test",
+  "category": "broken_calculation",
+  "difficulty": "medium",
+  "expected_outcome": "patch",
+  "relevant_files": [
+    "invoicekit/totals.py"
+  ],
+  "relevant_symbols": [
+    "invoice_total"
+  ],
+  "bug_injection": [
+    {
+      "path": "invoicekit/totals.py",
+      "find": "    discounted = base * (Decimal(\"1\") - code_discount_rate(invoice.discount_code))\n    tax = tax_for(discounted, invoice.region)\n    return round_money(discounted + tax)",
+      "replace": "    discounted = base * (Decimal(\"1\") - code_discount_rate(invoice.discount_code))\n    tax = tax_for(base, invoice.region)\n    return round_money(discounted + tax)"
+    }
+  ],
+  "provenance": "Synthetic. Authored for RepoPilot on 2026-12-04 (AI-assisted, by the project author). Not a real-world issue.",
+  "limitations": "Small synthetic repository; bug injected by text replacement; authored by the same person who built the system."
+}

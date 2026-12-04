@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "case_id": "IK-002",
+  "repository": "invoicekit",
+  "title": "Tax is charged on the pre-discount subtotal",
+  "body": "With discount code WELCOME10 on a $100.00 US order, `invoice_total` returns $97.00. Tax\nshould be charged on the discounted amount: $90.00 + 7% = $96.30. The breakdown shown on\nthe rendered invoice already says $96.30, so the two disagree.\n",
+  "reproduction_steps": [
+    "Invoice('Acme', [LineItem('A1', 'Widget', '100.00', 1)], discount_code='WELCOME10')",
+    "invoice_total(inv)",
+    "Observe 97.00, expected 96.30"
+  ],
+  "expected_behavior": "invoice_total applies tax after the discount code, consistent with breakdown().",
+  "has_reproduction_test": true
+}

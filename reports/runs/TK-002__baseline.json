@@ -1,0 +1,1111 @@
+{
+ "schema_version": 1,
+ "run_id": "run-20261204141739-ef1f7a",
+ "created_at": "2026-12-04T14:17:39.526+00:00",
+ "finished_at": "2026-12-04T14:17:43.271+00:00",
+ "execution_mode": "offline_deterministic",
+ "recorded": true,
+ "case_id": "TK-002",
+ "source": "benchmark",
+ "issue": {
+  "case_id": "TK-002",
+  "title": "truncate() shortens text that already fits",
+  "body": "`truncate(\"hello\", 5)` returns `\"he...\"` even though \"hello\" is exactly 5 characters and\nfits within the limit. Text whose length equals the limit should be returned unchanged.\n",
+  "reproduction_steps": [
+   "truncate('hello', 5)",
+   "Observe 'he...'"
+  ],
+  "expected_behavior": "Text with len(text) == limit is returned unchanged.",
+  "reproduction_test": "from textkit.truncate import truncate\n\n\ndef test_exact_length_unchanged():\n    assert truncate(\"hello\", 5) == \"hello\"\n"
+ },
+ "strategy": {
+  "name": "template_search",
+  "label": "Template-based search repair (deterministic, no LLM)",
+  "uses_model": false,
+  "operators": [
+   "cmp",
+   "bool",
+   "arith",
+   "const",
+   "not"
+  ],
+  "top_k_files": 3
+ },
+ "retriever": "keyword_baseline",
+ "status": "awaiting_review",
+ "status_history": [
+  {
+   "status": "created",
+   "at": "2026-12-04T14:17:39.526+00:00"
+  },
+  {
+   "status": "preparing",
+   "at": "2026-12-04T14:17:39.526+00:00",
+   "detail": ""
+  },
+  {
+   "status": "retrieving",
+   "at": "2026-12-04T14:17:39.660+00:00",
+   "detail": ""
+  },
+  {
+   "status": "planning",
+   "at": "2026-12-04T14:17:39.684+00:00",
+   "detail": ""
+  },
+  {
+   "status": "reproducing",
+   "at": "2026-12-04T14:17:39.686+00:00",
+   "detail": ""
+  },
+  {
+   "status": "patching",
+   "at": "2026-12-04T14:17:40.132+00:00",
+   "detail": ""
+  },
+  {
+   "status": "validating",
+   "at": "2026-12-04T14:17:42.613+00:00",
+   "detail": ""
+  },
+  {
+   "status": "testing",
+   "at": "2026-12-04T14:17:42.652+00:00",
+   "detail": ""
+  },
+  {
+   "status": "awaiting_review",
+   "at": "2026-12-04T14:17:43.271+00:00",
+   "detail": "all allow-listed tests passed in the sandbox"
+  }
+ ],
+ "outcome": "patch_ready_for_review",
+ "outcome_detail": "Patch applied in the isolated workspace; reproduction and regression tests passed in the sandbox. Awaiting human review.",
+ "repository": {
+  "name": "textkit",
+  "kind": "sample",
+  "base_commit": "1db32d3075b92297afee8ba58a7736e29f7f2cb6",
+  "files_total": 12,
+  "files_included": 12,
+  "files_excluded": 0,
+  "excluded_examples": []
+ },
+ "workspace": {
+  "run_id": "run-20261204141739-ef1f7a",
+  "path_name": "run-20261204141739-ef1f7a",
+  "base_commit": "1db32d3075b92297afee8ba58a7736e29f7f2cb6",
+  "created_at": "2026-12-04T14:17:39.660743+00:00",
+  "state": "active",
+  "isolation": "git worktree (file isolation only)"
+ },
+ "index": {
+  "files_indexed": 12,
+  "python_modules": 11,
+  "test_modules": 5,
+  "symbols": 23,
+  "classes": 0,
+  "functions": 23,
+  "methods": 0,
+  "chunks": 35,
+  "parse_errors": [],
+  "test_links": 5,
+  "skipped": 0,
+  "build_seconds": 0.0205
+ },
+ "retrieval": {
+  "retriever": "keyword_baseline",
+  "files": [
+   {
+    "path": "textkit/stats.py",
+    "score": 25.0,
+    "rank": 1,
+    "reasons": [
+     "25 keyword hits (text, len, def, length, import, characters)"
+    ]
+   },
+   {
+    "path": "textkit/truncate.py",
+    "score": 19.0,
+    "rank": 2,
+    "reasons": [
+     "19 keyword hits (limit, text, len, truncate, characters, length)"
+    ]
+   },
+   {
+    "path": "textkit/slugify.py",
+    "score": 12.0,
+    "rank": 3,
+    "reasons": [
+     "12 keyword hits (len, length, text, import, def)"
+    ]
+   },
+   {
+    "path": "textkit/csvtools.py",
+    "score": 11.0,
+    "rank": 4,
+    "reasons": [
+     "11 keyword hits (limit, text, len, def, import)"
+    ]
+   },
+   {
+    "path": "textkit/wrap.py",
+    "score": 8.0,
+    "rank": 5,
+    "reasons": [
+     "8 keyword hits (text, len, characters, import, def)"
+    ]
+   },
+   {
+    "path": "textkit/__init__.py",
+    "score": 3.0,
+    "rank": 6,
+    "reasons": [
+     "3 keyword hits (text, textkit)"
+    ]
+   }
+  ],
+  "symbols": [],
+  "tests": [
+   {
+    "path": "tests/test_stats.py",
+    "score": 15.0,
+    "rank": 1,
+    "reasons": [
+     "15 keyword hits (length, len, def, assert, text, textkit)"
+    ]
+   },
+   {
+    "path": "tests/test_truncate.py",
+    "score": 15.0,
+    "rank": 2,
+    "reasons": [
+     "15 keyword hits (truncate, hello, def, assert, text, unchanged)"
+    ]
+   },
+   {
+    "path": "tests/test_slugify.py",
+    "score": 14.0,
+    "rank": 3,
+    "reasons": [
+     "14 keyword hits (def, assert, hello, len, text, length)"
+    ]
+   },
+   {
+    "path": "tests/test_wrap.py",
+    "score": 13.0,
+    "rank": 4,
+    "reasons": [
+     "13 keyword hits (text, def, hello, import, assert, textkit)"
+    ]
+   },
+   {
+    "path": "tests/test_csvtools.py",
+    "score": 9.0,
+    "rank": 5,
+    "reasons": [
+     "9 keyword hits (def, assert, text, textkit, import)"
+    ]
+   }
+  ],
+  "context": [
+   {
+    "path": "textkit/stats.py",
+    "start_line": 1,
+    "end_line": 31,
+    "label": "whole file (truncated to budget)",
+    "text": "   1 | \"\"\"Reading statistics.\"\"\"\n   2 | \n   3 | import math\n   4 | import re\n   5 | \n   6 | _WORD = re.compile(r\"[A-Za-z0-9']+\")\n   7 | \n   8 | \n   9 | def words(text: str):\n  10 |     return _WORD.findall(text)\n  11 | \n  12 | \n  13 | def word_count(text: str) -> int:\n  14 |     return len(words(text))\n  15 | \n  16 | \n  17 | def average_word_length(text: str) -> float:\n  18 |     \"\"\"Mean word length in characters; 0.0 for text without words.\"\"\"\n  19 |     ws = words(text)\n  20 |     if not ws:\n  21 |         return 0.0\n  22 |     return sum(len(w) for w in ws) / len(ws)\n  23 | \n  24 | \n  25 | def reading_time_minutes(text: str, wpm: int = 200) -> int:\n  26 |     \"\"\"Whole minutes needed to read the text, rounded up (0 for empty text).\"\"\"\n  27 |     if wpm <= 0:\n  28 |         raise ValueError(\"wpm must be positive\")\n  29 |     count = word_count(text)\n  30 |     return math.ceil(count / wpm)\n  31 | "
+   },
+   {
+    "path": "textkit/truncate.py",
+    "start_line": 1,
+    "end_line": 11,
+    "label": "whole file (truncated to budget)",
+    "text": "   1 | \"\"\"Truncation helpers.\"\"\"\n   2 | \n   3 | \n   4 | def truncate(text: str, limit: int, suffix: str = \"...\") -> str:\n   5 |     \"\"\"Shorten text so the result (including suffix) is at most `limit` characters.\"\"\"\n   6 |     if limit < len(suffix):\n   7 |         raise ValueError(\"limit must be at least the suffix length\")\n   8 |     if len(text) < limit:\n   9 |         return text\n  10 |     return text[: limit - len(suffix)].rstrip() + suffix\n  11 | "
+   },
+   {
+    "path": "textkit/slugify.py",
+    "start_line": 1,
+    "end_line": 16,
+    "label": "whole file (truncated to budget)",
+    "text": "   1 | \"\"\"URL slug generation.\"\"\"\n   2 | \n   3 | import re\n   4 | import unicodedata\n   5 | \n   6 | _NON_ALNUM = re.compile(r\"[^a-z0-9]+\")\n   7 | \n   8 | \n   9 | def slugify(text: str, max_length: int = 50) -> str:\n  10 |     \"\"\"Lowercase ASCII slug with single hyphens between words.\"\"\"\n  11 |     normalized = unicodedata.normalize(\"NFKD\", text).encode(\"ascii\", \"ignore\").decode(\"ascii\")\n  12 |     slug = _NON_ALNUM.sub(\"-\", normalized.lower()).strip(\"-\")\n  13 |     if len(slug) > max_length:\n  14 |         slug = slug[:max_length].rstrip(\"-\")\n  15 |     return slug\n  16 | "
+   }
+  ],
+  "query_terms": [
+   "truncate",
+   "shortens",
+   "text",
+   "already",
+   "fits",
+   "hello",
+   "though",
+   "exactly",
+   "characters",
+   "within",
+   "limit",
+   "whose",
+   "length",
+   "equals",
+   "unchanged",
+   "observe",
+   "len",
+   "textkit",
+   "import",
+   "def",
+   "test_exact_length_unchanged",
+   "assert"
+  ],
+  "seconds": 0.00042480003321543336,
+  "context_chars": 1947,
+  "approx_tokens": 486,
+  "approx_tokens_method": "characters/4 heuristic (no tokenizer)"
+ },
+ "plan": {
+  "generated_by": "deterministic template (no model)",
+  "steps": [
+   "Reproduce the issue in the sandbox with `python -m pytest -q repopilot_checks/test_repro_issue.py` (must fail first).",
+   "Investigate the top-ranked files: `textkit/stats.py`, `textkit/truncate.py`, `textkit/slugify.py`.",
+   "Generate a candidate patch with: Template-based search repair (deterministic, no LLM).",
+   "Validate the patch: format, paths inside the workspace, protected files, size limits.",
+   "Apply it in the isolated worktree and run the reproduction test plus `python -m pytest -q tests` in the sandbox.",
+   "Stop for human review. Nothing is merged or pushed."
+  ],
+  "hypotheses": []
+ },
+ "reproduction": [
+  {
+   "command_id": "reproduction",
+   "kind": "reproduction",
+   "phase": "before_patch",
+   "command": "python -m pytest -q repopilot_checks/test_repro_issue.py",
+   "status": "failed",
+   "exit_code": 1,
+   "started_at": "2026-12-04T14:17:39.918153+00:00",
+   "ended_at": "2026-12-04T14:17:40.065234+00:00",
+   "duration_s": 0.147,
+   "counts": {
+    "passed": 0,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0
+   },
+   "tests": [
+    {
+     "name": "test_exact_length_unchanged",
+     "classname": "repopilot_checks.test_repro_issue",
+     "outcome": "failed",
+     "message": "AssertionError: assert 'he...' == 'hello'\n  \n  - hello\n  + he...",
+     "time": 0.0
+    }
+   ],
+   "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________________ test_exact_length_unchanged __________________________\n\n    def test_exact_length_unchanged():\n>       assert truncate(\"hello\", 5) == \"hello\"\nE       AssertionError: assert 'he...' == 'hello'\nE         \nE         - hello\nE         + he...\n\nrepopilot_checks/test_repro_issue.py:5: AssertionError\n--------------- generated xml file: /tmp/rp-out/reproduction.xml ---------------\n1 failed in 0.01s\n",
+   "stderr": "",
+   "detail": "",
+   "environment": {
+    "runtime": "docker",
+    "image": "repopilot-sandbox:1",
+    "network": "none",
+    "user": "10001:10001",
+    "read_only_rootfs": true,
+    "tmpfs": "/tmp (128m)",
+    "memory": "512m",
+    "cpus": "1",
+    "pids_limit": 128,
+    "capabilities": "all dropped",
+    "no_new_privileges": true,
+    "host_mounts": "none",
+    "env_passed": "none",
+    "docker_socket": "not mounted",
+    "container": "repopilot-e72830b3807f",
+    "python": "3.11.18",
+    "uid": 10001
+   }
+  }
+ ],
+ "proposal": {
+  "status": "proposed",
+  "rationale": "Candidate m014 (cmp:<-><=) in `truncate` line 8 made the reproduction test and the existing test suite pass in the sandbox: `if len(text) < limit:` \u2192 `if len(text) <= limit:`. Passing these tests does not prove the change is the intended fix.",
+  "question": "",
+  "metadata": {
+   "candidates_generated": 21,
+   "candidates_evaluated": 14,
+   "functions_considered": 6,
+   "search_seconds": 2.45,
+   "attempts": [
+    {
+     "id": "m001",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m002",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m003",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m004",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m005",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m006",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m007",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m008",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m009",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m010",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m011",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m012",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m013",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m014",
+     "applied": true,
+     "passed": true,
+     "failed_at": null
+    }
+   ],
+   "chosen": {
+    "id": "m014",
+    "path": "textkit/truncate.py",
+    "symbol": "truncate",
+    "line": 8,
+    "operator": "cmp:<-><=",
+    "before": "if len(text) < limit:",
+    "after": "if len(text) <= limit:"
+   }
+  },
+  "usage": {}
+ },
+ "patch": {
+  "attempts": [
+   {
+    "attempt": 1,
+    "diff": "diff --git a/textkit/truncate.py b/textkit/truncate.py\n--- a/textkit/truncate.py\n+++ b/textkit/truncate.py\n@@ -5,6 +5,6 @@\n     \"\"\"Shorten text so the result (including suffix) is at most `limit` characters.\"\"\"\n     if limit < len(suffix):\n         raise ValueError(\"limit must be at least the suffix length\")\n-    if len(text) < limit:\n+    if len(text) <= limit:\n         return text\n     return text[: limit - len(suffix)].rstrip() + suffix\n",
+    "validation": {
+     "ok": true,
+     "errors": [],
+     "files": [
+      "textkit/truncate.py"
+     ],
+     "added": 1,
+     "removed": 1
+    },
+    "tests": [
+     {
+      "id": "reproduction",
+      "status": "passed"
+     },
+     {
+      "id": "regression",
+      "status": "passed"
+     }
+    ]
+   }
+  ],
+  "diff": "diff --git a/textkit/truncate.py b/textkit/truncate.py\nindex 4558133..d20e1d8 100644\n--- a/textkit/truncate.py\n+++ b/textkit/truncate.py\n@@ -5,6 +5,6 @@ def truncate(text: str, limit: int, suffix: str = \"...\") -> str:\n     \"\"\"Shorten text so the result (including suffix) is at most `limit` characters.\"\"\"\n     if limit < len(suffix):\n         raise ValueError(\"limit must be at least the suffix length\")\n-    if len(text) < limit:\n+    if len(text) <= limit:\n         return text\n     return text[: limit - len(suffix)].rstrip() + suffix\n",
+  "files": [
+   "textkit/truncate.py"
+  ],
+  "added": 1,
+  "removed": 1,
+  "validation": {
+   "ok": true,
+   "errors": [],
+   "files": [
+    "textkit/truncate.py"
+   ],
+   "added": 1,
+   "removed": 1
+  },
+  "base_commit": "1db32d3075b92297afee8ba58a7736e29f7f2cb6"
+ },
+ "tests_after": [
+  {
+   "command_id": "reproduction",
+   "kind": "reproduction",
+   "phase": "after_patch",
+   "command": "python -m pytest -q repopilot_checks/test_repro_issue.py",
+   "status": "passed",
+   "exit_code": 0,
+   "started_at": "2026-12-04T14:17:42.900623+00:00",
+   "ended_at": "2026-12-04T14:17:43.045120+00:00",
+   "duration_s": 0.144,
+   "counts": {
+    "passed": 1,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+   },
+   "tests": [
+    {
+     "name": "test_exact_length_unchanged",
+     "classname": "repopilot_checks.test_repro_issue",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    }
+   ],
+   "stdout": ".                                                                        [100%]\n--------------- generated xml file: /tmp/rp-out/reproduction.xml ---------------\n1 passed in 0.01s\n",
+   "stderr": "",
+   "detail": "",
+   "environment": {
+    "runtime": "docker",
+    "image": "repopilot-sandbox:1",
+    "network": "none",
+    "user": "10001:10001",
+    "read_only_rootfs": true,
+    "tmpfs": "/tmp (128m)",
+    "memory": "512m",
+    "cpus": "1",
+    "pids_limit": 128,
+    "capabilities": "all dropped",
+    "no_new_privileges": true,
+    "host_mounts": "none",
+    "env_passed": "none",
+    "docker_socket": "not mounted",
+    "container": "repopilot-3fdd38293f80",
+    "python": "3.11.18",
+    "uid": 10001
+   }
+  },
+  {
+   "command_id": "regression",
+   "kind": "regression",
+   "phase": "after_patch",
+   "command": "python -m pytest -q tests",
+   "status": "passed",
+   "exit_code": 0,
+   "started_at": "2026-12-04T14:17:43.045253+00:00",
+   "ended_at": "2026-12-04T14:17:43.196444+00:00",
+   "duration_s": 0.151,
+   "counts": {
+    "passed": 14,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+   },
+   "tests": [
+    {
+     "name": "test_simple_row",
+     "classname": "tests.test_csvtools",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_quoted_comma",
+     "classname": "tests.test_csvtools",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_parse_csv_skips_blank",
+     "classname": "tests.test_csvtools",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_basic",
+     "classname": "tests.test_slugify",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_accents",
+     "classname": "tests.test_slugify",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_max_length",
+     "classname": "tests.test_slugify",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_word_count",
+     "classname": "tests.test_stats",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_average_word_length",
+     "classname": "tests.test_stats",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_reading_time_exact",
+     "classname": "tests.test_stats",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_short_unchanged",
+     "classname": "tests.test_truncate",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_long_truncated",
+     "classname": "tests.test_truncate",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_short_text_single_line",
+     "classname": "tests.test_wrap",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_wraps_long_text",
+     "classname": "tests.test_wrap",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_bad_width",
+     "classname": "tests.test_wrap",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    }
+   ],
+   "stdout": "..............                                                           [100%]\n---------------- generated xml file: /tmp/rp-out/regression.xml ----------------\n14 passed in 0.02s\n",
+   "stderr": "",
+   "detail": "",
+   "environment": {
+    "runtime": "docker",
+    "image": "repopilot-sandbox:1",
+    "network": "none",
+    "user": "10001:10001",
+    "read_only_rootfs": true,
+    "tmpfs": "/tmp (128m)",
+    "memory": "512m",
+    "cpus": "1",
+    "pids_limit": 128,
+    "capabilities": "all dropped",
+    "no_new_privileges": true,
+    "host_mounts": "none",
+    "env_passed": "none",
+    "docker_socket": "not mounted",
+    "container": "repopilot-3fdd38293f80",
+    "python": "3.11.18",
+    "uid": 10001
+   }
+  }
+ ],
+ "review": {
+  "status": "pending",
+  "history": []
+ },
+ "sandbox": {
+  "runtime": "docker",
+  "image": "repopilot-sandbox:1",
+  "network": "none",
+  "user": "10001:10001",
+  "read_only_rootfs": true,
+  "tmpfs": "/tmp (128m)",
+  "memory": "512m",
+  "cpus": "1",
+  "pids_limit": 128,
+  "capabilities": "all dropped",
+  "no_new_privileges": true,
+  "host_mounts": "none",
+  "env_passed": "none",
+  "docker_socket": "not mounted"
+ },
+ "usage": {},
+ "timings": {
+  "total_s": 3.743,
+  "steps_s": {
+   "ingest": 0.044,
+   "create_workspace": 0.086,
+   "index": 0.021,
+   "retrieve": 0.001,
+   "reproduce": 0.445,
+   "propose_patch": 2.48,
+   "validate_patch": 0.003,
+   "apply_patch": 0.034,
+   "run_tests_after_patch": 0.617
+  }
+ },
+ "limitations": [
+  "Passing the reproduction and regression tests is evidence about those tests only; it does not prove the patch is correct.",
+  "A git worktree isolates files, not execution. Tests ran in a Docker container with network disabled; container isolation is not a guarantee against every attack.",
+  "Nothing is merged or pushed. Review decisions are recorded locally only."
+ ],
+ "trace": [
+  {
+   "seq": 1,
+   "ts": "2026-12-04T14:17:39.526+00:00",
+   "t_ms": 0.1,
+   "step": "workflow",
+   "kind": "run_started",
+   "data": {
+    "run_id": "run-20261204141739-ef1f7a",
+    "case_id": "TK-002",
+    "strategy": "template_search",
+    "retriever": "keyword_baseline",
+    "execution_mode": "offline_deterministic"
+   }
+  },
+  {
+   "seq": 2,
+   "ts": "2026-12-04T14:17:39.526+00:00",
+   "t_ms": 1.5,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "preparing",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 3,
+   "ts": "2026-12-04T14:17:39.526+00:00",
+   "t_ms": 1.8,
+   "step": "ingest",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 4,
+   "ts": "2026-12-04T14:17:39.574+00:00",
+   "t_ms": 45.6,
+   "step": "ingest",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0438,
+    "summary": {
+     "base_commit": "1db32d3075b92297afee8ba58a7736e29f7f2cb6",
+     "files_included": 12
+    }
+   }
+  },
+  {
+   "seq": 5,
+   "ts": "2026-12-04T14:17:39.574+00:00",
+   "t_ms": 46.2,
+   "step": "create_workspace",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 6,
+   "ts": "2026-12-04T14:17:39.660+00:00",
+   "t_ms": 132.4,
+   "step": "create_workspace",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0862,
+    "summary": {
+     "workspace": "run-20261204141739-ef1f7a"
+    }
+   }
+  },
+  {
+   "seq": 7,
+   "ts": "2026-12-04T14:17:39.660+00:00",
+   "t_ms": 133.3,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "retrieving",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 8,
+   "ts": "2026-12-04T14:17:39.660+00:00",
+   "t_ms": 133.5,
+   "step": "index",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 9,
+   "ts": "2026-12-04T14:17:39.682+00:00",
+   "t_ms": 154.1,
+   "step": "index",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0206,
+    "summary": {
+     "files_indexed": 12,
+     "symbols": 23,
+     "test_links": 5
+    }
+   }
+  },
+  {
+   "seq": 10,
+   "ts": "2026-12-04T14:17:39.682+00:00",
+   "t_ms": 154.4,
+   "step": "retrieve",
+   "kind": "step_started",
+   "data": {
+    "retriever": "keyword_baseline"
+   }
+  },
+  {
+   "seq": 11,
+   "ts": "2026-12-04T14:17:39.682+00:00",
+   "t_ms": 155.3,
+   "step": "retrieve",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0006,
+    "summary": {
+     "top_files": [
+      "textkit/stats.py",
+      "textkit/truncate.py",
+      "textkit/slugify.py"
+     ],
+     "context_chars": 1947,
+     "seconds": 0.0004
+    }
+   }
+  },
+  {
+   "seq": 12,
+   "ts": "2026-12-04T14:17:39.684+00:00",
+   "t_ms": 156.3,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "planning",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 13,
+   "ts": "2026-12-04T14:17:39.684+00:00",
+   "t_ms": 156.5,
+   "step": "planning",
+   "kind": "plan",
+   "data": {
+    "generated_by": "deterministic template (no model)",
+    "steps": [
+     "Reproduce the issue in the sandbox with `python -m pytest -q repopilot_checks/test_repro_issue.py` (must fail first).",
+     "Investigate the top-ranked files: `textkit/stats.py`, `textkit/truncate.py`, `textkit/slugify.py`.",
+     "Generate a candidate patch with: Template-based search repair (deterministic, no LLM).",
+     "Validate the patch: format, paths inside the workspace, protected files, size limits.",
+     "Apply it in the isolated worktree and run the reproduction test plus `python -m pytest -q tests` in the sandbox.",
+     "Stop for human review. Nothing is merged or pushed."
+    ],
+    "hypotheses": []
+   }
+  },
+  {
+   "seq": 14,
+   "ts": "2026-12-04T14:17:39.686+00:00",
+   "t_ms": 158.3,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "reproducing",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 15,
+   "ts": "2026-12-04T14:17:39.686+00:00",
+   "t_ms": 158.6,
+   "step": "reproduce",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 16,
+   "ts": "2026-12-04T14:17:40.132+00:00",
+   "t_ms": 603.5,
+   "step": "reproduce",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.4449,
+    "summary": {
+     "status": "failed",
+     "exit_code": 1
+    }
+   }
+  },
+  {
+   "seq": 17,
+   "ts": "2026-12-04T14:17:40.132+00:00",
+   "t_ms": 603.9,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "patching",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 18,
+   "ts": "2026-12-04T14:17:40.132+00:00",
+   "t_ms": 604.1,
+   "step": "propose_patch",
+   "kind": "step_started",
+   "data": {
+    "strategy": "template_search"
+   }
+  },
+  {
+   "seq": 19,
+   "ts": "2026-12-04T14:17:40.138+00:00",
+   "t_ms": 610.1,
+   "step": "patching",
+   "kind": "tool_call",
+   "data": {
+    "tool": "generate_mutation_candidates",
+    "args": {
+     "files": [
+      "textkit/stats.py",
+      "textkit/truncate.py",
+      "textkit/slugify.py"
+     ],
+     "functions": 6,
+     "limit": 80
+    },
+    "result": {
+     "candidates": 21
+    }
+   }
+  },
+  {
+   "seq": 20,
+   "ts": "2026-12-04T14:17:42.610+00:00",
+   "t_ms": 3082.1,
+   "step": "patching",
+   "kind": "tool_call",
+   "data": {
+    "tool": "sandbox_candidate_search",
+    "args": {
+     "candidates": 21,
+     "commands": [
+      "python -m pytest -q repopilot_checks/test_repro_issue.py",
+      "python -m pytest -q tests"
+     ]
+    },
+    "result": {
+     "ok": true,
+     "evaluated": 14,
+     "first_passing": "m014",
+     "duration_s": 2.45,
+     "error": ""
+    }
+   }
+  },
+  {
+   "seq": 21,
+   "ts": "2026-12-04T14:17:42.612+00:00",
+   "t_ms": 3084.1,
+   "step": "propose_patch",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 2.4797,
+    "summary": {
+     "status": "proposed"
+    }
+   }
+  },
+  {
+   "seq": 22,
+   "ts": "2026-12-04T14:17:42.613+00:00",
+   "t_ms": 3085.4,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "validating",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 23,
+   "ts": "2026-12-04T14:17:42.614+00:00",
+   "t_ms": 3085.9,
+   "step": "validate_patch",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 24,
+   "ts": "2026-12-04T14:17:42.617+00:00",
+   "t_ms": 3088.7,
+   "step": "validate_patch",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0028,
+    "summary": {
+     "ok": true,
+     "errors": [],
+     "files": [
+      "textkit/truncate.py"
+     ],
+     "added": 1,
+     "removed": 1
+    }
+   }
+  },
+  {
+   "seq": 25,
+   "ts": "2026-12-04T14:17:42.617+00:00",
+   "t_ms": 3089.6,
+   "step": "apply_patch",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 26,
+   "ts": "2026-12-04T14:17:42.652+00:00",
+   "t_ms": 3124.0,
+   "step": "apply_patch",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0344,
+    "summary": {
+     "files": [
+      "textkit/truncate.py"
+     ]
+    }
+   }
+  },
+  {
+   "seq": 27,
+   "ts": "2026-12-04T14:17:42.652+00:00",
+   "t_ms": 3124.6,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "testing",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 28,
+   "ts": "2026-12-04T14:17:42.652+00:00",
+   "t_ms": 3124.9,
+   "step": "run_tests_after_patch",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 29,
+   "ts": "2026-12-04T14:17:43.270+00:00",
+   "t_ms": 3742.0,
+   "step": "run_tests_after_patch",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.6172,
+    "summary": {
+     "reproduction": "passed",
+     "regression": "passed"
+    }
+   }
+  },
+  {
+   "seq": 30,
+   "ts": "2026-12-04T14:17:43.271+00:00",
+   "t_ms": 3742.8,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "awaiting_review",
+    "detail": "all allow-listed tests passed in the sandbox"
+   }
+  },
+  {
+   "seq": 31,
+   "ts": "2026-12-04T14:17:43.271+00:00",
+   "t_ms": 3743.3,
+   "step": "workflow",
+   "kind": "run_finished",
+   "data": {
+    "outcome": "patch_ready_for_review",
+    "status": "awaiting_review",
+    "total_s": 3.743
+   }
+  }
+ ],
+ "recorded_from": {
+  "experiment_id": "exp-20261204T141544Z",
+  "config": "baseline",
+  "hidden_validation": "passed",
+  "evaluation_category": "passed_hidden_validation"
+ }
+}

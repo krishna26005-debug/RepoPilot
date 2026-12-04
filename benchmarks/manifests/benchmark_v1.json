@@ -1,0 +1,78 @@
+{
+  "benchmark": "repopilot-synthetic",
+  "version": "1.1.0",
+  "frozen_on": "2026-12-04",
+  "description": "Synthetic, hand-authored Python bug-fix cases on three small fixture repositories written for RepoPilot. Not a public benchmark; results do not transfer to real-world repositories.",
+  "provenance": "All repositories, issues and tests were authored for this project (AI-assisted) on 2026-12-04. No third-party code or issues are included.",
+  "license": "Same licence as the RepoPilot project (MIT).",
+  "repositories": [
+    {
+      "name": "invoicekit",
+      "source": "benchmarks/repositories/invoicekit"
+    },
+    {
+      "name": "taskboard",
+      "source": "benchmarks/repositories/taskboard"
+    },
+    {
+      "name": "textkit",
+      "source": "benchmarks/repositories/textkit"
+    }
+  ],
+  "test_commands": {
+    "reproduction": {
+      "targets": [
+        "repopilot_checks/test_repro_issue.py"
+      ],
+      "timeout_s": 60,
+      "injected_as": "repopilot_checks/test_repro_issue.py"
+    },
+    "regression": {
+      "targets": [
+        "tests"
+      ],
+      "timeout_s": 120
+    },
+    "hidden_validation": {
+      "targets": [
+        "repopilot_checks/test_hidden_validation.py"
+      ],
+      "timeout_s": 60,
+      "injected_as": "repopilot_checks/test_hidden_validation.py"
+    }
+  },
+  "splits": {
+    "development": [
+      "IK-001",
+      "TB-001",
+      "TB-004",
+      "TK-001",
+      "TK-004",
+      "TK-006"
+    ],
+    "test": [
+      "IK-002",
+      "IK-003",
+      "IK-004",
+      "IK-005",
+      "TB-002",
+      "TB-003",
+      "TB-005",
+      "TK-002",
+      "TK-003",
+      "TK-005"
+    ]
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "note": "Initial frozen release."
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-04",
+      "note": "Evaluator fix: hidden tests of IK-004, TK-002 and TK-005 passed on the buggy base (found by the oracle sanity check), so they did not exercise the bug. Added one assertion each that fails on the buggy base. No change to issues, reproduction tests, repositories or the system under test."
+    }
+  ]
+}

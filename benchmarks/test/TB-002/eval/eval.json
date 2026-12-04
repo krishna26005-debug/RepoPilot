@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "case_id": "TB-002",
+  "split": "test",
+  "category": "boundary_condition",
+  "difficulty": "easy",
+  "expected_outcome": "patch",
+  "relevant_files": [
+    "taskboard/pagination.py"
+  ],
+  "relevant_symbols": [
+    "paginate"
+  ],
+  "bug_injection": [
+    {
+      "path": "taskboard/pagination.py",
+      "find": "    end = start + page_size\n",
+      "replace": "    end = start + page_size - 1\n"
+    }
+  ],
+  "provenance": "Synthetic. Authored for RepoPilot on 2026-12-04 (AI-assisted, by the project author). Not a real-world issue.",
+  "limitations": "Small synthetic repository; bug injected by text replacement; authored by the same person who built the system."
+}

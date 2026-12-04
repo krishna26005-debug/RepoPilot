@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: Tests (no Docker)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Benchmark manifest is valid
+        run: python -c "from repopilot.evaluation.benchmark import validate_benchmark as v; e=v(); print(e); raise SystemExit(bool(e))"
+      - name: Tests
+        run: python -m pytest -q -m "not docker"
+
+  sandbox:
+    name: Sandbox + end-to-end (Docker)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Build sandbox image
+        run: python scripts/build_sandbox.py
+      - name: Docker-marked tests (real containers, network disabled)
+        run: python -m pytest -q -m docker
+
+  demo-image:
+    name: Public demo image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t repopilot-demo:ci .
+      - name: Smoke test (public mode, read-only filesystem)
+        run: |
+          docker run -d --name demo -p 8501:8501 --read-only --tmpfs /tmp --tmpfs /home/app:uid=10002,gid=10002 --cap-drop ALL repopilot-demo:ci
+          for i in $(seq 1 40); do curl -sf http://localhost:8501/_stcore/health && break; sleep 1; done
+          curl -sf http://localhost:8501/_stcore/health
+          docker exec demo sh -c 'test "$REPOPILOT_MODE" = public'
+          docker rm -f demo

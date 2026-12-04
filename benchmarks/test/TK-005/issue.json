@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "case_id": "TK-005",
+  "repository": "textkit",
+  "title": "wrap() breaks lines one character early",
+  "body": "`wrap(\"aaa bbb\", 7)` returns `[\"aaa\", \"bbb\"]`, but \"aaa bbb\" is exactly 7 characters and\nshould fit on one line. Lines may be up to and including `width` characters long.\n",
+  "reproduction_steps": [
+    "wrap('aaa bbb', 7)",
+    "Observe ['aaa', 'bbb']"
+  ],
+  "expected_behavior": "Lines of exactly `width` characters are allowed.",
+  "has_reproduction_test": true
+}

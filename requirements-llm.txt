@@ -1,0 +1,2 @@
+# Optional: live model mode (Anthropic provider)
+anthropic>=0.40

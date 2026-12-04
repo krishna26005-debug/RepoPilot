@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "case_id": "TK-002",
+  "split": "test",
+  "category": "boundary_condition",
+  "difficulty": "easy",
+  "expected_outcome": "patch",
+  "relevant_files": [
+    "textkit/truncate.py"
+  ],
+  "relevant_symbols": [
+    "truncate"
+  ],
+  "bug_injection": [
+    {
+      "path": "textkit/truncate.py",
+      "find": "if len(text) <= limit:",
+      "replace": "if len(text) < limit:"
+    }
+  ],
+  "provenance": "Synthetic. Authored for RepoPilot on 2026-12-04 (AI-assisted, by the project author). Not a real-world issue.",
+  "limitations": "Small synthetic repository; bug injected by text replacement; authored by the same person who built the system."
+}

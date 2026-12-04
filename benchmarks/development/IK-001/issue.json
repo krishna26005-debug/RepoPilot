@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "case_id": "IK-001",
+  "repository": "invoicekit",
+  "title": "Bulk discount not applied when ordering exactly 100 units",
+  "body": "Our pricing page says orders of 100 units or more get 10% off. A customer ordered exactly\n100 units of SKU W-100 at $2.00 and the line total came out as $190.00 (the 5% tier)\ninstead of $180.00. Orders of 150 units get the 10% discount correctly.\n",
+  "reproduction_steps": [
+    "Create LineItem('W-100', 'Widget', '2.00', 100)",
+    "Call invoicekit.totals.line_total(item)",
+    "Observe 190.00, expected 180.00"
+  ],
+  "expected_behavior": "Quantities of 100 or more receive the 10% bulk discount.",
+  "has_reproduction_test": true
+}

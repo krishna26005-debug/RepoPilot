@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "case_id": "IK-004",
+  "repository": "invoicekit",
+  "title": "Invoices are flagged overdue on their due date",
+  "body": "Customers are receiving overdue reminders on the day their invoice is due. Per our terms an\ninvoice becomes overdue only after the due date. `is_overdue(date(2024, 5, 31), date(2024, 5, 31))`\nreturns True.\n",
+  "reproduction_steps": [
+    "is_overdue(date(2024, 5, 31), date(2024, 5, 31))",
+    "Observe True"
+  ],
+  "expected_behavior": "is_overdue is False on the due date and True from the following day.",
+  "has_reproduction_test": true
+}

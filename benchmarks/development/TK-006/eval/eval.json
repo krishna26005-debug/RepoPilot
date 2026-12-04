@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "case_id": "TK-006",
+  "split": "development",
+  "category": "needs_clarification",
+  "difficulty": "n/a",
+  "expected_outcome": "needs_clarification",
+  "relevant_files": [
+    "textkit/csvtools.py"
+  ],
+  "relevant_symbols": [
+    "parse_row",
+    "parse_csv"
+  ],
+  "bug_injection": [],
+  "provenance": "Synthetic. Authored for RepoPilot on 2026-12-04 (AI-assisted, by the project author). Not a real-world issue.",
+  "limitations": "Small synthetic repository; bug injected by text replacement; authored by the same person who built the system."
+}

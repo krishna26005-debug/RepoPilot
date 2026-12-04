@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "case_id": "TK-004",
+  "repository": "textkit",
+  "title": "slugify produces repeated hyphens",
+  "body": "`slugify(\"Hello,  World!\")` returns `\"hello---world\"`. Slugs should only ever have a single\nhyphen between words, regardless of how much punctuation or whitespace separates them.\n",
+  "reproduction_steps": [
+    "slugify('Hello,  World!')",
+    "Observe 'hello---world'"
+  ],
+  "expected_behavior": "Runs of separators collapse into one hyphen: 'hello-world'.",
+  "has_reproduction_test": true
+}

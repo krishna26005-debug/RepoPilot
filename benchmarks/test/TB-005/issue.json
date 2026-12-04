@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "case_id": "TB-005",
+  "repository": "taskboard",
+  "title": "Task list ordering is wrong",
+  "body": "The order of tasks in the list endpoint is wrong. It should be sorted properly. Please fix.\n",
+  "reproduction_steps": [],
+  "expected_behavior": "Ambiguous: the desired sort key and direction are not specified.",
+  "has_reproduction_test": false
+}

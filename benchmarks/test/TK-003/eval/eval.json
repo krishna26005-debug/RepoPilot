@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "case_id": "TK-003",
+  "split": "test",
+  "category": "broken_calculation",
+  "difficulty": "medium",
+  "expected_outcome": "patch",
+  "relevant_files": [
+    "textkit/stats.py"
+  ],
+  "relevant_symbols": [
+    "reading_time_minutes"
+  ],
+  "bug_injection": [
+    {
+      "path": "textkit/stats.py",
+      "find": "    return math.ceil(count / wpm)\n",
+      "replace": "    return count // wpm\n"
+    }
+  ],
+  "provenance": "Synthetic. Authored for RepoPilot on 2026-12-04 (AI-assisted, by the project author). Not a real-world issue.",
+  "limitations": "Small synthetic repository; bug injected by text replacement; authored by the same person who built the system."
+}

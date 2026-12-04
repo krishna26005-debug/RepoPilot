@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "case_id": "TK-002",
+  "repository": "textkit",
+  "title": "truncate() shortens text that already fits",
+  "body": "`truncate(\"hello\", 5)` returns `\"he...\"` even though \"hello\" is exactly 5 characters and\nfits within the limit. Text whose length equals the limit should be returned unchanged.\n",
+  "reproduction_steps": [
+    "truncate('hello', 5)",
+    "Observe 'he...'"
+  ],
+  "expected_behavior": "Text with len(text) == limit is returned unchanged.",
+  "has_reproduction_test": true
+}

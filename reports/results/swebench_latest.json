@@ -1,0 +1,3930 @@
+{
+  "experiment_id": "swe-20261204T162006Z",
+  "started_at": "2026-12-04T16:20:06.384431+00:00",
+  "track": "swebench_lite_retrieval",
+  "benchmark": {
+    "name": "swebench-lite-sample",
+    "version": "1.0.0",
+    "dataset": {
+      "name": "princeton-nlp/SWE-bench_Lite",
+      "split": "test",
+      "revision": "6ec7bb89b9342f664a54a6e0a6ea6501d3437cc2",
+      "file": "data/test-00000-of-00001.parquet",
+      "sha256": "7a21f37b8bc179c7db5beeb14e88ac538ba283455c776e6b2535bbfb6e3551b4",
+      "rows": 300
+    },
+    "selection": {
+      "rule": "For each of the 12 repositories, the 3 instances with the lowest SHA-256(instance_id). Fixed before any result on these cases was inspected; independent of difficulty.",
+      "per_repo": 3,
+      "note": "Stratified by repository, so it over-represents small projects relative to SWE-bench Lite (where django and sympy are 64% of instances)."
+    },
+    "cases": 36
+  },
+  "scope": "Retrieval (fault localisation) only. No patches were generated and no tests were run on this track.",
+  "index_limits": {
+    "max_files": 20000,
+    "max_file_bytes": 200000
+  },
+  "tuning": "None. Retriever weights were frozen on the synthetic development split before this track existed.",
+  "model": {
+    "used": false
+  },
+  "retrieval": {
+    "keyword_baseline": {
+      "per_case": [
+        {
+          "gold_ranks": {
+            "astropy/io/fits/fitsrec.py": 4
+          },
+          "first_gold_rank": 4,
+          "mrr": 0.25,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "astropy__astropy-6938",
+          "split": "swebench_lite",
+          "repo": "astropy/astropy",
+          "url": "https://github.com/astropy/astropy/pull/6938",
+          "gold_files": [
+            "astropy/io/fits/fitsrec.py"
+          ],
+          "gold_symbols": [
+            "FITS_rec._scale_back_ascii"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 335,
+          "top_files": [
+            "astropy/io/fits/column.py",
+            "astropy/wcs/wcs.py",
+            "astropy/time/core.py",
+            "astropy/io/fits/fitsrec.py",
+            "astropy/table/table.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28655,
+          "approx_tokens": 7163,
+          "retrieval_ms": 181.929,
+          "files_in_snapshot": 1793,
+          "files_indexed": 954,
+          "python_files_parsed": 700,
+          "index_s": 18.56
+        },
+        {
+          "gold_ranks": {
+            "astropy/wcs/wcs.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "astropy__astropy-7746",
+          "split": "swebench_lite",
+          "repo": "astropy/astropy",
+          "url": "https://github.com/astropy/astropy/pull/7746",
+          "gold_files": [
+            "astropy/wcs/wcs.py"
+          ],
+          "gold_symbols": [
+            "WCS._array_converter._return_list_of_arrays",
+            "WCS._array_converter._return_single_array"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 388,
+          "top_files": [
+            "astropy/wcs/wcs.py",
+            "astropy/modeling/core.py",
+            "astropy/io/votable/tree.py",
+            "astropy/cosmology/core.py",
+            "astropy/wcs/docstrings.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28557,
+          "approx_tokens": 7139,
+          "retrieval_ms": 290.293,
+          "files_in_snapshot": 1840,
+          "files_indexed": 1000,
+          "python_files_parsed": 719,
+          "index_s": 15.49
+        },
+        {
+          "gold_ranks": {
+            "astropy/io/ascii/qdp.py": 27
+          },
+          "first_gold_rank": 27,
+          "mrr": 0.037,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": null,
+          "case_id": "astropy__astropy-14365",
+          "split": "swebench_lite",
+          "repo": "astropy/astropy",
+          "url": "https://github.com/astropy/astropy/pull/14365",
+          "gold_files": [
+            "astropy/io/ascii/qdp.py"
+          ],
+          "gold_symbols": [
+            "_line_type",
+            "_get_tables_from_qdp_file"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 500,
+          "top_files": [
+            "astropy/table/table.py",
+            "astropy/io/fits/column.py",
+            "astropy/utils/data.py",
+            "astropy/io/votable/tree.py",
+            "astropy/time/core.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28942,
+          "approx_tokens": 7235,
+          "retrieval_ms": 1396.391,
+          "files_in_snapshot": 1870,
+          "files_indexed": 1362,
+          "python_files_parsed": 942,
+          "index_s": 35.72
+        },
+        {
+          "gold_ranks": {
+            "django/core/validators.py": 29
+          },
+          "first_gold_rank": 29,
+          "mrr": 0.0345,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": null,
+          "case_id": "django__django-15202",
+          "split": "swebench_lite",
+          "repo": "django/django",
+          "url": "https://github.com/django/django/pull/15202",
+          "gold_files": [
+            "django/core/validators.py"
+          ],
+          "gold_symbols": [
+            "URLValidator.__call__"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 687,
+          "top_files": [
+            "django/contrib/admin/options.py",
+            "django/db/models/fields/__init__.py",
+            "django/forms/fields.py",
+            "django/forms/models.py",
+            "django/db/models/base.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28109,
+          "approx_tokens": 7027,
+          "retrieval_ms": 911.84,
+          "files_in_snapshot": 6584,
+          "files_indexed": 3370,
+          "python_files_parsed": 2723,
+          "index_s": 76.22
+        },
+        {
+          "gold_ranks": {
+            "django/utils/decorators.py": 86
+          },
+          "first_gold_rank": 86,
+          "mrr": 0.0116,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": null,
+          "case_id": "django__django-14787",
+          "split": "swebench_lite",
+          "repo": "django/django",
+          "url": "https://github.com/django/django/pull/14787",
+          "gold_files": [
+            "django/utils/decorators.py"
+          ],
+          "gold_symbols": [
+            "_multi_decorate._wrapper"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 697,
+          "top_files": [
+            "django/db/models/fields/__init__.py",
+            "django/db/models/query.py",
+            "django/contrib/admin/options.py",
+            "django/db/models/sql/query.py",
+            "django/db/models/expressions.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28319,
+          "approx_tokens": 7079,
+          "retrieval_ms": 401.913,
+          "files_in_snapshot": 6539,
+          "files_indexed": 3354,
+          "python_files_parsed": 2714,
+          "index_s": 37.51
+        },
+        {
+          "gold_ranks": {
+            "django/utils/autoreload.py": 7
+          },
+          "first_gold_rank": 7,
+          "mrr": 0.1429,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": null,
+          "case_id": "django__django-11422",
+          "split": "swebench_lite",
+          "repo": "django/django",
+          "url": "https://github.com/django/django/pull/11422",
+          "gold_files": [
+            "django/utils/autoreload.py"
+          ],
+          "gold_symbols": [
+            "iter_modules_and_files"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 699,
+          "top_files": [
+            "django/db/models/fields/__init__.py",
+            "django/contrib/admin/options.py",
+            "django/db/models/sql/query.py",
+            "django/core/management/commands/makemessages.py",
+            "django/db/backends/base/schema.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28382,
+          "approx_tokens": 7095,
+          "retrieval_ms": 413.674,
+          "files_in_snapshot": 6075,
+          "files_indexed": 3080,
+          "python_files_parsed": 2547,
+          "index_s": 37.18
+        },
+        {
+          "gold_ranks": {
+            "lib/matplotlib/figure.py": 3
+          },
+          "first_gold_rank": 3,
+          "mrr": 0.3333,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "matplotlib__matplotlib-25433",
+          "split": "swebench_lite",
+          "repo": "matplotlib/matplotlib",
+          "url": "https://github.com/matplotlib/matplotlib/pull/25433",
+          "gold_files": [
+            "lib/matplotlib/figure.py"
+          ],
+          "gold_symbols": [
+            "FigureBase.delaxes"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 779,
+          "top_files": [
+            "lib/matplotlib/backend_bases.py",
+            "lib/matplotlib/pyplot.py",
+            "lib/matplotlib/figure.py",
+            "lib/matplotlib/widgets.py",
+            "lib/matplotlib/axes/_base.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28585,
+          "approx_tokens": 7146,
+          "retrieval_ms": 307.769,
+          "files_in_snapshot": 4407,
+          "files_indexed": 1307,
+          "python_files_parsed": 891,
+          "index_s": 21.62
+        },
+        {
+          "gold_ranks": {
+            "lib/matplotlib/cbook.py": 37
+          },
+          "first_gold_rank": 37,
+          "mrr": 0.027,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": null,
+          "case_id": "matplotlib__matplotlib-25332",
+          "split": "swebench_lite",
+          "repo": "matplotlib/matplotlib",
+          "url": "https://github.com/matplotlib/matplotlib/pull/25332",
+          "gold_files": [
+            "lib/matplotlib/cbook.py"
+          ],
+          "gold_symbols": [
+            "Grouper"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 778,
+          "top_files": [
+            "lib/matplotlib/pyplot.py",
+            "lib/matplotlib/figure.py",
+            "lib/matplotlib/backend_bases.py",
+            "lib/matplotlib/axes/_base.py",
+            "lib/matplotlib/backends/backend_pdf.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28851,
+          "approx_tokens": 7212,
+          "retrieval_ms": 225.021,
+          "files_in_snapshot": 4402,
+          "files_indexed": 1304,
+          "python_files_parsed": 891,
+          "index_s": 14.43
+        },
+        {
+          "gold_ranks": {
+            "lib/matplotlib/colors.py": 9
+          },
+          "first_gold_rank": 9,
+          "mrr": 0.1111,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": null,
+          "case_id": "matplotlib__matplotlib-25079",
+          "split": "swebench_lite",
+          "repo": "matplotlib/matplotlib",
+          "url": "https://github.com/matplotlib/matplotlib/pull/25079",
+          "gold_files": [
+            "lib/matplotlib/colors.py"
+          ],
+          "gold_symbols": [
+            "Normalize.autoscale"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 787,
+          "top_files": [
+            "lib/matplotlib/figure.py",
+            "lib/matplotlib/axes/_base.py",
+            "lib/matplotlib/widgets.py",
+            "lib/matplotlib/pyplot.py",
+            "lib/matplotlib/backend_bases.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28676,
+          "approx_tokens": 7169,
+          "retrieval_ms": 496.774,
+          "files_in_snapshot": 4467,
+          "files_indexed": 1377,
+          "python_files_parsed": 899,
+          "index_s": 18.64
+        },
+        {
+          "gold_ranks": {
+            "seaborn/_stats/regression.py": 43
+          },
+          "first_gold_rank": 43,
+          "mrr": 0.0233,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": null,
+          "case_id": "mwaskom__seaborn-3010",
+          "split": "swebench_lite",
+          "repo": "mwaskom/seaborn",
+          "url": "https://github.com/mwaskom/seaborn/pull/3010",
+          "gold_files": [
+            "seaborn/_stats/regression.py"
+          ],
+          "gold_symbols": [
+            "PolyFit.__call__"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 104,
+          "top_files": [
+            "seaborn/categorical.py",
+            "seaborn/axisgrid.py",
+            "seaborn/distributions.py",
+            "seaborn/_core/plot.py",
+            "seaborn/_oldcore.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28361,
+          "approx_tokens": 7090,
+          "retrieval_ms": 132.244,
+          "files_in_snapshot": 286,
+          "files_indexed": 185,
+          "python_files_parsed": 145,
+          "index_s": 3.64
+        },
+        {
+          "gold_ranks": {
+            "seaborn/axisgrid.py": 2
+          },
+          "first_gold_rank": 2,
+          "mrr": 0.5,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "mwaskom__seaborn-3407",
+          "split": "swebench_lite",
+          "repo": "mwaskom/seaborn",
+          "url": "https://github.com/mwaskom/seaborn/pull/3407",
+          "gold_files": [
+            "seaborn/axisgrid.py"
+          ],
+          "gold_symbols": [
+            "PairGrid.map_diag"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 109,
+          "top_files": [
+            "seaborn/categorical.py",
+            "seaborn/axisgrid.py",
+            "seaborn/distributions.py",
+            "seaborn/_oldcore.py",
+            "seaborn/_core/plot.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28270,
+          "approx_tokens": 7067,
+          "retrieval_ms": 97.359,
+          "files_in_snapshot": 327,
+          "files_indexed": 199,
+          "python_files_parsed": 153,
+          "index_s": 2.98
+        },
+        {
+          "gold_ranks": {
+            "seaborn/_core/scales.py": 9
+          },
+          "first_gold_rank": 9,
+          "mrr": 0.1111,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": null,
+          "case_id": "mwaskom__seaborn-3190",
+          "split": "swebench_lite",
+          "repo": "mwaskom/seaborn",
+          "url": "https://github.com/mwaskom/seaborn/pull/3190",
+          "gold_files": [
+            "seaborn/_core/scales.py"
+          ],
+          "gold_symbols": [
+            "ContinuousBase._setup"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 108,
+          "top_files": [
+            "seaborn/categorical.py",
+            "seaborn/distributions.py",
+            "seaborn/axisgrid.py",
+            "seaborn/_core/plot.py",
+            "seaborn/_oldcore.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28368,
+          "approx_tokens": 7092,
+          "retrieval_ms": 88.208,
+          "files_in_snapshot": 324,
+          "files_indexed": 197,
+          "python_files_parsed": 153,
+          "index_s": 2.68
+        },
+        {
+          "gold_ranks": {
+            "src/flask/cli.py": 2
+          },
+          "first_gold_rank": 2,
+          "mrr": 0.5,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "pallets__flask-5063",
+          "split": "swebench_lite",
+          "repo": "pallets/flask",
+          "url": "https://github.com/pallets/flask/pull/5063",
+          "gold_files": [
+            "src/flask/cli.py"
+          ],
+          "gold_symbols": [
+            "routes_command"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 32,
+          "top_files": [
+            "src/flask/app.py",
+            "src/flask/cli.py",
+            "src/flask/scaffold.py",
+            "src/flask/blueprints.py",
+            "src/flask/helpers.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28081,
+          "approx_tokens": 7020,
+          "retrieval_ms": 21.534,
+          "files_in_snapshot": 253,
+          "files_indexed": 198,
+          "python_files_parsed": 80,
+          "index_s": 3.58
+        },
+        {
+          "gold_ranks": {
+            "src/flask/config.py": 5
+          },
+          "first_gold_rank": 5,
+          "mrr": 0.2,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "pallets__flask-4992",
+          "split": "swebench_lite",
+          "repo": "pallets/flask",
+          "url": "https://github.com/pallets/flask/pull/4992",
+          "gold_files": [
+            "src/flask/config.py"
+          ],
+          "gold_symbols": [
+            "Config.from_file"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 32,
+          "top_files": [
+            "src/flask/app.py",
+            "src/flask/cli.py",
+            "src/flask/scaffold.py",
+            "src/flask/helpers.py",
+            "src/flask/config.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28081,
+          "approx_tokens": 7020,
+          "retrieval_ms": 18.61,
+          "files_in_snapshot": 250,
+          "files_indexed": 196,
+          "python_files_parsed": 80,
+          "index_s": 1.77
+        },
+        {
+          "gold_ranks": {
+            "src/flask/blueprints.py": 2
+          },
+          "first_gold_rank": 2,
+          "mrr": 0.5,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "pallets__flask-4045",
+          "split": "swebench_lite",
+          "repo": "pallets/flask",
+          "url": "https://github.com/pallets/flask/pull/4045",
+          "gold_files": [
+            "src/flask/blueprints.py"
+          ],
+          "gold_symbols": [
+            "Blueprint.__init__",
+            "Blueprint.add_url_rule"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 26,
+          "top_files": [
+            "src/flask/app.py",
+            "src/flask/blueprints.py",
+            "src/flask/scaffold.py",
+            "src/flask/helpers.py",
+            "src/flask/cli.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28158,
+          "approx_tokens": 7039,
+          "retrieval_ms": 6.889,
+          "files_in_snapshot": 235,
+          "files_indexed": 185,
+          "python_files_parsed": 75,
+          "index_s": 2.78
+        },
+        {
+          "gold_ranks": {
+            "requests/adapters.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "psf__requests-2674",
+          "split": "swebench_lite",
+          "repo": "psf/requests",
+          "url": "https://github.com/psf/requests/pull/2674",
+          "gold_files": [
+            "requests/adapters.py"
+          ],
+          "gold_symbols": [
+            "HTTPAdapter.send"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 78,
+          "top_files": [
+            "requests/adapters.py",
+            "requests/packages/urllib3/connectionpool.py",
+            "requests/packages/urllib3/poolmanager.py",
+            "requests/sessions.py",
+            "requests/utils.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 24994,
+          "approx_tokens": 6248,
+          "retrieval_ms": 12.068,
+          "files_in_snapshot": 132,
+          "files_indexed": 109,
+          "python_files_parsed": 83,
+          "index_s": 2.42
+        },
+        {
+          "gold_ranks": {
+            "requests/sessions.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "psf__requests-1963",
+          "split": "swebench_lite",
+          "repo": "psf/requests",
+          "url": "https://github.com/psf/requests/pull/1963",
+          "gold_files": [
+            "requests/sessions.py"
+          ],
+          "gold_symbols": [
+            "SessionRedirectMixin.resolve_redirects"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 73,
+          "top_files": [
+            "requests/sessions.py",
+            "requests/packages/urllib3/connectionpool.py",
+            "requests/models.py",
+            "requests/cookies.py",
+            "requests/packages/urllib3/util.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 24005,
+          "approx_tokens": 6001,
+          "retrieval_ms": 16.611,
+          "files_in_snapshot": 121,
+          "files_indexed": 99,
+          "python_files_parsed": 76,
+          "index_s": 1.77
+        },
+        {
+          "gold_ranks": {
+            "requests/models.py": 2
+          },
+          "first_gold_rank": 2,
+          "mrr": 0.5,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "psf__requests-863",
+          "split": "swebench_lite",
+          "repo": "psf/requests",
+          "url": "https://github.com/psf/requests/pull/863",
+          "gold_files": [
+            "requests/models.py"
+          ],
+          "gold_symbols": [
+            "Request.register_hook"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 113,
+          "top_files": [
+            "requests/packages/oauthlib/oauth1/rfc5849/__init__.py",
+            "requests/models.py",
+            "requests/sessions.py",
+            "requests/packages/oauthlib/oauth2/draft25/__init__.py",
+            "requests/packages/oauthlib/oauth1/rfc5849/signature.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28214,
+          "approx_tokens": 7053,
+          "retrieval_ms": 30.028,
+          "files_in_snapshot": 167,
+          "files_indexed": 144,
+          "python_files_parsed": 125,
+          "index_s": 3.14
+        },
+        {
+          "gold_ranks": {
+            "xarray/core/formatting.py": 18
+          },
+          "first_gold_rank": 18,
+          "mrr": 0.0556,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": null,
+          "case_id": "pydata__xarray-4248",
+          "split": "swebench_lite",
+          "repo": "pydata/xarray",
+          "url": "https://github.com/pydata/xarray/pull/4248",
+          "gold_files": [
+            "xarray/core/formatting.py"
+          ],
+          "gold_symbols": [
+            "inline_variable_array_repr"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 88,
+          "top_files": [
+            "xarray/core/dataarray.py",
+            "xarray/core/variable.py",
+            "xarray/backends/api.py",
+            "xarray/core/common.py",
+            "xarray/core/computation.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28949,
+          "approx_tokens": 7237,
+          "retrieval_ms": 36.025,
+          "files_in_snapshot": 260,
+          "files_indexed": 210,
+          "python_files_parsed": 143,
+          "index_s": 5.08
+        },
+        {
+          "gold_ranks": {
+            "xarray/core/groupby.py": 9
+          },
+          "first_gold_rank": 9,
+          "mrr": 0.1111,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": null,
+          "case_id": "pydata__xarray-5131",
+          "split": "swebench_lite",
+          "repo": "pydata/xarray",
+          "url": "https://github.com/pydata/xarray/pull/5131",
+          "gold_files": [
+            "xarray/core/groupby.py"
+          ],
+          "gold_symbols": [
+            "GroupBy.__repr__"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 97,
+          "top_files": [
+            "xarray/core/dataarray.py",
+            "xarray/core/accessor_str.py",
+            "xarray/backends/api.py",
+            "xarray/core/variable.py",
+            "xarray/core/computation.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 29005,
+          "approx_tokens": 7251,
+          "retrieval_ms": 180.363,
+          "files_in_snapshot": 284,
+          "files_indexed": 226,
+          "python_files_parsed": 148,
+          "index_s": 4.87
+        },
+        {
+          "gold_ranks": {
+            "xarray/core/concat.py": 5
+          },
+          "first_gold_rank": 5,
+          "mrr": 0.2,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "pydata__xarray-3364",
+          "split": "swebench_lite",
+          "repo": "pydata/xarray",
+          "url": "https://github.com/pydata/xarray/pull/3364",
+          "gold_files": [
+            "xarray/core/concat.py"
+          ],
+          "gold_symbols": [
+            "_dataset_concat"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 86,
+          "top_files": [
+            "xarray/core/combine.py",
+            "xarray/core/dataarray.py",
+            "xarray/backends/api.py",
+            "xarray/core/variable.py",
+            "xarray/core/concat.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28557,
+          "approx_tokens": 7139,
+          "retrieval_ms": 62.712,
+          "files_in_snapshot": 234,
+          "files_indexed": 194,
+          "python_files_parsed": 137,
+          "index_s": 4.53
+        },
+        {
+          "gold_ranks": {
+            "pylint/lint/expand_modules.py": 29
+          },
+          "first_gold_rank": 29,
+          "mrr": 0.0345,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": null,
+          "case_id": "pylint-dev__pylint-7114",
+          "split": "swebench_lite",
+          "repo": "pylint-dev/pylint",
+          "url": "https://github.com/pylint-dev/pylint/pull/7114",
+          "gold_files": [
+            "pylint/lint/expand_modules.py"
+          ],
+          "gold_symbols": [
+            "expand_modules"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 565,
+          "top_files": [
+            "pylint/checkers/variables.py",
+            "pylint/checkers/imports.py",
+            "pylint/lint/pylinter.py",
+            "pylint/checkers/classes/class_checker.py",
+            "pylint/checkers/typecheck.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28774,
+          "approx_tokens": 7193,
+          "retrieval_ms": 137.385,
+          "files_in_snapshot": 3382,
+          "files_indexed": 2983,
+          "python_files_parsed": 1923,
+          "index_s": 38.16
+        },
+        {
+          "gold_ranks": {
+            "pylint/lint/expand_modules.py": 44
+          },
+          "first_gold_rank": 44,
+          "mrr": 0.0227,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": null,
+          "case_id": "pylint-dev__pylint-7080",
+          "split": "swebench_lite",
+          "repo": "pylint-dev/pylint",
+          "url": "https://github.com/pylint-dev/pylint/pull/7080",
+          "gold_files": [
+            "pylint/lint/expand_modules.py"
+          ],
+          "gold_symbols": [
+            "_is_ignored_file"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 618,
+          "top_files": [
+            "pylint/checkers/variables.py",
+            "pylint/checkers/classes/class_checker.py",
+            "pylint/checkers/typecheck.py",
+            "pylint/checkers/similar.py",
+            "pylint/checkers/utils.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28760,
+          "approx_tokens": 7190,
+          "retrieval_ms": 465.374,
+          "files_in_snapshot": 3323,
+          "files_indexed": 2964,
+          "python_files_parsed": 1908,
+          "index_s": 20.84
+        },
+        {
+          "gold_ranks": {
+            "pylint/config/argument.py": 19
+          },
+          "first_gold_rank": 19,
+          "mrr": 0.0526,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": null,
+          "case_id": "pylint-dev__pylint-7228",
+          "split": "swebench_lite",
+          "repo": "pylint-dev/pylint",
+          "url": "https://github.com/pylint-dev/pylint/pull/7228",
+          "gold_files": [
+            "pylint/config/argument.py"
+          ],
+          "gold_symbols": [
+            "_regexp_csv_transfomer"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 444,
+          "top_files": [
+            "pylint/lint/pylinter.py",
+            "pylint/checkers/variables.py",
+            "pylint/checkers/classes/class_checker.py",
+            "pylint/checkers/typecheck.py",
+            "pylint/checkers/similar.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28452,
+          "approx_tokens": 7113,
+          "retrieval_ms": 221.064,
+          "files_in_snapshot": 3379,
+          "files_indexed": 2983,
+          "python_files_parsed": 1923,
+          "index_s": 20.23
+        },
+        {
+          "gold_ranks": {
+            "src/_pytest/_code/source.py": 43
+          },
+          "first_gold_rank": 43,
+          "mrr": 0.0233,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": null,
+          "case_id": "pytest-dev__pytest-9359",
+          "split": "swebench_lite",
+          "repo": "pytest-dev/pytest",
+          "url": "https://github.com/pytest-dev/pytest/pull/9359",
+          "gold_files": [
+            "src/_pytest/_code/source.py"
+          ],
+          "gold_symbols": [
+            "get_statement_startend2"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 108,
+          "top_files": [
+            "testing/python/fixtures.py",
+            "testing/python/metafunc.py",
+            "testing/python/collect.py",
+            "src/_pytest/fixtures.py",
+            "src/_pytest/pytester.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 29642,
+          "approx_tokens": 7410,
+          "retrieval_ms": 135.659,
+          "files_in_snapshot": 622,
+          "files_indexed": 571,
+          "python_files_parsed": 244,
+          "index_s": 9.59
+        },
+        {
+          "gold_ranks": {
+            "src/_pytest/_io/saferepr.py": 41
+          },
+          "first_gold_rank": 41,
+          "mrr": 0.0244,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": null,
+          "case_id": "pytest-dev__pytest-7168",
+          "split": "swebench_lite",
+          "repo": "pytest-dev/pytest",
+          "url": "https://github.com/pytest-dev/pytest/pull/7168",
+          "gold_files": [
+            "src/_pytest/_io/saferepr.py"
+          ],
+          "gold_symbols": [
+            "_format_repr_exception"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 90,
+          "top_files": [
+            "testing/python/fixtures.py",
+            "testing/python/metafunc.py",
+            "src/_pytest/_code/code.py",
+            "src/_pytest/python.py",
+            "src/_pytest/pytester.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 29516,
+          "approx_tokens": 7379,
+          "retrieval_ms": 178.928,
+          "files_in_snapshot": 484,
+          "files_indexed": 443,
+          "python_files_parsed": 207,
+          "index_s": 6.77
+        },
+        {
+          "gold_ranks": {
+            "src/_pytest/python.py": 5
+          },
+          "first_gold_rank": 5,
+          "mrr": 0.2,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "pytest-dev__pytest-8906",
+          "split": "swebench_lite",
+          "repo": "pytest-dev/pytest",
+          "url": "https://github.com/pytest-dev/pytest/pull/8906",
+          "gold_files": [
+            "src/_pytest/python.py"
+          ],
+          "gold_symbols": [
+            "Module._importtestmodule"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 104,
+          "top_files": [
+            "testing/python/fixtures.py",
+            "testing/python/metafunc.py",
+            "testing/python/collect.py",
+            "src/_pytest/pytester.py",
+            "src/_pytest/python.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 29642,
+          "approx_tokens": 7410,
+          "retrieval_ms": 141.196,
+          "files_in_snapshot": 573,
+          "files_indexed": 521,
+          "python_files_parsed": 235,
+          "index_s": 5.62
+        },
+        {
+          "gold_ranks": {
+            "sklearn/utils/_set_output.py": 84
+          },
+          "first_gold_rank": 84,
+          "mrr": 0.0119,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": null,
+          "case_id": "scikit-learn__scikit-learn-25747",
+          "split": "swebench_lite",
+          "repo": "scikit-learn/scikit-learn",
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/25747",
+          "gold_files": [
+            "sklearn/utils/_set_output.py"
+          ],
+          "gold_symbols": [
+            "_wrap_in_pandas_container"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 611,
+          "top_files": [
+            "sklearn/utils/estimator_checks.py",
+            "sklearn/preprocessing/_data.py",
+            "sklearn/metrics/_classification.py",
+            "sklearn/ensemble/_forest.py",
+            "sklearn/pipeline.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28690,
+          "approx_tokens": 7172,
+          "retrieval_ms": 1201.035,
+          "files_in_snapshot": 1522,
+          "files_indexed": 1153,
+          "python_files_parsed": 905,
+          "index_s": 24.81
+        },
+        {
+          "gold_ranks": {
+            "sklearn/ensemble/voting.py": 16
+          },
+          "first_gold_rank": 16,
+          "mrr": 0.0625,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": null,
+          "case_id": "scikit-learn__scikit-learn-13779",
+          "split": "swebench_lite",
+          "repo": "scikit-learn/scikit-learn",
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/13779",
+          "gold_files": [
+            "sklearn/ensemble/voting.py"
+          ],
+          "gold_symbols": [
+            "_BaseVoting.fit"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 490,
+          "top_files": [
+            "sklearn/utils/estimator_checks.py",
+            "sklearn/ensemble/gradient_boosting.py",
+            "sklearn/metrics/classification.py",
+            "sklearn/linear_model/coordinate_descent.py",
+            "sklearn/linear_model/logistic.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28550,
+          "approx_tokens": 7137,
+          "retrieval_ms": 144.604,
+          "files_in_snapshot": 1192,
+          "files_indexed": 901,
+          "python_files_parsed": 723,
+          "index_s": 19.15
+        },
+        {
+          "gold_ranks": {
+            "sklearn/linear_model/ridge.py": 6
+          },
+          "first_gold_rank": 6,
+          "mrr": 0.1667,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": null,
+          "case_id": "scikit-learn__scikit-learn-10297",
+          "split": "swebench_lite",
+          "repo": "scikit-learn/scikit-learn",
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/10297",
+          "gold_files": [
+            "sklearn/linear_model/ridge.py"
+          ],
+          "gold_symbols": [
+            "RidgeCV",
+            "RidgeClassifierCV",
+            "RidgeClassifierCV.__init__"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 494,
+          "top_files": [
+            "sklearn/linear_model/coordinate_descent.py",
+            "sklearn/model_selection/_split.py",
+            "sklearn/cross_validation.py",
+            "sklearn/preprocessing/data.py",
+            "sklearn/linear_model/least_angle.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28515,
+          "approx_tokens": 7128,
+          "retrieval_ms": 323.84,
+          "files_in_snapshot": 1105,
+          "files_indexed": 848,
+          "python_files_parsed": 683,
+          "index_s": 15.75
+        },
+        {
+          "gold_ranks": {
+            "sphinx/ext/autodoc/__init__.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "sphinx-doc__sphinx-8595",
+          "split": "swebench_lite",
+          "repo": "sphinx-doc/sphinx",
+          "url": "https://github.com/sphinx-doc/sphinx/pull/8595",
+          "gold_files": [
+            "sphinx/ext/autodoc/__init__.py"
+          ],
+          "gold_symbols": [
+            "ModuleDocumenter.get_object_members"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 193,
+          "top_files": [
+            "sphinx/ext/autodoc/__init__.py",
+            "sphinx/domains/c.py",
+            "sphinx/writers/latex.py",
+            "sphinx/writers/texinfo.py",
+            "sphinx/builders/html/__init__.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28361,
+          "approx_tokens": 7090,
+          "retrieval_ms": 77.945,
+          "files_in_snapshot": 1464,
+          "files_indexed": 926,
+          "python_files_parsed": 529,
+          "index_s": 15.29
+        },
+        {
+          "gold_ranks": {
+            "sphinx/builders/manpage.py": 55
+          },
+          "first_gold_rank": 55,
+          "mrr": 0.0182,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": null,
+          "case_id": "sphinx-doc__sphinx-8273",
+          "split": "swebench_lite",
+          "repo": "sphinx-doc/sphinx",
+          "url": "https://github.com/sphinx-doc/sphinx/pull/8273",
+          "gold_files": [
+            "sphinx/builders/manpage.py"
+          ],
+          "gold_symbols": [
+            "ManualPageBuilder.write",
+            "setup"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 192,
+          "top_files": [
+            "sphinx/application.py",
+            "sphinx/search/tr.py",
+            "sphinx/writers/latex.py",
+            "sphinx/domains/c.py",
+            "sphinx/builders/html/__init__.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28172,
+          "approx_tokens": 7043,
+          "retrieval_ms": 141.45,
+          "files_in_snapshot": 1442,
+          "files_indexed": 906,
+          "python_files_parsed": 514,
+          "index_s": 9.06
+        },
+        {
+          "gold_ranks": {
+            "sphinx/util/rst.py": 95
+          },
+          "first_gold_rank": 95,
+          "mrr": 0.0105,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": null,
+          "case_id": "sphinx-doc__sphinx-11445",
+          "split": "swebench_lite",
+          "repo": "sphinx-doc/sphinx",
+          "url": "https://github.com/sphinx-doc/sphinx/pull/11445",
+          "gold_files": [
+            "sphinx/util/rst.py"
+          ],
+          "gold_symbols": [
+            "prepend_prolog"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 178,
+          "top_files": [
+            "sphinx/builders/html/__init__.py",
+            "sphinx/application.py",
+            "sphinx/ext/autodoc/__init__.py",
+            "sphinx/domains/c.py",
+            "sphinx/writers/latex.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28340,
+          "approx_tokens": 7085,
+          "retrieval_ms": 159.501,
+          "files_in_snapshot": 1635,
+          "files_indexed": 1028,
+          "python_files_parsed": 572,
+          "index_s": 12.28
+        },
+        {
+          "gold_ranks": {
+            "sympy/functions/elementary/complexes.py": 70
+          },
+          "first_gold_rank": 70,
+          "mrr": 0.0143,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": null,
+          "case_id": "sympy__sympy-21627",
+          "split": "swebench_lite",
+          "repo": "sympy/sympy",
+          "url": "https://github.com/sympy/sympy/pull/21627",
+          "gold_files": [
+            "sympy/functions/elementary/complexes.py"
+          ],
+          "gold_symbols": [
+            "Abs.eval"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 703,
+          "top_files": [
+            "sympy/printing/latex.py",
+            "sympy/utilities/codegen.py",
+            "sympy/parsing/autolev/_listener_autolev_antlr.py",
+            "sympy/simplify/simplify.py",
+            "sympy/core/expr.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 28704,
+          "approx_tokens": 7176,
+          "retrieval_ms": 653.561,
+          "files_in_snapshot": 1890,
+          "files_indexed": 1756,
+          "python_files_parsed": 1490,
+          "index_s": 71.39
+        },
+        {
+          "gold_ranks": {
+            "sympy/polys/domains/polynomialring.py": 266
+          },
+          "first_gold_rank": 266,
+          "mrr": 0.0038,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": null,
+          "case_id": "sympy__sympy-12236",
+          "split": "swebench_lite",
+          "repo": "sympy/sympy",
+          "url": "https://github.com/sympy/sympy/pull/12236",
+          "gold_files": [
+            "sympy/polys/domains/polynomialring.py"
+          ],
+          "gold_symbols": [
+            "PolynomialRing.from_FractionField"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 614,
+          "top_files": [
+            "sympy/polys/polytools.py",
+            "sympy/solvers/solvers.py",
+            "sympy/core/expr.py",
+            "sympy/utilities/codegen.py",
+            "sympy/solvers/solveset.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 30657,
+          "approx_tokens": 7664,
+          "retrieval_ms": 868.406,
+          "files_in_snapshot": 1422,
+          "files_indexed": 1339,
+          "python_files_parsed": 1106,
+          "index_s": 51.88
+        },
+        {
+          "gold_ranks": {
+            "sympy/printing/latex.py": 2
+          },
+          "first_gold_rank": 2,
+          "mrr": 0.5,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "sympy__sympy-14774",
+          "split": "swebench_lite",
+          "repo": "sympy/sympy",
+          "url": "https://github.com/sympy/sympy/pull/14774",
+          "gold_files": [
+            "sympy/printing/latex.py"
+          ],
+          "gold_symbols": [
+            "LatexPrinter._print_Function"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 653,
+          "top_files": [
+            "sympy/polys/polytools.py",
+            "sympy/printing/latex.py",
+            "sympy/parsing/latex/_antlr/latexparser.py",
+            "sympy/functions/elementary/trigonometric.py",
+            "sympy/geometry/line.py"
+          ],
+          "top_symbols": [],
+          "context_chars": 30545,
+          "approx_tokens": 7636,
+          "retrieval_ms": 705.106,
+          "files_in_snapshot": 1557,
+          "files_indexed": 1447,
+          "python_files_parsed": 1211,
+          "index_s": 56.41
+        }
+      ],
+      "all": {
+        "cases": 36,
+        "all_gold_in_top1": {
+          "num": 4,
+          "den": 36,
+          "rate": 0.1111
+        },
+        "mean_recall@1": 0.1111,
+        "all_gold_in_top3": {
+          "num": 10,
+          "den": 36,
+          "rate": 0.2778
+        },
+        "mean_recall@3": 0.2778,
+        "all_gold_in_top5": {
+          "num": 14,
+          "den": 36,
+          "rate": 0.3889
+        },
+        "mean_recall@5": 0.3889,
+        "mrr": 0.2443,
+        "symbol_hit@5": null,
+        "mean_context_chars": 28484,
+        "median_retrieval_ms": 169.21
+      },
+      "by_repo": {
+        "astropy/astropy": {
+          "cases": 3,
+          "all_gold_in_top1": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_recall@1": 0.3333,
+          "all_gold_in_top3": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_recall@3": 0.3333,
+          "all_gold_in_top5": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.6667
+          },
+          "mean_recall@5": 0.6667,
+          "mrr": 0.429,
+          "symbol_hit@5": null,
+          "mean_context_chars": 28718,
+          "median_retrieval_ms": 290.29
+        },
+        "django/django": {
+          "cases": 3,
+          "all_gold_in_top1": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_recall@1": 0.0,
+          "all_gold_in_top3": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_recall@3": 0.0,
+          "all_gold_in_top5": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_recall@5": 0.0,
+          "mrr": 0.063,
+          "symbol_hit@5": null,
+          "mean_context_chars": 28270,
+          "median_retrieval_ms": 413.67
+        },
+        "matplotlib/matplotlib": {
+          "cases": 3,
+          "all_gold_in_top1": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_recall@1": 0.0,
+          "all_gold_in_top3": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_recall@3": 0.3333,
+          "all_gold_in_top5": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_recall@5": 0.3333,
+          "mrr": 0.1571,
+          "symbol_hit@5": null,
+          "mean_context_chars": 28704,
+          "median_retrieval_ms": 307.77
+        },
+        "mwaskom/seaborn": {
+          "cases": 3,
+          "all_gold_in_top1": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_recall@1": 0.0,
+          "all_gold_in_top3": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_recall@3": 0.3333,
+          "all_gold_in_top5": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_recall@5": 0.3333,
+          "mrr": 0.2115,
+          "symbol_hit@5": null,
+          "mean_context_chars": 28333,
+          "median_retrieval_ms": 97.36
+        },
+        "pallets/flask": {
+          "cases": 3,
+          "all_gold_in_top1": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_recall@1": 0.0,
+          "all_gold_in_top3": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.6667
+          },
+          "mean_recall@3": 0.6667,
+          "all_gold_in_top5": {
+            "num": 3,
+            "den": 3,
+            "rate": 1.0
+          },
+          "mean_recall@5": 1.0,
+          "mrr": 0.4,
+          "symbol_hit@5": null,
+          "mean_context_chars": 28107,
+          "median_retrieval_ms": 18.61
+        },
+        "psf/requests": {
+          "cases": 3,
+          "all_gold_in_top1": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.6667
+          },
+          "mean_recall@1": 0.6667,
+          "all_gold_in_top3": {
+            "num": 3,
+            "den": 3,
+            "rate": 1.0
+          },
+          "mean_recall@3": 1.0,
+          "all_gold_in_top5": {
+            "num": 3,
+            "den": 3,
+            "rate": 1.0
+          },
+          "mean_recall@5": 1.0,
+          "mrr": 0.8333,
+          "symbol_hit@5": null,
+          "mean_context_chars": 25738,
+          "median_retrieval_ms": 16.61
+        },
+        "pydata/xarray": {
+          "cases": 3,
+          "all_gold_in_top1": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_recall@1": 0.0,
+          "all_gold_in_top3": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_recall@3": 0.0,
+          "all_gold_in_top5": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_recall@5": 0.3333,
+          "mrr": 0.1222,
+          "symbol_hit@5": null,
+          "mean_context_chars": 28837,
+          "median_retrieval_ms": 62.71
+        },
+        "pylint-dev/pylint": {
+          "cases": 3,
+          "all_gold_in_top1": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_recall@1": 0.0,
+          "all_gold_in_top3": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_recall@3": 0.0,
+          "all_gold_in_top5": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_recall@5": 0.0,
+          "mrr": 0.0366,
+          "symbol_hit@5": null,
+          "mean_context_chars": 28662,
+          "median_retrieval_ms": 221.06
+        },
+        "pytest-dev/pytest": {
+          "cases": 3,
+          "all_gold_in_top1": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_recall@1": 0.0,
+          "all_gold_in_top3": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_recall@3": 0.0,
+          "all_gold_in_top5": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_recall@5": 0.3333,
+          "mrr": 0.0826,
+          "symbol_hit@5": null,
+          "mean_context_chars": 29600,
+          "median_retrieval_ms": 141.2
+        },
+        "scikit-learn/scikit-learn": {
+          "cases": 3,
+          "all_gold_in_top1": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_recall@1": 0.0,
+          "all_gold_in_top3": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_recall@3": 0.0,
+          "all_gold_in_top5": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_recall@5": 0.0,
+          "mrr": 0.0804,
+          "symbol_hit@5": null,
+          "mean_context_chars": 28585,
+          "median_retrieval_ms": 323.84
+        },
+        "sphinx-doc/sphinx": {
+          "cases": 3,
+          "all_gold_in_top1": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_recall@1": 0.3333,
+          "all_gold_in_top3": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_recall@3": 0.3333,
+          "all_gold_in_top5": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_recall@5": 0.3333,
+          "mrr": 0.3429,
+          "symbol_hit@5": null,
+          "mean_context_chars": 28291,
+          "median_retrieval_ms": 141.45
+        },
+        "sympy/sympy": {
+          "cases": 3,
+          "all_gold_in_top1": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_recall@1": 0.0,
+          "all_gold_in_top3": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_recall@3": 0.3333,
+          "all_gold_in_top5": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_recall@5": 0.3333,
+          "mrr": 0.1727,
+          "symbol_hit@5": null,
+          "mean_context_chars": 29969,
+          "median_retrieval_ms": 705.11
+        }
+      }
+    },
+    "repopilot_symbol_aware": {
+      "per_case": [
+        {
+          "gold_ranks": {
+            "astropy/io/fits/fitsrec.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "astropy__astropy-6938",
+          "split": "swebench_lite",
+          "repo": "astropy/astropy",
+          "url": "https://github.com/astropy/astropy/pull/6938",
+          "gold_files": [
+            "astropy/io/fits/fitsrec.py"
+          ],
+          "gold_symbols": [
+            "FITS_rec._scale_back_ascii"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 39,
+          "top_files": [
+            "astropy/io/fits/fitsrec.py",
+            "astropy/table/index.py",
+            "astropy/table/bst.py",
+            "astropy/io/fits/util.py",
+            "astropy/io/fits/card.py"
+          ],
+          "top_symbols": [
+            "encode_ascii",
+            "Node.replace",
+            "Index.replace",
+            "SlicedIndex.replace",
+            "FITS_rec._scale_back_ascii"
+          ],
+          "context_chars": 11068,
+          "approx_tokens": 2767,
+          "retrieval_ms": 41.629,
+          "files_in_snapshot": 1793,
+          "files_indexed": 954,
+          "python_files_parsed": 700,
+          "index_s": 18.56
+        },
+        {
+          "gold_ranks": {
+            "astropy/wcs/wcs.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "astropy__astropy-7746",
+          "split": "swebench_lite",
+          "repo": "astropy/astropy",
+          "url": "https://github.com/astropy/astropy/pull/7746",
+          "gold_files": [
+            "astropy/wcs/wcs.py"
+          ],
+          "gold_symbols": [
+            "WCS._array_converter._return_list_of_arrays",
+            "WCS._array_converter._return_single_array"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 29,
+          "top_files": [
+            "astropy/wcs/wcs.py",
+            "astropy/wcs/utils.py",
+            "astropy/visualization/wcsaxes/core.py",
+            "astropy/visualization/wcsaxes/coordinate_helpers.py",
+            "astropy/stats/funcs.py"
+          ],
+          "top_symbols": [
+            "WCS._array_converter",
+            "WCS._array_converter._return_list_of_arrays",
+            "WCS._denormalize_sky",
+            "WCS._normalize_sky",
+            "WCS"
+          ],
+          "context_chars": 10260,
+          "approx_tokens": 2565,
+          "retrieval_ms": 66.786,
+          "files_in_snapshot": 1840,
+          "files_indexed": 1000,
+          "python_files_parsed": 719,
+          "index_s": 15.49
+        },
+        {
+          "gold_ranks": {
+            "astropy/io/ascii/qdp.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "astropy__astropy-14365",
+          "split": "swebench_lite",
+          "repo": "astropy/astropy",
+          "url": "https://github.com/astropy/astropy/pull/14365",
+          "gold_files": [
+            "astropy/io/ascii/qdp.py"
+          ],
+          "gold_symbols": [
+            "_line_type",
+            "_get_tables_from_qdp_file"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 31,
+          "top_files": [
+            "astropy/io/ascii/qdp.py",
+            "astropy/table/table.py",
+            "astropy/io/fits/scripts/fitsheader.py",
+            "astropy/io/ascii/mrt.py",
+            "astropy/io/ascii/cds.py"
+          ],
+          "top_symbols": [
+            "QDP",
+            "_line_type",
+            "Cds",
+            "Table",
+            "Table"
+          ],
+          "context_chars": 11389,
+          "approx_tokens": 2847,
+          "retrieval_ms": 192.737,
+          "files_in_snapshot": 1870,
+          "files_indexed": 1362,
+          "python_files_parsed": 942,
+          "index_s": 35.72
+        },
+        {
+          "gold_ranks": {
+            "django/core/validators.py": 2
+          },
+          "first_gold_rank": 2,
+          "mrr": 0.5,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "django__django-15202",
+          "split": "swebench_lite",
+          "repo": "django/django",
+          "url": "https://github.com/django/django/pull/15202",
+          "gold_files": [
+            "django/core/validators.py"
+          ],
+          "gold_symbols": [
+            "URLValidator.__call__"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 139,
+          "top_files": [
+            "django/forms/fields.py",
+            "django/core/validators.py",
+            "django/contrib/gis/management/commands/ogrinspect.py",
+            "django/contrib/postgres/fields/array.py",
+            "django/contrib/staticfiles/handlers.py"
+          ],
+          "top_symbols": [
+            "URLValidator.__call__",
+            "RegexValidator.__call__",
+            "EmailValidator.__call__",
+            "BaseValidator.__call__",
+            "DecimalValidator.__call__"
+          ],
+          "context_chars": 13815,
+          "approx_tokens": 3453,
+          "retrieval_ms": 882.014,
+          "files_in_snapshot": 6584,
+          "files_indexed": 3370,
+          "python_files_parsed": 2723,
+          "index_s": 76.22
+        },
+        {
+          "gold_ranks": {
+            "django/utils/decorators.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "django__django-14787",
+          "split": "swebench_lite",
+          "repo": "django/django",
+          "url": "https://github.com/django/django/pull/14787",
+          "gold_files": [
+            "django/utils/decorators.py"
+          ],
+          "gold_symbols": [
+            "_multi_decorate._wrapper"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 42,
+          "top_files": [
+            "django/utils/decorators.py",
+            "django/views/decorators/debug.py",
+            "django/utils/asyncio.py",
+            "django/template/library.py",
+            "django/utils/functional.py"
+          ],
+          "top_symbols": [
+            "_multi_decorate",
+            "_multi_decorate._wrapper",
+            "make_middleware_decorator._make_decorator._decorator._wrapped_view",
+            "make_middleware_decorator._make_decorator",
+            "make_middleware_decorator._make_decorator._decorator"
+          ],
+          "context_chars": 17010,
+          "approx_tokens": 4252,
+          "retrieval_ms": 169.946,
+          "files_in_snapshot": 6539,
+          "files_indexed": 3354,
+          "python_files_parsed": 2714,
+          "index_s": 37.51
+        },
+        {
+          "gold_ranks": {
+            "django/utils/autoreload.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": false,
+          "case_id": "django__django-11422",
+          "split": "swebench_lite",
+          "repo": "django/django",
+          "url": "https://github.com/django/django/pull/11422",
+          "gold_files": [
+            "django/utils/autoreload.py"
+          ],
+          "gold_symbols": [
+            "iter_modules_and_files"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 51,
+          "top_files": [
+            "django/utils/autoreload.py",
+            "django/core/management/commands/runserver.py",
+            "django/core/management/__init__.py",
+            "django/template/backends/jinja2.py",
+            "django/contrib/contenttypes/fields.py"
+          ],
+          "top_symbols": [
+            "StatReloader",
+            "run_with_reloader",
+            "get_reloader",
+            "start_django",
+            "StatReloader.snapshot_files"
+          ],
+          "context_chars": 7976,
+          "approx_tokens": 1994,
+          "retrieval_ms": 123.488,
+          "files_in_snapshot": 6075,
+          "files_indexed": 3080,
+          "python_files_parsed": 2547,
+          "index_s": 37.18
+        },
+        {
+          "gold_ranks": {
+            "lib/matplotlib/figure.py": 2
+          },
+          "first_gold_rank": 2,
+          "mrr": 0.5,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": false,
+          "case_id": "matplotlib__matplotlib-25433",
+          "split": "swebench_lite",
+          "repo": "matplotlib/matplotlib",
+          "url": "https://github.com/matplotlib/matplotlib/pull/25433",
+          "gold_files": [
+            "lib/matplotlib/figure.py"
+          ],
+          "gold_symbols": [
+            "FigureBase.delaxes"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 22,
+          "top_files": [
+            "lib/matplotlib/widgets.py",
+            "lib/matplotlib/figure.py",
+            "lib/matplotlib/pyplot.py",
+            "lib/matplotlib/patches.py",
+            "lib/matplotlib/backends/backend_qtagg.py"
+          ],
+          "top_symbols": [
+            "RangeSlider",
+            "Button.on_clicked",
+            "Slider.on_changed",
+            "RangeSlider.on_changed",
+            "CheckButtons.on_clicked"
+          ],
+          "context_chars": 23707,
+          "approx_tokens": 5926,
+          "retrieval_ms": 47.156,
+          "files_in_snapshot": 4407,
+          "files_indexed": 1307,
+          "python_files_parsed": 891,
+          "index_s": 21.62
+        },
+        {
+          "gold_ranks": {
+            "lib/matplotlib/cbook.py": null
+          },
+          "first_gold_rank": null,
+          "mrr": 0.0,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": false,
+          "case_id": "matplotlib__matplotlib-25332",
+          "split": "swebench_lite",
+          "repo": "matplotlib/matplotlib",
+          "url": "https://github.com/matplotlib/matplotlib/pull/25332",
+          "gold_files": [
+            "lib/matplotlib/cbook.py"
+          ],
+          "gold_symbols": [
+            "Grouper"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 53,
+          "top_files": [
+            "lib/matplotlib/figure.py",
+            "lib/matplotlib/axes/_base.py",
+            "galleries/examples/text_labels_and_annotations/align_ylabels.py",
+            "lib/matplotlib/_api/__init__.py",
+            "lib/matplotlib/artist.py"
+          ],
+          "top_symbols": [
+            "FigureBase.align_labels",
+            "FigureBase.align_ylabels",
+            "FigureBase.align_xlabels",
+            "_AxesBase.set_ylabel",
+            "FigureBase.add_subplot"
+          ],
+          "context_chars": 22617,
+          "approx_tokens": 5654,
+          "retrieval_ms": 43.458,
+          "files_in_snapshot": 4402,
+          "files_indexed": 1304,
+          "python_files_parsed": 891,
+          "index_s": 14.43
+        },
+        {
+          "gold_ranks": {
+            "lib/matplotlib/colors.py": 10
+          },
+          "first_gold_rank": 10,
+          "mrr": 0.1,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": false,
+          "case_id": "matplotlib__matplotlib-25079",
+          "split": "swebench_lite",
+          "repo": "matplotlib/matplotlib",
+          "url": "https://github.com/matplotlib/matplotlib/pull/25079",
+          "gold_files": [
+            "lib/matplotlib/colors.py"
+          ],
+          "gold_symbols": [
+            "Normalize.autoscale"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 129,
+          "top_files": [
+            "tutorials/colors/colormapnorms.py",
+            "doc/sphinxext/gallery_order.py",
+            "examples/misc/demo_agg_filter.py",
+            "examples/units/basic_units.py",
+            "lib/matplotlib/_docstring.py"
+          ],
+          "top_symbols": [
+            "MplExplicitOrder.__call__",
+            "MplExplicitSubOrder.__call__",
+            "UpdateDist.__call__",
+            "UpdatingRect.__call__",
+            "MidpointNormalize.__call__"
+          ],
+          "context_chars": 6531,
+          "approx_tokens": 1632,
+          "retrieval_ms": 246.426,
+          "files_in_snapshot": 4467,
+          "files_indexed": 1377,
+          "python_files_parsed": 899,
+          "index_s": 18.64
+        },
+        {
+          "gold_ranks": {
+            "seaborn/_stats/regression.py": 3
+          },
+          "first_gold_rank": 3,
+          "mrr": 0.3333,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": false,
+          "case_id": "mwaskom__seaborn-3010",
+          "split": "swebench_lite",
+          "repo": "mwaskom/seaborn",
+          "url": "https://github.com/mwaskom/seaborn/pull/3010",
+          "gold_files": [
+            "seaborn/_stats/regression.py"
+          ],
+          "gold_symbols": [
+            "PolyFit.__call__"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 31,
+          "top_files": [
+            "seaborn/_core/plot.py",
+            "seaborn/_core/groupby.py",
+            "seaborn/_stats/regression.py",
+            "seaborn/_stats/aggregation.py",
+            "seaborn/_core/moves.py"
+          ],
+          "top_symbols": [
+            "GroupBy",
+            "Plotter._compute_stats",
+            "Plotter._setup_scales",
+            "Plotter._repr_png_",
+            "PolyFit"
+          ],
+          "context_chars": 19589,
+          "approx_tokens": 4897,
+          "retrieval_ms": 48.731,
+          "files_in_snapshot": 286,
+          "files_indexed": 185,
+          "python_files_parsed": 145,
+          "index_s": 3.64
+        },
+        {
+          "gold_ranks": {
+            "seaborn/axisgrid.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "mwaskom__seaborn-3407",
+          "split": "swebench_lite",
+          "repo": "mwaskom/seaborn",
+          "url": "https://github.com/mwaskom/seaborn/pull/3407",
+          "gold_files": [
+            "seaborn/axisgrid.py"
+          ],
+          "gold_symbols": [
+            "PairGrid.map_diag"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 16,
+          "top_files": [
+            "seaborn/axisgrid.py",
+            "seaborn/relational.py",
+            "seaborn/external/docscrape.py",
+            "seaborn/categorical.py",
+            "seaborn/_core/groupby.py"
+          ],
+          "top_symbols": [
+            "PairGrid.map_diag",
+            "pairplot",
+            "PairGrid",
+            "PairGrid._map_diag_iter_hue",
+            "BoxPlotContainer.__getitem__"
+          ],
+          "context_chars": 16135,
+          "approx_tokens": 4033,
+          "retrieval_ms": 29.532,
+          "files_in_snapshot": 327,
+          "files_indexed": 199,
+          "python_files_parsed": 153,
+          "index_s": 2.98
+        },
+        {
+          "gold_ranks": {
+            "seaborn/_core/scales.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "mwaskom__seaborn-3190",
+          "split": "swebench_lite",
+          "repo": "mwaskom/seaborn",
+          "url": "https://github.com/mwaskom/seaborn/pull/3190",
+          "gold_files": [
+            "seaborn/_core/scales.py"
+          ],
+          "gold_symbols": [
+            "ContinuousBase._setup"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 25,
+          "top_files": [
+            "seaborn/_core/scales.py",
+            "seaborn/_core/plot.py",
+            "seaborn/_marks/bar.py",
+            "seaborn/_marks/line.py",
+            "seaborn/_marks/area.py"
+          ],
+          "top_symbols": [
+            "ContinuousBase._setup",
+            "Plotter._setup_scales",
+            "Plotter._compute_stats",
+            "Nominal._setup",
+            "Plot._plot"
+          ],
+          "context_chars": 23162,
+          "approx_tokens": 5790,
+          "retrieval_ms": 32.185,
+          "files_in_snapshot": 324,
+          "files_indexed": 197,
+          "python_files_parsed": 153,
+          "index_s": 2.68
+        },
+        {
+          "gold_ranks": {
+            "src/flask/cli.py": 4
+          },
+          "first_gold_rank": 4,
+          "mrr": 0.25,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": false,
+          "case_id": "pallets__flask-5063",
+          "split": "swebench_lite",
+          "repo": "pallets/flask",
+          "url": "https://github.com/pallets/flask/pull/5063",
+          "gold_files": [
+            "src/flask/cli.py"
+          ],
+          "gold_symbols": [
+            "routes_command"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 17,
+          "top_files": [
+            "src/flask/app.py",
+            "src/flask/scaffold.py",
+            "src/flask/blueprints.py",
+            "src/flask/cli.py",
+            "src/flask/sessions.py"
+          ],
+          "top_symbols": [
+            "Flask.register_blueprint",
+            "Scaffold.add_url_rule",
+            "BlueprintSetupState.add_url_rule",
+            "Blueprint.add_url_rule",
+            "Blueprint.register"
+          ],
+          "context_chars": 20833,
+          "approx_tokens": 5208,
+          "retrieval_ms": 11.165,
+          "files_in_snapshot": 253,
+          "files_indexed": 198,
+          "python_files_parsed": 80,
+          "index_s": 3.58
+        },
+        {
+          "gold_ranks": {
+            "src/flask/config.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "pallets__flask-4992",
+          "split": "swebench_lite",
+          "repo": "pallets/flask",
+          "url": "https://github.com/pallets/flask/pull/4992",
+          "gold_files": [
+            "src/flask/config.py"
+          ],
+          "gold_symbols": [
+            "Config.from_file"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 12,
+          "top_files": [
+            "src/flask/config.py",
+            "src/flask/testing.py",
+            "src/flask/json/__init__.py",
+            "src/flask/json/provider.py",
+            "src/flask/scaffold.py"
+          ],
+          "top_symbols": [
+            "Config.from_file",
+            "Config.from_mapping",
+            "FlaskClient.open",
+            "load",
+            "JSONProvider.load"
+          ],
+          "context_chars": 23747,
+          "approx_tokens": 5936,
+          "retrieval_ms": 7.733,
+          "files_in_snapshot": 250,
+          "files_indexed": 196,
+          "python_files_parsed": 80,
+          "index_s": 1.77
+        },
+        {
+          "gold_ranks": {
+            "src/flask/blueprints.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "pallets__flask-4045",
+          "split": "swebench_lite",
+          "repo": "pallets/flask",
+          "url": "https://github.com/pallets/flask/pull/4045",
+          "gold_files": [
+            "src/flask/blueprints.py"
+          ],
+          "gold_symbols": [
+            "Blueprint.__init__",
+            "Blueprint.add_url_rule"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 8,
+          "top_files": [
+            "src/flask/blueprints.py",
+            "src/flask/scaffold.py",
+            "src/flask/app.py",
+            "src/flask/helpers.py",
+            "src/flask/ctx.py"
+          ],
+          "top_symbols": [
+            "Scaffold.add_url_rule",
+            "Flask.add_url_rule",
+            "BlueprintSetupState.add_url_rule",
+            "Blueprint.record",
+            "Blueprint.add_url_rule"
+          ],
+          "context_chars": 12685,
+          "approx_tokens": 3171,
+          "retrieval_ms": 3.193,
+          "files_in_snapshot": 235,
+          "files_indexed": 185,
+          "python_files_parsed": 75,
+          "index_s": 2.78
+        },
+        {
+          "gold_ranks": {
+            "requests/adapters.py": 6
+          },
+          "first_gold_rank": 6,
+          "mrr": 0.1667,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": false,
+          "case_id": "psf__requests-2674",
+          "split": "swebench_lite",
+          "repo": "psf/requests",
+          "url": "https://github.com/psf/requests/pull/2674",
+          "gold_files": [
+            "requests/adapters.py"
+          ],
+          "gold_symbols": [
+            "HTTPAdapter.send"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 14,
+          "top_files": [
+            "requests/packages/urllib3/exceptions.py",
+            "requests/packages/urllib3/connectionpool.py",
+            "requests/packages/urllib3/response.py",
+            "requests/models.py",
+            "requests/exceptions.py"
+          ],
+          "top_symbols": [
+            "TimeoutError",
+            "DecodeError",
+            "ConnectTimeoutError",
+            "ReadTimeoutError",
+            "HTTPConnectionPool"
+          ],
+          "context_chars": 1743,
+          "approx_tokens": 435,
+          "retrieval_ms": 3.124,
+          "files_in_snapshot": 132,
+          "files_indexed": 109,
+          "python_files_parsed": 83,
+          "index_s": 2.42
+        },
+        {
+          "gold_ranks": {
+            "requests/sessions.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "psf__requests-1963",
+          "split": "swebench_lite",
+          "repo": "psf/requests",
+          "url": "https://github.com/psf/requests/pull/1963",
+          "gold_files": [
+            "requests/sessions.py"
+          ],
+          "gold_symbols": [
+            "SessionRedirectMixin.resolve_redirects"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 22,
+          "top_files": [
+            "requests/sessions.py",
+            "requests/models.py",
+            "requests/packages/urllib3/connectionpool.py",
+            "requests/packages/urllib3/poolmanager.py",
+            "requests/packages/urllib3/util.py"
+          ],
+          "top_symbols": [
+            "SessionRedirectMixin.resolve_redirects",
+            "Session",
+            "Session.send",
+            "SessionRedirectMixin",
+            "TooManyRedirects"
+          ],
+          "context_chars": 23923,
+          "approx_tokens": 5980,
+          "retrieval_ms": 3.955,
+          "files_in_snapshot": 121,
+          "files_indexed": 99,
+          "python_files_parsed": 76,
+          "index_s": 1.77
+        },
+        {
+          "gold_ranks": {
+            "requests/models.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "psf__requests-863",
+          "split": "swebench_lite",
+          "repo": "psf/requests",
+          "url": "https://github.com/psf/requests/pull/863",
+          "gold_files": [
+            "requests/models.py"
+          ],
+          "gold_symbols": [
+            "Request.register_hook"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 20,
+          "top_files": [
+            "requests/models.py",
+            "requests/sessions.py",
+            "requests/packages/oauthlib/common.py",
+            "requests/api.py",
+            "requests/hooks.py"
+          ],
+          "top_symbols": [
+            "Request",
+            "Request.register_hook",
+            "Request",
+            "Request.send",
+            "Response"
+          ],
+          "context_chars": 1375,
+          "approx_tokens": 343,
+          "retrieval_ms": 4.683,
+          "files_in_snapshot": 167,
+          "files_indexed": 144,
+          "python_files_parsed": 125,
+          "index_s": 3.14
+        },
+        {
+          "gold_ranks": {
+            "xarray/core/formatting.py": null
+          },
+          "first_gold_rank": null,
+          "mrr": 0.0,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": false,
+          "case_id": "pydata__xarray-4248",
+          "split": "swebench_lite",
+          "repo": "pydata/xarray",
+          "url": "https://github.com/pydata/xarray/pull/4248",
+          "gold_files": [
+            "xarray/core/formatting.py"
+          ],
+          "gold_symbols": [
+            "inline_variable_array_repr"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 12,
+          "top_files": [
+            "xarray/core/dataarray.py",
+            "xarray/coding/cftimeindex.py",
+            "xarray/core/common.py",
+            "xarray/conventions.py",
+            "xarray/core/duck_array_ops.py"
+          ],
+          "top_symbols": [
+            "DataArray.differentiate",
+            "DataArray.integrate",
+            "DataArray.sortby",
+            "DataWithCoords.groupby",
+            "DataArray"
+          ],
+          "context_chars": 12992,
+          "approx_tokens": 3248,
+          "retrieval_ms": 11.813,
+          "files_in_snapshot": 260,
+          "files_indexed": 210,
+          "python_files_parsed": 143,
+          "index_s": 5.08
+        },
+        {
+          "gold_ranks": {
+            "xarray/core/groupby.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": false,
+          "case_id": "pydata__xarray-5131",
+          "split": "swebench_lite",
+          "repo": "pydata/xarray",
+          "url": "https://github.com/pydata/xarray/pull/5131",
+          "gold_files": [
+            "xarray/core/groupby.py"
+          ],
+          "gold_symbols": [
+            "GroupBy.__repr__"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 16,
+          "top_files": [
+            "xarray/core/groupby.py",
+            "xarray/core/combine.py",
+            "xarray/core/computation.py",
+            "xarray/core/common.py",
+            "xarray/core/dataarray.py"
+          ],
+          "top_symbols": [
+            "DatasetGroupBy",
+            "combine_by_coords",
+            "combine_nested",
+            "apply_ufunc",
+            "GroupBy"
+          ],
+          "context_chars": 18672,
+          "approx_tokens": 4668,
+          "retrieval_ms": 23.297,
+          "files_in_snapshot": 284,
+          "files_indexed": 226,
+          "python_files_parsed": 148,
+          "index_s": 4.87
+        },
+        {
+          "gold_ranks": {
+            "xarray/core/concat.py": 2
+          },
+          "first_gold_rank": 2,
+          "mrr": 0.5,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": false,
+          "case_id": "pydata__xarray-3364",
+          "split": "swebench_lite",
+          "repo": "pydata/xarray",
+          "url": "https://github.com/pydata/xarray/pull/3364",
+          "gold_files": [
+            "xarray/core/concat.py"
+          ],
+          "gold_symbols": [
+            "_dataset_concat"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 24,
+          "top_files": [
+            "xarray/core/variable.py",
+            "xarray/core/concat.py",
+            "xarray/core/combine.py",
+            "xarray/core/merge.py",
+            "xarray/core/ops.py"
+          ],
+          "top_symbols": [
+            "concat",
+            "Variable.concat",
+            "concat",
+            "IndexVariable.concat",
+            "_old_auto_combine"
+          ],
+          "context_chars": 23497,
+          "approx_tokens": 5874,
+          "retrieval_ms": 13.909,
+          "files_in_snapshot": 234,
+          "files_indexed": 194,
+          "python_files_parsed": 137,
+          "index_s": 4.53
+        },
+        {
+          "gold_ranks": {
+            "pylint/lint/expand_modules.py": 140
+          },
+          "first_gold_rank": 140,
+          "mrr": 0.0071,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": false,
+          "case_id": "pylint-dev__pylint-7114",
+          "split": "swebench_lite",
+          "repo": "pylint-dev/pylint",
+          "url": "https://github.com/pylint-dev/pylint/pull/7114",
+          "gold_files": [
+            "pylint/lint/expand_modules.py"
+          ],
+          "gold_symbols": [
+            "expand_modules"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 180,
+          "top_files": [
+            "pylint/lint/run.py",
+            "pylint/lint/pylinter.py",
+            "doc/data/messages/n/non-parent-init-called/bad.py",
+            "doc/data/messages/n/non-parent-init-called/good.py",
+            "doc/data/messages/s/super-init-not-called/bad.py"
+          ],
+          "top_symbols": [
+            "Run.__init__",
+            "_make_linter_options",
+            "Foo.__init__",
+            "Foo.__init__",
+            "Student.__init__"
+          ],
+          "context_chars": 11026,
+          "approx_tokens": 2756,
+          "retrieval_ms": 115.186,
+          "files_in_snapshot": 3382,
+          "files_indexed": 2983,
+          "python_files_parsed": 1923,
+          "index_s": 38.16
+        },
+        {
+          "gold_ranks": {
+            "pylint/lint/expand_modules.py": 121
+          },
+          "first_gold_rank": 121,
+          "mrr": 0.0083,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": false,
+          "case_id": "pylint-dev__pylint-7080",
+          "split": "swebench_lite",
+          "repo": "pylint-dev/pylint",
+          "url": "https://github.com/pylint-dev/pylint/pull/7080",
+          "gold_files": [
+            "pylint/lint/expand_modules.py"
+          ],
+          "gold_symbols": [
+            "_is_ignored_file"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 148,
+          "top_files": [
+            "pylint/checkers/variables.py",
+            "pylint/checkers/similar.py",
+            "pylint/checkers/design_analysis.py",
+            "pylint/pyreverse/main.py",
+            "doc/data/messages/n/non-parent-init-called/bad.py"
+          ],
+          "top_symbols": [
+            "Foo.__init__",
+            "Foo.__init__",
+            "Student.__init__",
+            "Student.__init__",
+            "Student.__init__"
+          ],
+          "context_chars": 14197,
+          "approx_tokens": 3549,
+          "retrieval_ms": 233.692,
+          "files_in_snapshot": 3323,
+          "files_indexed": 2964,
+          "python_files_parsed": 1908,
+          "index_s": 20.84
+        },
+        {
+          "gold_ranks": {
+            "pylint/config/argument.py": 7
+          },
+          "first_gold_rank": 7,
+          "mrr": 0.1429,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": false,
+          "case_id": "pylint-dev__pylint-7228",
+          "split": "swebench_lite",
+          "repo": "pylint-dev/pylint",
+          "url": "https://github.com/pylint-dev/pylint/pull/7228",
+          "gold_files": [
+            "pylint/config/argument.py"
+          ],
+          "gold_symbols": [
+            "_regexp_csv_transfomer"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 161,
+          "top_files": [
+            "pylint/config/arguments_manager.py",
+            "pylint/lint/run.py",
+            "pylint/config/config_initialization.py",
+            "pylint/__init__.py",
+            "pylint/pyreverse/main.py"
+          ],
+          "top_symbols": [
+            "_config_initialization",
+            "_ArgumentsManager._parse_configuration_file",
+            "Run.__init__",
+            "Run.__init__",
+            "Primer.__init__"
+          ],
+          "context_chars": 19713,
+          "approx_tokens": 4928,
+          "retrieval_ms": 201.328,
+          "files_in_snapshot": 3379,
+          "files_indexed": 2983,
+          "python_files_parsed": 1923,
+          "index_s": 20.23
+        },
+        {
+          "gold_ranks": {
+            "src/_pytest/_code/source.py": null
+          },
+          "first_gold_rank": null,
+          "mrr": 0.0,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": false,
+          "case_id": "pytest-dev__pytest-9359",
+          "split": "swebench_lite",
+          "repo": "pytest-dev/pytest",
+          "url": "https://github.com/pytest-dev/pytest/pull/9359",
+          "gold_files": [
+            "src/_pytest/_code/source.py"
+          ],
+          "gold_symbols": [
+            "get_statement_startend2"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 7,
+          "top_files": [
+            "src/_pytest/terminal.py",
+            "src/_pytest/doctest.py",
+            "src/_pytest/config/__init__.py",
+            "src/_pytest/pathlib.py",
+            "src/_pytest/capture.py"
+          ],
+          "top_symbols": [
+            "TerminalReporter",
+            "_plugin_nameversions",
+            "Config",
+            "DoctestItem",
+            "ensure_extended_length_path"
+          ],
+          "context_chars": 2697,
+          "approx_tokens": 674,
+          "retrieval_ms": 36.843,
+          "files_in_snapshot": 622,
+          "files_indexed": 571,
+          "python_files_parsed": 244,
+          "index_s": 9.59
+        },
+        {
+          "gold_ranks": {
+            "src/_pytest/_io/saferepr.py": 3
+          },
+          "first_gold_rank": 3,
+          "mrr": 0.3333,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": false,
+          "case_id": "pytest-dev__pytest-7168",
+          "split": "swebench_lite",
+          "repo": "pytest-dev/pytest",
+          "url": "https://github.com/pytest-dev/pytest/pull/7168",
+          "gold_files": [
+            "src/_pytest/_io/saferepr.py"
+          ],
+          "gold_symbols": [
+            "_format_repr_exception"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 44,
+          "top_files": [
+            "src/_pytest/_code/code.py",
+            "src/_pytest/reports.py",
+            "src/_pytest/_io/saferepr.py",
+            "src/_pytest/main.py",
+            "src/_pytest/nodes.py"
+          ],
+          "top_symbols": [
+            "FormattedExcinfo.repr_traceback_entry",
+            "FormattedExcinfo.repr_traceback",
+            "SafeRepr",
+            "TestReport.from_item_and_call",
+            "pytest_runtestloop"
+          ],
+          "context_chars": 23591,
+          "approx_tokens": 5897,
+          "retrieval_ms": 91.098,
+          "files_in_snapshot": 484,
+          "files_indexed": 443,
+          "python_files_parsed": 207,
+          "index_s": 6.77
+        },
+        {
+          "gold_ranks": {
+            "src/_pytest/python.py": 3
+          },
+          "first_gold_rank": 3,
+          "mrr": 0.3333,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "pytest-dev__pytest-8906",
+          "split": "swebench_lite",
+          "repo": "pytest-dev/pytest",
+          "url": "https://github.com/pytest-dev/pytest/pull/8906",
+          "gold_files": [
+            "src/_pytest/python.py"
+          ],
+          "gold_symbols": [
+            "Module._importtestmodule"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 19,
+          "top_files": [
+            "src/_pytest/outcomes.py",
+            "src/_pytest/mark/structures.py",
+            "src/_pytest/python.py",
+            "src/pytest/__init__.py",
+            "src/_pytest/config/__init__.py"
+          ],
+          "top_symbols": [
+            "skip",
+            "Module._importtestmodule",
+            "test_foo",
+            "test_foo",
+            "importorskip"
+          ],
+          "context_chars": 22214,
+          "approx_tokens": 5553,
+          "retrieval_ms": 45.782,
+          "files_in_snapshot": 573,
+          "files_indexed": 521,
+          "python_files_parsed": 235,
+          "index_s": 5.62
+        },
+        {
+          "gold_ranks": {
+            "sklearn/utils/_set_output.py": 2
+          },
+          "first_gold_rank": 2,
+          "mrr": 0.5,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": false,
+          "case_id": "scikit-learn__scikit-learn-25747",
+          "split": "swebench_lite",
+          "repo": "scikit-learn/scikit-learn",
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/25747",
+          "gold_files": [
+            "sklearn/utils/_set_output.py"
+          ],
+          "gold_symbols": [
+            "_wrap_in_pandas_container"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 158,
+          "top_files": [
+            "sklearn/pipeline.py",
+            "sklearn/utils/_set_output.py",
+            "sklearn/base.py",
+            "sklearn/_config.py",
+            "sklearn/compose/_column_transformer.py"
+          ],
+          "top_symbols": [
+            "FeatureUnion",
+            "_wrap_data_with_container",
+            "set_config",
+            "BaseEstimator",
+            "_PGNMF.fit_transform"
+          ],
+          "context_chars": 18583,
+          "approx_tokens": 4645,
+          "retrieval_ms": 243.658,
+          "files_in_snapshot": 1522,
+          "files_indexed": 1153,
+          "python_files_parsed": 905,
+          "index_s": 24.81
+        },
+        {
+          "gold_ranks": {
+            "sklearn/ensemble/voting.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": false,
+          "case_id": "scikit-learn__scikit-learn-13779",
+          "split": "swebench_lite",
+          "repo": "scikit-learn/scikit-learn",
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/13779",
+          "gold_files": [
+            "sklearn/ensemble/voting.py"
+          ],
+          "gold_symbols": [
+            "_BaseVoting.fit"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 157,
+          "top_files": [
+            "sklearn/ensemble/voting.py",
+            "sklearn/linear_model/ransac.py",
+            "sklearn/pipeline.py",
+            "sklearn/linear_model/logistic.py",
+            "sklearn/base.py"
+          ],
+          "top_symbols": [
+            "_BaseVoting.set_params",
+            "VotingClassifier",
+            "VotingClassifier.fit",
+            "RANSACRegressor.fit",
+            "LogisticRegression"
+          ],
+          "context_chars": 23718,
+          "approx_tokens": 5929,
+          "retrieval_ms": 48.017,
+          "files_in_snapshot": 1192,
+          "files_indexed": 901,
+          "python_files_parsed": 723,
+          "index_s": 19.15
+        },
+        {
+          "gold_ranks": {
+            "sklearn/linear_model/ridge.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "scikit-learn__scikit-learn-10297",
+          "split": "swebench_lite",
+          "repo": "scikit-learn/scikit-learn",
+          "url": "https://github.com/scikit-learn/scikit-learn/pull/10297",
+          "gold_files": [
+            "sklearn/linear_model/ridge.py"
+          ],
+          "gold_symbols": [
+            "RidgeCV",
+            "RidgeClassifierCV",
+            "RidgeClassifierCV.__init__"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 138,
+          "top_files": [
+            "sklearn/linear_model/ridge.py",
+            "examples/applications/svm_gui.py",
+            "sklearn/calibration.py",
+            "sklearn/cluster/bicluster.py",
+            "sklearn/cluster/birch.py"
+          ],
+          "top_symbols": [
+            "RidgeClassifierCV.__init__",
+            "RidgeClassifierCV",
+            "_PGNMF.__init__",
+            "CaselessPreservingLiteral.__init__",
+            "ReutersParser.__init__"
+          ],
+          "context_chars": 14965,
+          "approx_tokens": 3741,
+          "retrieval_ms": 176.828,
+          "files_in_snapshot": 1105,
+          "files_indexed": 848,
+          "python_files_parsed": 683,
+          "index_s": 15.75
+        },
+        {
+          "gold_ranks": {
+            "sphinx/ext/autodoc/__init__.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": false,
+          "case_id": "sphinx-doc__sphinx-8595",
+          "split": "swebench_lite",
+          "repo": "sphinx-doc/sphinx",
+          "url": "https://github.com/sphinx-doc/sphinx/pull/8595",
+          "gold_files": [
+            "sphinx/ext/autodoc/__init__.py"
+          ],
+          "gold_symbols": [
+            "ModuleDocumenter.get_object_members"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 8,
+          "top_files": [
+            "sphinx/ext/autodoc/__init__.py",
+            "sphinx/ext/apidoc.py",
+            "doc/usage/extensions/example_google.py",
+            "doc/usage/extensions/example_numpy.py",
+            "sphinx/domains/__init__.py"
+          ],
+          "top_symbols": [
+            "ExampleClass.__special__",
+            "ExampleClass.__special__",
+            "Index",
+            "ExampleClass._private",
+            "ExampleClass._private"
+          ],
+          "context_chars": 7164,
+          "approx_tokens": 1791,
+          "retrieval_ms": 14.947,
+          "files_in_snapshot": 1464,
+          "files_indexed": 926,
+          "python_files_parsed": 529,
+          "index_s": 15.29
+        },
+        {
+          "gold_ranks": {
+            "sphinx/builders/manpage.py": 15
+          },
+          "first_gold_rank": 15,
+          "mrr": 0.0667,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": false,
+          "case_id": "sphinx-doc__sphinx-8273",
+          "split": "swebench_lite",
+          "repo": "sphinx-doc/sphinx",
+          "url": "https://github.com/sphinx-doc/sphinx/pull/8273",
+          "gold_files": [
+            "sphinx/builders/manpage.py"
+          ],
+          "gold_symbols": [
+            "ManualPageBuilder.write",
+            "setup"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 20,
+          "top_files": [
+            "sphinx/ext/apidoc.py",
+            "sphinx/cmd/quickstart.py",
+            "sphinx/environment/__init__.py",
+            "sphinx/application.py",
+            "sphinx/ext/autosummary/generate.py"
+          ],
+          "top_symbols": [
+            "DirectoryHTMLBuilder",
+            "ensure_tempdir",
+            "ask_user",
+            "BuildEnvironment.note_dependency",
+            "index"
+          ],
+          "context_chars": 22172,
+          "approx_tokens": 5543,
+          "retrieval_ms": 15.257,
+          "files_in_snapshot": 1442,
+          "files_indexed": 906,
+          "python_files_parsed": 514,
+          "index_s": 9.06
+        },
+        {
+          "gold_ranks": {
+            "sphinx/util/rst.py": null
+          },
+          "first_gold_rank": null,
+          "mrr": 0.0,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": false,
+          "case_id": "sphinx-doc__sphinx-11445",
+          "split": "swebench_lite",
+          "repo": "sphinx-doc/sphinx",
+          "url": "https://github.com/sphinx-doc/sphinx/pull/11445",
+          "gold_files": [
+            "sphinx/util/rst.py"
+          ],
+          "gold_symbols": [
+            "prepend_prolog"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 12,
+          "top_files": [
+            "sphinx/cmd/quickstart.py",
+            "sphinx/cmd/build.py",
+            "sphinx/environment/__init__.py",
+            "sphinx/util/exceptions.py",
+            "sphinx/util/parallel.py"
+          ],
+          "top_symbols": [
+            "ask_user",
+            "_bug_report_info",
+            "save_traceback",
+            "get_parser",
+            "BuildEnvironment.__init__"
+          ],
+          "context_chars": 22253,
+          "approx_tokens": 5563,
+          "retrieval_ms": 29.517,
+          "files_in_snapshot": 1635,
+          "files_indexed": 1028,
+          "python_files_parsed": 572,
+          "index_s": 12.28
+        },
+        {
+          "gold_ranks": {
+            "sympy/functions/elementary/complexes.py": 58
+          },
+          "first_gold_rank": 58,
+          "mrr": 0.0172,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": false,
+          "case_id": "sympy__sympy-21627",
+          "split": "swebench_lite",
+          "repo": "sympy/sympy",
+          "url": "https://github.com/sympy/sympy/pull/21627",
+          "gold_files": [
+            "sympy/functions/elementary/complexes.py"
+          ],
+          "gold_symbols": [
+            "Abs.eval"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 111,
+          "top_files": [
+            "sympy/physics/quantum/operatorordering.py",
+            "sympy/polys/agca/ideals.py",
+            "sympy/polys/agca/modules.py",
+            "sympy/polys/polyclasses.py",
+            "sympy/polys/agca/homomorphisms.py"
+          ],
+          "top_symbols": [
+            "_normal_ordered_form_terms",
+            "_normal_order_terms",
+            "Factors.is_zero",
+            "Point.is_zero",
+            "ModuleHomomorphism.is_zero"
+          ],
+          "context_chars": 16713,
+          "approx_tokens": 4178,
+          "retrieval_ms": 144.104,
+          "files_in_snapshot": 1890,
+          "files_indexed": 1756,
+          "python_files_parsed": 1490,
+          "index_s": 71.39
+        },
+        {
+          "gold_ranks": {
+            "sympy/polys/domains/polynomialring.py": null
+          },
+          "first_gold_rank": null,
+          "mrr": 0.0,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": false,
+          "recall@5": 0.0,
+          "symbol_hit@5": false,
+          "case_id": "sympy__sympy-12236",
+          "split": "swebench_lite",
+          "repo": "sympy/sympy",
+          "url": "https://github.com/sympy/sympy/pull/12236",
+          "gold_files": [
+            "sympy/polys/domains/polynomialring.py"
+          ],
+          "gold_symbols": [
+            "PolynomialRing.from_FractionField"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 22,
+          "top_files": [
+            "sympy/interactive/printing.py",
+            "sympy/interactive/session.py",
+            "sympy/interactive/ipythonprinting.py",
+            "sympy/utilities/autowrap.py",
+            "sympy/utilities/codegen.py"
+          ],
+          "top_symbols": [
+            "init_printing",
+            "load_ipython_extension",
+            "minimize",
+            "UfuncifyCodeWrapper.dump_c",
+            "_make_message"
+          ],
+          "context_chars": 21349,
+          "approx_tokens": 5337,
+          "retrieval_ms": 125.7,
+          "files_in_snapshot": 1422,
+          "files_indexed": 1339,
+          "python_files_parsed": 1106,
+          "index_s": 51.88
+        },
+        {
+          "gold_ranks": {
+            "sympy/printing/latex.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "sympy__sympy-14774",
+          "split": "swebench_lite",
+          "repo": "sympy/sympy",
+          "url": "https://github.com/sympy/sympy/pull/14774",
+          "gold_files": [
+            "sympy/printing/latex.py"
+          ],
+          "gold_symbols": [
+            "LatexPrinter._print_Function"
+          ],
+          "gold_indexed": true,
+          "ranked_files_returned": 28,
+          "top_files": [
+            "sympy/printing/latex.py",
+            "sympy/physics/vector/printing.py",
+            "sympy/printing/printer.py",
+            "sympy/functions/elementary/trigonometric.py",
+            "sympy/geometry/entity.py"
+          ],
+          "top_symbols": [
+            "latex",
+            "VectorLatexPrinter._print_Function",
+            "LatexPrinter._print_Function",
+            "LatexPrinter",
+            "VectorLatexPrinter"
+          ],
+          "context_chars": 16275,
+          "approx_tokens": 4068,
+          "retrieval_ms": 161.972,
+          "files_in_snapshot": 1557,
+          "files_indexed": 1447,
+          "python_files_parsed": 1211,
+          "index_s": 56.41
+        }
+      ],
+      "all": {
+        "cases": 36,
+        "all_gold_in_top1": {
+          "num": 16,
+          "den": 36,
+          "rate": 0.4444
+        },
+        "mean_recall@1": 0.4444,
+        "all_gold_in_top3": {
+          "num": 23,
+          "den": 36,
+          "rate": 0.6389
+        },
+        "mean_recall@3": 0.6389,
+        "all_gold_in_top5": {
+          "num": 24,
+          "den": 36,
+          "rate": 0.6667
+        },
+        "mean_recall@5": 0.6667,
+        "mrr": 0.5489,
+        "symbol_hit@5": {
+          "num": 14,
+          "den": 36,
+          "rate": 0.3889
+        },
+        "mean_context_chars": 16093,
+        "median_retrieval_ms": 46.47
+      },
+      "by_repo": {
+        "astropy/astropy": {
+          "cases": 3,
+          "all_gold_in_top1": {
+            "num": 3,
+            "den": 3,
+            "rate": 1.0
+          },
+          "mean_recall@1": 1.0,
+          "all_gold_in_top3": {
+            "num": 3,
+            "den": 3,
+            "rate": 1.0
+          },
+          "mean_recall@3": 1.0,
+          "all_gold_in_top5": {
+            "num": 3,
+            "den": 3,
+            "rate": 1.0
+          },
+          "mean_recall@5": 1.0,
+          "mrr": 1.0,
+          "symbol_hit@5": {
+            "num": 3,
+            "den": 3,
+            "rate": 1.0
+          },
+          "mean_context_chars": 10906,
+          "median_retrieval_ms": 66.79
+        },
+        "django/django": {
+          "cases": 3,
+          "all_gold_in_top1": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.6667
+          },
+          "mean_recall@1": 0.6667,
+          "all_gold_in_top3": {
+            "num": 3,
+            "den": 3,
+            "rate": 1.0
+          },
+          "mean_recall@3": 1.0,
+          "all_gold_in_top5": {
+            "num": 3,
+            "den": 3,
+            "rate": 1.0
+          },
+          "mean_recall@5": 1.0,
+          "mrr": 0.8333,
+          "symbol_hit@5": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.6667
+          },
+          "mean_context_chars": 12934,
+          "median_retrieval_ms": 169.95
+        },
+        "matplotlib/matplotlib": {
+          "cases": 3,
+          "all_gold_in_top1": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_recall@1": 0.0,
+          "all_gold_in_top3": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_recall@3": 0.3333,
+          "all_gold_in_top5": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_recall@5": 0.3333,
+          "mrr": 0.2,
+          "symbol_hit@5": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_context_chars": 17618,
+          "median_retrieval_ms": 47.16
+        },
+        "mwaskom/seaborn": {
+          "cases": 3,
+          "all_gold_in_top1": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.6667
+          },
+          "mean_recall@1": 0.6667,
+          "all_gold_in_top3": {
+            "num": 3,
+            "den": 3,
+            "rate": 1.0
+          },
+          "mean_recall@3": 1.0,
+          "all_gold_in_top5": {
+            "num": 3,
+            "den": 3,
+            "rate": 1.0
+          },
+          "mean_recall@5": 1.0,
+          "mrr": 0.7778,
+          "symbol_hit@5": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.6667
+          },
+          "mean_context_chars": 19629,
+          "median_retrieval_ms": 32.19
+        },
+        "pallets/flask": {
+          "cases": 3,
+          "all_gold_in_top1": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.6667
+          },
+          "mean_recall@1": 0.6667,
+          "all_gold_in_top3": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.6667
+          },
+          "mean_recall@3": 0.6667,
+          "all_gold_in_top5": {
+            "num": 3,
+            "den": 3,
+            "rate": 1.0
+          },
+          "mean_recall@5": 1.0,
+          "mrr": 0.75,
+          "symbol_hit@5": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.6667
+          },
+          "mean_context_chars": 19088,
+          "median_retrieval_ms": 7.73
+        },
+        "psf/requests": {
+          "cases": 3,
+          "all_gold_in_top1": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.6667
+          },
+          "mean_recall@1": 0.6667,
+          "all_gold_in_top3": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.6667
+          },
+          "mean_recall@3": 0.6667,
+          "all_gold_in_top5": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.6667
+          },
+          "mean_recall@5": 0.6667,
+          "mrr": 0.7222,
+          "symbol_hit@5": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.6667
+          },
+          "mean_context_chars": 9014,
+          "median_retrieval_ms": 3.96
+        },
+        "pydata/xarray": {
+          "cases": 3,
+          "all_gold_in_top1": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_recall@1": 0.3333,
+          "all_gold_in_top3": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.6667
+          },
+          "mean_recall@3": 0.6667,
+          "all_gold_in_top5": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.6667
+          },
+          "mean_recall@5": 0.6667,
+          "mrr": 0.5,
+          "symbol_hit@5": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_context_chars": 18387,
+          "median_retrieval_ms": 13.91
+        },
+        "pylint-dev/pylint": {
+          "cases": 3,
+          "all_gold_in_top1": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_recall@1": 0.0,
+          "all_gold_in_top3": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_recall@3": 0.0,
+          "all_gold_in_top5": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_recall@5": 0.0,
+          "mrr": 0.0528,
+          "symbol_hit@5": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_context_chars": 14979,
+          "median_retrieval_ms": 201.33
+        },
+        "pytest-dev/pytest": {
+          "cases": 3,
+          "all_gold_in_top1": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_recall@1": 0.0,
+          "all_gold_in_top3": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.6667
+          },
+          "mean_recall@3": 0.6667,
+          "all_gold_in_top5": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.6667
+          },
+          "mean_recall@5": 0.6667,
+          "mrr": 0.2222,
+          "symbol_hit@5": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_context_chars": 16167,
+          "median_retrieval_ms": 45.78
+        },
+        "scikit-learn/scikit-learn": {
+          "cases": 3,
+          "all_gold_in_top1": {
+            "num": 2,
+            "den": 3,
+            "rate": 0.6667
+          },
+          "mean_recall@1": 0.6667,
+          "all_gold_in_top3": {
+            "num": 3,
+            "den": 3,
+            "rate": 1.0
+          },
+          "mean_recall@3": 1.0,
+          "all_gold_in_top5": {
+            "num": 3,
+            "den": 3,
+            "rate": 1.0
+          },
+          "mean_recall@5": 1.0,
+          "mrr": 0.8333,
+          "symbol_hit@5": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_context_chars": 19089,
+          "median_retrieval_ms": 176.83
+        },
+        "sphinx-doc/sphinx": {
+          "cases": 3,
+          "all_gold_in_top1": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_recall@1": 0.3333,
+          "all_gold_in_top3": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_recall@3": 0.3333,
+          "all_gold_in_top5": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_recall@5": 0.3333,
+          "mrr": 0.3556,
+          "symbol_hit@5": {
+            "num": 0,
+            "den": 3,
+            "rate": 0.0
+          },
+          "mean_context_chars": 17196,
+          "median_retrieval_ms": 15.26
+        },
+        "sympy/sympy": {
+          "cases": 3,
+          "all_gold_in_top1": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_recall@1": 0.3333,
+          "all_gold_in_top3": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_recall@3": 0.3333,
+          "all_gold_in_top5": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_recall@5": 0.3333,
+          "mrr": 0.3391,
+          "symbol_hit@5": {
+            "num": 1,
+            "den": 3,
+            "rate": 0.3333
+          },
+          "mean_context_chars": 18112,
+          "median_retrieval_ms": 144.1
+        }
+      }
+    }
+  },
+  "finished_at": "2026-12-04T16:32:44.730342+00:00",
+  "wall_clock_s": 760.2
+}

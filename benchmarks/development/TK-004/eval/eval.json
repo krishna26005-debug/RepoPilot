@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "case_id": "TK-004",
+  "split": "development",
+  "category": "input_validation",
+  "difficulty": "medium",
+  "expected_outcome": "patch",
+  "relevant_files": [
+    "textkit/slugify.py"
+  ],
+  "relevant_symbols": [
+    "slugify"
+  ],
+  "bug_injection": [
+    {
+      "path": "textkit/slugify.py",
+      "find": "re.compile(r\"[^a-z0-9]+\")",
+      "replace": "re.compile(r\"[^a-z0-9]\")"
+    }
+  ],
+  "provenance": "Synthetic. Authored for RepoPilot on 2026-12-04 (AI-assisted, by the project author). Not a real-world issue.",
+  "limitations": "Small synthetic repository; bug injected by text replacement; authored by the same person who built the system."
+}

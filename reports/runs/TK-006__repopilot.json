@@ -1,0 +1,721 @@
+{
+ "schema_version": 1,
+ "run_id": "run-20261204141817-d6993c",
+ "created_at": "2026-12-04T14:18:17.578+00:00",
+ "finished_at": "2026-12-04T14:18:17.755+00:00",
+ "execution_mode": "offline_deterministic",
+ "recorded": true,
+ "case_id": "TK-006",
+ "source": "benchmark",
+ "issue": {
+  "case_id": "TK-006",
+  "title": "CSV parsing is broken for some of our files",
+  "body": "Some CSV exports from our partners don't parse correctly with textkit. Can you fix the CSV\nparser?\n",
+  "reproduction_steps": [],
+  "expected_behavior": "Ambiguous: no failing input, expected output or file format is given.",
+  "reproduction_test": null
+ },
+ "strategy": {
+  "name": "template_search",
+  "label": "Template-based search repair (deterministic, no LLM)",
+  "uses_model": false,
+  "operators": [
+   "cmp",
+   "bool",
+   "arith",
+   "const",
+   "not"
+  ],
+  "top_k_files": 3
+ },
+ "retriever": "repopilot_symbol_aware",
+ "status": "needs_clarification",
+ "status_history": [
+  {
+   "status": "created",
+   "at": "2026-12-04T14:18:17.578+00:00"
+  },
+  {
+   "status": "preparing",
+   "at": "2026-12-04T14:18:17.578+00:00",
+   "detail": ""
+  },
+  {
+   "status": "retrieving",
+   "at": "2026-12-04T14:18:17.720+00:00",
+   "detail": ""
+  },
+  {
+   "status": "planning",
+   "at": "2026-12-04T14:18:17.747+00:00",
+   "detail": ""
+  },
+  {
+   "status": "patching",
+   "at": "2026-12-04T14:18:17.753+00:00",
+   "detail": ""
+  },
+  {
+   "status": "needs_clarification",
+   "at": "2026-12-04T14:18:17.755+00:00",
+   "detail": "This strategy needs a failing reproduction test to validate a fix. Please provide a minimal failing example: the exact input, the observed output and the expected output."
+  }
+ ],
+ "outcome": "needs_clarification",
+ "outcome_detail": "This strategy needs a failing reproduction test to validate a fix. Please provide a minimal failing example: the exact input, the observed output and the expected output.",
+ "repository": {
+  "name": "textkit",
+  "kind": "sample",
+  "base_commit": "4f63c42de599c7adc19a71b71d3cfcf12a40392d",
+  "files_total": 12,
+  "files_included": 12,
+  "files_excluded": 0,
+  "excluded_examples": []
+ },
+ "workspace": {
+  "run_id": "run-20261204141817-d6993c",
+  "path_name": "run-20261204141817-d6993c",
+  "base_commit": "4f63c42de599c7adc19a71b71d3cfcf12a40392d",
+  "created_at": "2026-12-04T14:18:17.720180+00:00",
+  "state": "active",
+  "isolation": "git worktree (file isolation only)"
+ },
+ "index": {
+  "files_indexed": 12,
+  "python_modules": 11,
+  "test_modules": 5,
+  "symbols": 23,
+  "classes": 0,
+  "functions": 23,
+  "methods": 0,
+  "chunks": 35,
+  "parse_errors": [],
+  "test_links": 5,
+  "skipped": 0,
+  "build_seconds": 0.0254
+ },
+ "retrieval": {
+  "retriever": "repopilot_symbol_aware",
+  "files": [
+   {
+    "path": "textkit/csvtools.py",
+    "score": 1.7393,
+    "rank": 1,
+    "reasons": [
+     "module-level lexical match (BM25 0.84)",
+     "contains `parse_row` (lexical match (BM25 0.57); called by `parse_csv`)",
+     "contains `parse_csv` (lexical match (BM25 1.00))"
+    ]
+   },
+   {
+    "path": "textkit/stats.py",
+    "score": 0.0482,
+    "rank": 2,
+    "reasons": [
+     "module-level lexical match (BM25 0.03)",
+     "contains `words` (lexical match (BM25 0.03))",
+     "contains `word_count` (lexical match (BM25 0.02))"
+    ]
+   },
+   {
+    "path": "textkit/truncate.py",
+    "score": 0.0335,
+    "rank": 3,
+    "reasons": [
+     "module-level lexical match (BM25 0.03)",
+     "contains `truncate` (lexical match (BM25 0.02))"
+    ]
+   },
+   {
+    "path": "textkit/slugify.py",
+    "score": 0.0329,
+    "rank": 4,
+    "reasons": [
+     "module-level lexical match (BM25 0.03)",
+     "contains `slugify` (lexical match (BM25 0.02))"
+    ]
+   },
+   {
+    "path": "textkit/wrap.py",
+    "score": 0.0316,
+    "rank": 5,
+    "reasons": [
+     "module-level lexical match (BM25 0.03)",
+     "contains `wrap` (lexical match (BM25 0.02))"
+    ]
+   },
+   {
+    "path": "textkit/__init__.py",
+    "score": 0.0163,
+    "rank": 6,
+    "reasons": [
+     "module-level lexical match (BM25 0.03)"
+    ]
+   }
+  ],
+  "symbols": [
+   {
+    "id": "textkit/csvtools.py::parse_row",
+    "path": "textkit/csvtools.py",
+    "qualname": "parse_row",
+    "kind": "function",
+    "start_line": 6,
+    "end_line": 27,
+    "score": 1.0712,
+    "reasons": [
+     "lexical match (BM25 0.57)",
+     "called by `parse_csv`"
+    ]
+   },
+   {
+    "id": "textkit/csvtools.py::parse_csv",
+    "path": "textkit/csvtools.py",
+    "qualname": "parse_csv",
+    "kind": "function",
+    "start_line": 30,
+    "end_line": 31,
+    "score": 1.0,
+    "reasons": [
+     "lexical match (BM25 1.00)"
+    ]
+   },
+   {
+    "id": "textkit/stats.py::words",
+    "path": "textkit/stats.py",
+    "qualname": "words",
+    "kind": "function",
+    "start_line": 9,
+    "end_line": 10,
+    "score": 0.0262,
+    "reasons": [
+     "lexical match (BM25 0.03)"
+    ]
+   },
+   {
+    "id": "textkit/stats.py::word_count",
+    "path": "textkit/stats.py",
+    "qualname": "word_count",
+    "kind": "function",
+    "start_line": 13,
+    "end_line": 14,
+    "score": 0.0238,
+    "reasons": [
+     "lexical match (BM25 0.02)"
+    ]
+   },
+   {
+    "id": "textkit/stats.py::average_word_length",
+    "path": "textkit/stats.py",
+    "qualname": "average_word_length",
+    "kind": "function",
+    "start_line": 17,
+    "end_line": 22,
+    "score": 0.0179,
+    "reasons": [
+     "lexical match (BM25 0.02)"
+    ]
+   },
+   {
+    "id": "textkit/slugify.py::slugify",
+    "path": "textkit/slugify.py",
+    "qualname": "slugify",
+    "kind": "function",
+    "start_line": 9,
+    "end_line": 15,
+    "score": 0.017,
+    "reasons": [
+     "lexical match (BM25 0.02)"
+    ]
+   },
+   {
+    "id": "textkit/truncate.py::truncate",
+    "path": "textkit/truncate.py",
+    "qualname": "truncate",
+    "kind": "function",
+    "start_line": 4,
+    "end_line": 10,
+    "score": 0.017,
+    "reasons": [
+     "lexical match (BM25 0.02)"
+    ]
+   },
+   {
+    "id": "textkit/stats.py::reading_time_minutes",
+    "path": "textkit/stats.py",
+    "qualname": "reading_time_minutes",
+    "kind": "function",
+    "start_line": 25,
+    "end_line": 30,
+    "score": 0.0166,
+    "reasons": [
+     "lexical match (BM25 0.02)"
+    ]
+   },
+   {
+    "id": "textkit/wrap.py::wrap",
+    "path": "textkit/wrap.py",
+    "qualname": "wrap",
+    "kind": "function",
+    "start_line": 6,
+    "end_line": 22,
+    "score": 0.0152,
+    "reasons": [
+     "lexical match (BM25 0.02)"
+    ]
+   }
+  ],
+  "tests": [
+   {
+    "path": "tests/test_csvtools.py",
+    "score": 1.7393,
+    "rank": 1,
+    "reasons": [
+     "tests `textkit/csvtools.py` (import or naming link)"
+    ]
+   },
+   {
+    "path": "tests/test_stats.py",
+    "score": 0.0482,
+    "rank": 2,
+    "reasons": [
+     "tests `textkit/stats.py` (import or naming link)"
+    ]
+   },
+   {
+    "path": "tests/test_truncate.py",
+    "score": 0.0335,
+    "rank": 3,
+    "reasons": [
+     "tests `textkit/truncate.py` (import or naming link)"
+    ]
+   }
+  ],
+  "context": [
+   {
+    "path": "textkit/csvtools.py",
+    "start_line": 6,
+    "end_line": 27,
+    "label": "function parse_row",
+    "text": "   6 | def parse_row(line: str, delimiter: str = \",\") -> List[str]:\n   7 |     fields, current, in_quotes, i = [], [], False, 0\n   8 |     while i < len(line):\n   9 |         ch = line[i]\n  10 |         if in_quotes:\n  11 |             if ch == '\"' and i + 1 < len(line) and line[i + 1] == '\"':\n  12 |                 current.append('\"')\n  13 |                 i += 1\n  14 |             elif ch == '\"':\n  15 |                 in_quotes = False\n  16 |             else:\n  17 |                 current.append(ch)\n  18 |         elif ch == '\"':\n  19 |             in_quotes = True\n  20 |         elif ch == delimiter:\n  21 |             fields.append(\"\".join(current))\n  22 |             current = []\n  23 |         else:\n  24 |             current.append(ch)\n  25 |         i += 1\n  26 |     fields.append(\"\".join(current))\n  27 |     return fields"
+   },
+   {
+    "path": "textkit/csvtools.py",
+    "start_line": 30,
+    "end_line": 31,
+    "label": "function parse_csv",
+    "text": "  30 | def parse_csv(text: str, delimiter: str = \",\") -> List[List[str]]:\n  31 |     return [parse_row(line, delimiter) for line in text.splitlines() if line.strip()]"
+   },
+   {
+    "path": "textkit/stats.py",
+    "start_line": 9,
+    "end_line": 10,
+    "label": "function words",
+    "text": "   9 | def words(text: str):\n  10 |     return _WORD.findall(text)"
+   },
+   {
+    "path": "textkit/stats.py",
+    "start_line": 13,
+    "end_line": 14,
+    "label": "function word_count",
+    "text": "  13 | def word_count(text: str) -> int:\n  14 |     return len(words(text))"
+   },
+   {
+    "path": "textkit/stats.py",
+    "start_line": 17,
+    "end_line": 22,
+    "label": "function average_word_length",
+    "text": "  17 | def average_word_length(text: str) -> float:\n  18 |     \"\"\"Mean word length in characters; 0.0 for text without words.\"\"\"\n  19 |     ws = words(text)\n  20 |     if not ws:\n  21 |         return 0.0\n  22 |     return sum(len(w) for w in ws) / len(ws)"
+   },
+   {
+    "path": "textkit/truncate.py",
+    "start_line": 4,
+    "end_line": 10,
+    "label": "function truncate",
+    "text": "   4 | def truncate(text: str, limit: int, suffix: str = \"...\") -> str:\n   5 |     \"\"\"Shorten text so the result (including suffix) is at most `limit` characters.\"\"\"\n   6 |     if limit < len(suffix):\n   7 |         raise ValueError(\"limit must be at least the suffix length\")\n   8 |     if len(text) <= limit:\n   9 |         return text\n  10 |     return text[: limit - len(suffix)].rstrip() + suffix"
+   },
+   {
+    "path": "textkit/stats.py",
+    "start_line": 25,
+    "end_line": 30,
+    "label": "function reading_time_minutes",
+    "text": "  25 | def reading_time_minutes(text: str, wpm: int = 200) -> int:\n  26 |     \"\"\"Whole minutes needed to read the text, rounded up (0 for empty text).\"\"\"\n  27 |     if wpm <= 0:\n  28 |         raise ValueError(\"wpm must be positive\")\n  29 |     count = word_count(text)\n  30 |     return math.ceil(count / wpm)"
+   },
+   {
+    "path": "textkit/csvtools.py",
+    "start_line": 1,
+    "end_line": 32,
+    "label": "module-level code (outside functions)",
+    "text": "\"\"\"Minimal CSV row parsing with quoted fields.\"\"\""
+   },
+   {
+    "path": "textkit/stats.py",
+    "start_line": 1,
+    "end_line": 31,
+    "label": "module-level code (outside functions)",
+    "text": "\"\"\"Reading statistics.\"\"\"\n\n\n_WORD = re.compile(r\"[A-Za-z0-9']+\")"
+   },
+   {
+    "path": "textkit/truncate.py",
+    "start_line": 1,
+    "end_line": 11,
+    "label": "module-level code (outside functions)",
+    "text": "\"\"\"Truncation helpers.\"\"\""
+   }
+  ],
+  "query_terms": [
+   "ambiguous",
+   "broken",
+   "correctly",
+   "csv",
+   "don",
+   "exports",
+   "failing",
+   "file",
+   "files",
+   "format",
+   "given",
+   "input",
+   "output",
+   "parse",
+   "parser",
+   "parsing",
+   "partners",
+   "textkit"
+  ],
+  "seconds": 0.0011911999899894,
+  "context_chars": 2258,
+  "approx_tokens": 564,
+  "approx_tokens_method": "characters/4 heuristic (no tokenizer)"
+ },
+ "plan": {
+  "generated_by": "deterministic template (no model)",
+  "steps": [
+   "No reproduction test supplied: the fix cannot be validated against a failing test.",
+   "Investigate the top-ranked files: `textkit/csvtools.py`, `textkit/stats.py`, `textkit/truncate.py`.",
+   "Generate a candidate patch with: Template-based search repair (deterministic, no LLM).",
+   "Validate the patch: format, paths inside the workspace, protected files, size limits.",
+   "Apply it in the isolated worktree and run the reproduction test plus `python -m pytest -q tests` in the sandbox.",
+   "Stop for human review. Nothing is merged or pushed."
+  ],
+  "hypotheses": [
+   {
+    "symbol": "parse_row",
+    "path": "textkit/csvtools.py",
+    "lines": "6-27",
+    "why": "lexical match (BM25 0.57); called by `parse_csv`"
+   },
+   {
+    "symbol": "parse_csv",
+    "path": "textkit/csvtools.py",
+    "lines": "30-31",
+    "why": "lexical match (BM25 1.00)"
+   },
+   {
+    "symbol": "words",
+    "path": "textkit/stats.py",
+    "lines": "9-10",
+    "why": "lexical match (BM25 0.03)"
+   }
+  ]
+ },
+ "reproduction": [],
+ "proposal": {
+  "status": "needs_clarification",
+  "rationale": "",
+  "question": "This strategy needs a failing reproduction test to validate a fix. Please provide a minimal failing example: the exact input, the observed output and the expected output.",
+  "metadata": {
+   "reason": "no reproduction test supplied"
+  },
+  "usage": {}
+ },
+ "patch": {
+  "attempts": []
+ },
+ "tests_after": [],
+ "review": {
+  "status": "not_requested",
+  "history": []
+ },
+ "sandbox": {
+  "runtime": "docker",
+  "image": "repopilot-sandbox:1",
+  "network": "none",
+  "user": "10001:10001",
+  "read_only_rootfs": true,
+  "tmpfs": "/tmp (128m)",
+  "memory": "512m",
+  "cpus": "1",
+  "pids_limit": 128,
+  "capabilities": "all dropped",
+  "no_new_privileges": true,
+  "host_mounts": "none",
+  "env_passed": "none",
+  "docker_socket": "not mounted"
+ },
+ "usage": {},
+ "timings": {
+  "total_s": 0.177,
+  "steps_s": {
+   "ingest": 0.046,
+   "create_workspace": 0.093,
+   "index": 0.025,
+   "retrieve": 0.002,
+   "propose_patch": 0.0
+  }
+ },
+ "limitations": [
+  "Passing the reproduction and regression tests is evidence about those tests only; it does not prove the patch is correct.",
+  "A git worktree isolates files, not execution. Tests ran in a Docker container with network disabled; container isolation is not a guarantee against every attack.",
+  "Nothing is merged or pushed. Review decisions are recorded locally only."
+ ],
+ "trace": [
+  {
+   "seq": 1,
+   "ts": "2026-12-04T14:18:17.578+00:00",
+   "t_ms": 0.1,
+   "step": "workflow",
+   "kind": "run_started",
+   "data": {
+    "run_id": "run-20261204141817-d6993c",
+    "case_id": "TK-006",
+    "strategy": "template_search",
+    "retriever": "repopilot_symbol_aware",
+    "execution_mode": "offline_deterministic"
+   }
+  },
+  {
+   "seq": 2,
+   "ts": "2026-12-04T14:18:17.578+00:00",
+   "t_ms": 1.4,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "preparing",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 3,
+   "ts": "2026-12-04T14:18:17.578+00:00",
+   "t_ms": 1.7,
+   "step": "ingest",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 4,
+   "ts": "2026-12-04T14:18:17.624+00:00",
+   "t_ms": 47.3,
+   "step": "ingest",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0456,
+    "summary": {
+     "base_commit": "4f63c42de599c7adc19a71b71d3cfcf12a40392d",
+     "files_included": 12
+    }
+   }
+  },
+  {
+   "seq": 5,
+   "ts": "2026-12-04T14:18:17.624+00:00",
+   "t_ms": 47.7,
+   "step": "create_workspace",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 6,
+   "ts": "2026-12-04T14:18:17.720+00:00",
+   "t_ms": 140.4,
+   "step": "create_workspace",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0927,
+    "summary": {
+     "workspace": "run-20261204141817-d6993c"
+    }
+   }
+  },
+  {
+   "seq": 7,
+   "ts": "2026-12-04T14:18:17.720+00:00",
+   "t_ms": 141.2,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "retrieving",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 8,
+   "ts": "2026-12-04T14:18:17.720+00:00",
+   "t_ms": 141.5,
+   "step": "index",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 9,
+   "ts": "2026-12-04T14:18:17.736+00:00",
+   "t_ms": 167.0,
+   "step": "index",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0255,
+    "summary": {
+     "files_indexed": 12,
+     "symbols": 23,
+     "test_links": 5
+    }
+   }
+  },
+  {
+   "seq": 10,
+   "ts": "2026-12-04T14:18:17.736+00:00",
+   "t_ms": 167.3,
+   "step": "retrieve",
+   "kind": "step_started",
+   "data": {
+    "retriever": "repopilot_symbol_aware"
+   }
+  },
+  {
+   "seq": 11,
+   "ts": "2026-12-04T14:18:17.747+00:00",
+   "t_ms": 169.3,
+   "step": "retrieve",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0016,
+    "summary": {
+     "top_files": [
+      "textkit/csvtools.py",
+      "textkit/stats.py",
+      "textkit/truncate.py"
+     ],
+     "context_chars": 2258,
+     "seconds": 0.0012
+    }
+   }
+  },
+  {
+   "seq": 12,
+   "ts": "2026-12-04T14:18:17.747+00:00",
+   "t_ms": 170.3,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "planning",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 13,
+   "ts": "2026-12-04T14:18:17.747+00:00",
+   "t_ms": 170.6,
+   "step": "planning",
+   "kind": "plan",
+   "data": {
+    "generated_by": "deterministic template (no model)",
+    "steps": [
+     "No reproduction test supplied: the fix cannot be validated against a failing test.",
+     "Investigate the top-ranked files: `textkit/csvtools.py`, `textkit/stats.py`, `textkit/truncate.py`.",
+     "Generate a candidate patch with: Template-based search repair (deterministic, no LLM).",
+     "Validate the patch: format, paths inside the workspace, protected files, size limits.",
+     "Apply it in the isolated worktree and run the reproduction test plus `python -m pytest -q tests` in the sandbox.",
+     "Stop for human review. Nothing is merged or pushed."
+    ],
+    "hypotheses": [
+     {
+      "symbol": "parse_row",
+      "path": "textkit/csvtools.py",
+      "lines": "6-27",
+      "why": "lexical match (BM25 0.57); called by `parse_csv`"
+     },
+     {
+      "symbol": "parse_csv",
+      "path": "textkit/csvtools.py",
+      "lines": "30-31",
+      "why": "lexical match (BM25 1.00)"
+     },
+     {
+      "symbol": "words",
+      "path": "textkit/stats.py",
+      "lines": "9-10",
+      "why": "lexical match (BM25 0.03)"
+     }
+    ]
+   }
+  },
+  {
+   "seq": 14,
+   "ts": "2026-12-04T14:18:17.753+00:00",
+   "t_ms": 175.5,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "patching",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 15,
+   "ts": "2026-12-04T14:18:17.753+00:00",
+   "t_ms": 175.8,
+   "step": "propose_patch",
+   "kind": "step_started",
+   "data": {
+    "strategy": "template_search"
+   }
+  },
+  {
+   "seq": 16,
+   "ts": "2026-12-04T14:18:17.755+00:00",
+   "t_ms": 176.1,
+   "step": "propose_patch",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0,
+    "summary": {
+     "status": "needs_clarification"
+    }
+   }
+  },
+  {
+   "seq": 17,
+   "ts": "2026-12-04T14:18:17.755+00:00",
+   "t_ms": 176.6,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "needs_clarification",
+    "detail": "This strategy needs a failing reproduction test to validate a fix. Please provide a minimal failing example: the exact input, the observed output and the expected output."
+   }
+  },
+  {
+   "seq": 18,
+   "ts": "2026-12-04T14:18:17.755+00:00",
+   "t_ms": 177.2,
+   "step": "workflow",
+   "kind": "run_finished",
+   "data": {
+    "outcome": "needs_clarification",
+    "status": "needs_clarification",
+    "total_s": 0.177
+   }
+  }
+ ],
+ "recorded_from": {
+  "experiment_id": "exp-20261204T141544Z",
+  "config": "repopilot",
+  "hidden_validation": null,
+  "evaluation_category": "correct_clarification"
+ }
+}

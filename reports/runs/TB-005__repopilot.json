@@ -1,0 +1,818 @@
+{
+ "schema_version": 1,
+ "run_id": "run-20261204141853-f3cf99",
+ "created_at": "2026-12-04T14:18:53.129+00:00",
+ "finished_at": "2026-12-04T14:18:53.397+00:00",
+ "execution_mode": "offline_deterministic",
+ "recorded": true,
+ "case_id": "TB-005",
+ "source": "benchmark",
+ "issue": {
+  "case_id": "TB-005",
+  "title": "Task list ordering is wrong",
+  "body": "The order of tasks in the list endpoint is wrong. It should be sorted properly. Please fix.\n",
+  "reproduction_steps": [],
+  "expected_behavior": "Ambiguous: the desired sort key and direction are not specified.",
+  "reproduction_test": null
+ },
+ "strategy": {
+  "name": "template_search",
+  "label": "Template-based search repair (deterministic, no LLM)",
+  "uses_model": false,
+  "operators": [
+   "cmp",
+   "bool",
+   "arith",
+   "const",
+   "not"
+  ],
+  "top_k_files": 3
+ },
+ "retriever": "repopilot_symbol_aware",
+ "status": "needs_clarification",
+ "status_history": [
+  {
+   "status": "created",
+   "at": "2026-12-04T14:18:53.129+00:00"
+  },
+  {
+   "status": "preparing",
+   "at": "2026-12-04T14:18:53.136+00:00",
+   "detail": ""
+  },
+  {
+   "status": "retrieving",
+   "at": "2026-12-04T14:18:53.319+00:00",
+   "detail": ""
+  },
+  {
+   "status": "planning",
+   "at": "2026-12-04T14:18:53.381+00:00",
+   "detail": ""
+  },
+  {
+   "status": "patching",
+   "at": "2026-12-04T14:18:53.381+00:00",
+   "detail": ""
+  },
+  {
+   "status": "needs_clarification",
+   "at": "2026-12-04T14:18:53.381+00:00",
+   "detail": "This strategy needs a failing reproduction test to validate a fix. Please provide a minimal failing example: the exact input, the observed output and the expected output."
+  }
+ ],
+ "outcome": "needs_clarification",
+ "outcome_detail": "This strategy needs a failing reproduction test to validate a fix. Please provide a minimal failing example: the exact input, the observed output and the expected output.",
+ "repository": {
+  "name": "taskboard",
+  "kind": "sample",
+  "base_commit": "69ecc26ae1b086f3acea217d82eedd6af94e4f59",
+  "files_total": 14,
+  "files_included": 14,
+  "files_excluded": 0,
+  "excluded_examples": []
+ },
+ "workspace": {
+  "run_id": "run-20261204141853-f3cf99",
+  "path_name": "run-20261204141853-f3cf99",
+  "base_commit": "69ecc26ae1b086f3acea217d82eedd6af94e4f59",
+  "created_at": "2026-12-04T14:18:53.319858+00:00",
+  "state": "active",
+  "isolation": "git worktree (file isolation only)"
+ },
+ "index": {
+  "files_indexed": 14,
+  "python_modules": 13,
+  "test_modules": 5,
+  "symbols": 35,
+  "classes": 5,
+  "functions": 24,
+  "methods": 6,
+  "chunks": 49,
+  "parse_errors": [],
+  "test_links": 6,
+  "skipped": 0,
+  "build_seconds": 0.0542
+ },
+ "retrieval": {
+  "retriever": "repopilot_symbol_aware",
+  "files": [
+   {
+    "path": "taskboard/store.py",
+    "score": 1.1118,
+    "rank": 1,
+    "reasons": [
+     "module-level lexical match (BM25 0.00)",
+     "contains `InMemoryTaskStore.all` (lexical match (BM25 1.00))",
+     "contains `InMemoryTaskStore` (lexical match (BM25 0.45))"
+    ]
+   },
+   {
+    "path": "taskboard/auth.py",
+    "score": 0.9071,
+    "rank": 2,
+    "reasons": [
+     "module-level lexical match (BM25 0.53)",
+     "contains `check_api_key` (lexical match (BM25 0.64))"
+    ]
+   },
+   {
+    "path": "taskboard/handlers.py",
+    "score": 0.3135,
+    "rank": 3,
+    "reasons": [
+     "module-level lexical match (BM25 0.00)",
+     "contains `list_tasks` (lexical match (BM25 0.31))",
+     "contains `get_task` (lexical match (BM25 0.00))"
+    ]
+   },
+   {
+    "path": "taskboard/models.py",
+    "score": 0.2299,
+    "rank": 4,
+    "reasons": [
+     "module-level lexical match (BM25 0.00)",
+     "contains `validate_task_payload` (lexical match (BM25 0.23))",
+     "contains `Task` (lexical match (BM25 0.00))"
+    ]
+   },
+   {
+    "path": "taskboard/pagination.py",
+    "score": 0.2061,
+    "rank": 5,
+    "reasons": [
+     "contains `paginate` (lexical match (BM25 0.21))"
+    ]
+   },
+   {
+    "path": "taskboard/router.py",
+    "score": 0.1459,
+    "rank": 6,
+    "reasons": [
+     "module-level lexical match (BM25 0.00)",
+     "contains `dispatch` (lexical match (BM25 0.15))"
+    ]
+   },
+   {
+    "path": "taskboard/__init__.py",
+    "score": 0.0,
+    "rank": 7,
+    "reasons": [
+     "module-level lexical match (BM25 0.00)"
+    ]
+   }
+  ],
+  "symbols": [
+   {
+    "id": "taskboard/store.py::InMemoryTaskStore.all",
+    "path": "taskboard/store.py",
+    "qualname": "InMemoryTaskStore.all",
+    "kind": "method",
+    "start_line": 22,
+    "end_line": 23,
+    "score": 1.0,
+    "reasons": [
+     "lexical match (BM25 1.00)"
+    ]
+   },
+   {
+    "id": "taskboard/auth.py::check_api_key",
+    "path": "taskboard/auth.py",
+    "qualname": "check_api_key",
+    "kind": "function",
+    "start_line": 6,
+    "end_line": 8,
+    "score": 0.6408,
+    "reasons": [
+     "lexical match (BM25 0.64)"
+    ]
+   },
+   {
+    "id": "taskboard/store.py::InMemoryTaskStore",
+    "path": "taskboard/store.py",
+    "qualname": "InMemoryTaskStore",
+    "kind": "class",
+    "start_line": 8,
+    "end_line": 26,
+    "score": 0.4471,
+    "reasons": [
+     "lexical match (BM25 0.45)"
+    ]
+   },
+   {
+    "id": "taskboard/handlers.py::list_tasks",
+    "path": "taskboard/handlers.py",
+    "qualname": "list_tasks",
+    "kind": "function",
+    "start_line": 24,
+    "end_line": 37,
+    "score": 0.3135,
+    "reasons": [
+     "lexical match (BM25 0.31)"
+    ]
+   },
+   {
+    "id": "taskboard/models.py::validate_task_payload",
+    "path": "taskboard/models.py",
+    "qualname": "validate_task_payload",
+    "kind": "function",
+    "start_line": 21,
+    "end_line": 39,
+    "score": 0.2299,
+    "reasons": [
+     "lexical match (BM25 0.23)"
+    ]
+   },
+   {
+    "id": "taskboard/pagination.py::paginate",
+    "path": "taskboard/pagination.py",
+    "qualname": "paginate",
+    "kind": "function",
+    "start_line": 13,
+    "end_line": 29,
+    "score": 0.2061,
+    "reasons": [
+     "lexical match (BM25 0.21)"
+    ]
+   },
+   {
+    "id": "taskboard/router.py::dispatch",
+    "path": "taskboard/router.py",
+    "qualname": "dispatch",
+    "kind": "function",
+    "start_line": 12,
+    "end_line": 27,
+    "score": 0.1459,
+    "reasons": [
+     "lexical match (BM25 0.15)"
+    ]
+   },
+   {
+    "id": "taskboard/handlers.py::get_task",
+    "path": "taskboard/handlers.py",
+    "qualname": "get_task",
+    "kind": "function",
+    "start_line": 9,
+    "end_line": 13,
+    "score": 0.0,
+    "reasons": [
+     "lexical match (BM25 0.00)"
+    ]
+   },
+   {
+    "id": "taskboard/handlers.py::create_task",
+    "path": "taskboard/handlers.py",
+    "qualname": "create_task",
+    "kind": "function",
+    "start_line": 16,
+    "end_line": 21,
+    "score": 0.0,
+    "reasons": [
+     "lexical match (BM25 0.00)"
+    ]
+   },
+   {
+    "id": "taskboard/handlers.py::delete_task",
+    "path": "taskboard/handlers.py",
+    "qualname": "delete_task",
+    "kind": "function",
+    "start_line": 40,
+    "end_line": 43,
+    "score": 0.0,
+    "reasons": [
+     "lexical match (BM25 0.00)"
+    ]
+   },
+   {
+    "id": "taskboard/models.py::Task",
+    "path": "taskboard/models.py",
+    "qualname": "Task",
+    "kind": "class",
+    "start_line": 11,
+    "end_line": 18,
+    "score": 0.0,
+    "reasons": [
+     "lexical match (BM25 0.00)"
+    ]
+   },
+   {
+    "id": "taskboard/models.py::Task.to_dict",
+    "path": "taskboard/models.py",
+    "qualname": "Task.to_dict",
+    "kind": "method",
+    "start_line": 17,
+    "end_line": 18,
+    "score": 0.0,
+    "reasons": [
+     "lexical match (BM25 0.00)"
+    ]
+   },
+   {
+    "id": "taskboard/store.py::InMemoryTaskStore.__init__",
+    "path": "taskboard/store.py",
+    "qualname": "InMemoryTaskStore.__init__",
+    "kind": "method",
+    "start_line": 9,
+    "end_line": 11,
+    "score": 0.0,
+    "reasons": [
+     "lexical match (BM25 0.00)"
+    ]
+   },
+   {
+    "id": "taskboard/store.py::InMemoryTaskStore.add",
+    "path": "taskboard/store.py",
+    "qualname": "InMemoryTaskStore.add",
+    "kind": "method",
+    "start_line": 13,
+    "end_line": 17,
+    "score": 0.0,
+    "reasons": [
+     "lexical match (BM25 0.00)"
+    ]
+   },
+   {
+    "id": "taskboard/store.py::InMemoryTaskStore.get",
+    "path": "taskboard/store.py",
+    "qualname": "InMemoryTaskStore.get",
+    "kind": "method",
+    "start_line": 19,
+    "end_line": 20,
+    "score": 0.0,
+    "reasons": [
+     "lexical match (BM25 0.00)"
+    ]
+   }
+  ],
+  "tests": [
+   {
+    "path": "tests/conftest.py",
+    "score": 1.1118,
+    "rank": 1,
+    "reasons": [
+     "tests `taskboard/store.py` (import or naming link)"
+    ]
+   },
+   {
+    "path": "tests/test_handlers.py",
+    "score": 0.3135,
+    "rank": 2,
+    "reasons": [
+     "tests `taskboard/handlers.py` (import or naming link)"
+    ]
+   }
+  ],
+  "context": [
+   {
+    "path": "taskboard/store.py",
+    "start_line": 22,
+    "end_line": 23,
+    "label": "method InMemoryTaskStore.all",
+    "text": "  22 |     def all(self) -> List[Task]:\n  23 |         return [self._tasks[k] for k in sorted(self._tasks)]"
+   },
+   {
+    "path": "taskboard/auth.py",
+    "start_line": 6,
+    "end_line": 8,
+    "label": "function check_api_key",
+    "text": "   6 | def check_api_key(headers: dict, valid_keys) -> bool:\n   7 |     supplied = headers.get(\"X-API-Key\", \"\")\n   8 |     return any(hmac.compare_digest(supplied, key) for key in valid_keys)"
+   },
+   {
+    "path": "taskboard/store.py",
+    "start_line": 8,
+    "end_line": 26,
+    "label": "class InMemoryTaskStore",
+    "text": "   8 | class InMemoryTaskStore:\n   9 |     def __init__(self):\n  10 |         self._tasks: Dict[int, Task] = {}\n  11 |         self._next_id = 1\n  12 | \n  13 |     def add(self, title: str, status: str = \"todo\", priority: int = 3) -> Task:\n  14 |         task = Task(self._next_id, title, status, priority)\n  15 |         self._tasks[task.id] = task\n  16 |         self._next_id += 1\n  17 |         return task\n  18 | \n  19 |     def get(self, task_id: int) -> Optional[Task]:\n  20 |         return self._tasks.get(task_id)\n  21 | \n  22 |     def all(self) -> List[Task]:\n  23 |         return [self._tasks[k] for k in sorted(self._tasks)]\n  24 | \n  25 |     def delete(self, task_id: int) -> bool:\n  26 |         return self._tasks.pop(task_id, None) is not None"
+   },
+   {
+    "path": "taskboard/handlers.py",
+    "start_line": 24,
+    "end_line": 37,
+    "label": "function list_tasks",
+    "text": "  24 | def list_tasks(store: InMemoryTaskStore, query: dict) -> Response:\n  25 |     status = query.get(\"status\")\n  26 |     if status is not None and status not in VALID_STATUSES:\n  27 |         return json_error(400, f\"unknown status filter: {status}\")\n  28 |     tasks = [t for t in store.all() if status is None or t.status == status]\n  29 |     try:\n  30 |         page = paginate(\n  31 |             [t.to_dict() for t in tasks],\n  32 |             int(query.get(\"page\", 1)),\n  33 |             int(query.get(\"page_size\", 20)),\n  34 |         )\n  35 |     except (PaginationError, ValueError) as exc:\n  36 |         return json_error(400, str(exc))\n  37 |     return Response(200, page)"
+   },
+   {
+    "path": "taskboard/handlers.py",
+    "start_line": 9,
+    "end_line": 13,
+    "label": "function get_task",
+    "text": "   9 | def get_task(store: InMemoryTaskStore, task_id: int) -> Response:\n  10 |     task = store.get(task_id)\n  11 |     if task is None:\n  12 |         return json_error(404, f\"task {task_id} not found\")\n  13 |     return Response(200, task.to_dict())"
+   },
+   {
+    "path": "taskboard/handlers.py",
+    "start_line": 16,
+    "end_line": 21,
+    "label": "function create_task",
+    "text": "  16 | def create_task(store: InMemoryTaskStore, body) -> Response:\n  17 |     errors = validate_task_payload(body)\n  18 |     if errors:\n  19 |         return json_error(422, \"invalid task\", errors)\n  20 |     task = store.add(body[\"title\"].strip(), body.get(\"status\", \"todo\"), body.get(\"priority\", 3))\n  21 |     return Response(201, task.to_dict())"
+   },
+   {
+    "path": "taskboard/handlers.py",
+    "start_line": 40,
+    "end_line": 43,
+    "label": "function delete_task",
+    "text": "  40 | def delete_task(store: InMemoryTaskStore, task_id: int) -> Response:\n  41 |     if not store.delete(task_id):\n  42 |         return json_error(404, f\"task {task_id} not found\")\n  43 |     return Response(204, None)"
+   },
+   {
+    "path": "taskboard/store.py",
+    "start_line": 9,
+    "end_line": 11,
+    "label": "method InMemoryTaskStore.__init__",
+    "text": "   9 |     def __init__(self):\n  10 |         self._tasks: Dict[int, Task] = {}\n  11 |         self._next_id = 1"
+   },
+   {
+    "path": "taskboard/store.py",
+    "start_line": 13,
+    "end_line": 17,
+    "label": "method InMemoryTaskStore.add",
+    "text": "  13 |     def add(self, title: str, status: str = \"todo\", priority: int = 3) -> Task:\n  14 |         task = Task(self._next_id, title, status, priority)\n  15 |         self._tasks[task.id] = task\n  16 |         self._next_id += 1\n  17 |         return task"
+   },
+   {
+    "path": "taskboard/store.py",
+    "start_line": 19,
+    "end_line": 20,
+    "label": "method InMemoryTaskStore.get",
+    "text": "  19 |     def get(self, task_id: int) -> Optional[Task]:\n  20 |         return self._tasks.get(task_id)"
+   },
+   {
+    "path": "taskboard/store.py",
+    "start_line": 25,
+    "end_line": 26,
+    "label": "method InMemoryTaskStore.delete",
+    "text": "  25 |     def delete(self, task_id: int) -> bool:\n  26 |         return self._tasks.pop(task_id, None) is not None"
+   },
+   {
+    "path": "taskboard/store.py",
+    "start_line": 1,
+    "end_line": 27,
+    "label": "module-level code (outside functions)",
+    "text": "\"\"\"In-memory task storage.\"\"\""
+   },
+   {
+    "path": "taskboard/auth.py",
+    "start_line": 1,
+    "end_line": 9,
+    "label": "module-level code (outside functions)",
+    "text": "\"\"\"API key checking (constant-time comparison).\"\"\""
+   },
+   {
+    "path": "taskboard/handlers.py",
+    "start_line": 1,
+    "end_line": 44,
+    "label": "module-level code (outside functions)",
+    "text": "\"\"\"HTTP handlers for the task API.\"\"\""
+   }
+  ],
+  "query_terms": [
+   "ambiguous",
+   "desired",
+   "direction",
+   "endpoint",
+   "key",
+   "list",
+   "order",
+   "ordering",
+   "properly",
+   "sort",
+   "sorted",
+   "specified",
+   "task",
+   "tasks",
+   "wrong"
+  ],
+  "seconds": 0.0012838999973610044,
+  "context_chars": 3281,
+  "approx_tokens": 820,
+  "approx_tokens_method": "characters/4 heuristic (no tokenizer)"
+ },
+ "plan": {
+  "generated_by": "deterministic template (no model)",
+  "steps": [
+   "No reproduction test supplied: the fix cannot be validated against a failing test.",
+   "Investigate the top-ranked files: `taskboard/store.py`, `taskboard/auth.py`, `taskboard/handlers.py`.",
+   "Generate a candidate patch with: Template-based search repair (deterministic, no LLM).",
+   "Validate the patch: format, paths inside the workspace, protected files, size limits.",
+   "Apply it in the isolated worktree and run the reproduction test plus `python -m pytest -q tests` in the sandbox.",
+   "Stop for human review. Nothing is merged or pushed."
+  ],
+  "hypotheses": [
+   {
+    "symbol": "InMemoryTaskStore.all",
+    "path": "taskboard/store.py",
+    "lines": "22-23",
+    "why": "lexical match (BM25 1.00)"
+   },
+   {
+    "symbol": "check_api_key",
+    "path": "taskboard/auth.py",
+    "lines": "6-8",
+    "why": "lexical match (BM25 0.64)"
+   },
+   {
+    "symbol": "InMemoryTaskStore",
+    "path": "taskboard/store.py",
+    "lines": "8-26",
+    "why": "lexical match (BM25 0.45)"
+   }
+  ]
+ },
+ "reproduction": [],
+ "proposal": {
+  "status": "needs_clarification",
+  "rationale": "",
+  "question": "This strategy needs a failing reproduction test to validate a fix. Please provide a minimal failing example: the exact input, the observed output and the expected output.",
+  "metadata": {
+   "reason": "no reproduction test supplied"
+  },
+  "usage": {}
+ },
+ "patch": {
+  "attempts": []
+ },
+ "tests_after": [],
+ "review": {
+  "status": "not_requested",
+  "history": []
+ },
+ "sandbox": {
+  "runtime": "docker",
+  "image": "repopilot-sandbox:1",
+  "network": "none",
+  "user": "10001:10001",
+  "read_only_rootfs": true,
+  "tmpfs": "/tmp (128m)",
+  "memory": "512m",
+  "cpus": "1",
+  "pids_limit": 128,
+  "capabilities": "all dropped",
+  "no_new_privileges": true,
+  "host_mounts": "none",
+  "env_passed": "none",
+  "docker_socket": "not mounted"
+ },
+ "usage": {},
+ "timings": {
+  "total_s": 0.264,
+  "steps_s": {
+   "ingest": 0.075,
+   "create_workspace": 0.117,
+   "index": 0.054,
+   "retrieve": 0.002,
+   "propose_patch": 0.0
+  }
+ },
+ "limitations": [
+  "Passing the reproduction and regression tests is evidence about those tests only; it does not prove the patch is correct.",
+  "A git worktree isolates files, not execution. Tests ran in a Docker container with network disabled; container isolation is not a guarantee against every attack.",
+  "Nothing is merged or pushed. Review decisions are recorded locally only."
+ ],
+ "trace": [
+  {
+   "seq": 1,
+   "ts": "2026-12-04T14:18:53.129+00:00",
+   "t_ms": 0.1,
+   "step": "workflow",
+   "kind": "run_started",
+   "data": {
+    "run_id": "run-20261204141853-f3cf99",
+    "case_id": "TB-005",
+    "strategy": "template_search",
+    "retriever": "repopilot_symbol_aware",
+    "execution_mode": "offline_deterministic"
+   }
+  },
+  {
+   "seq": 2,
+   "ts": "2026-12-04T14:18:53.136+00:00",
+   "t_ms": 2.6,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "preparing",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 3,
+   "ts": "2026-12-04T14:18:53.136+00:00",
+   "t_ms": 3.1,
+   "step": "ingest",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 4,
+   "ts": "2026-12-04T14:18:53.207+00:00",
+   "t_ms": 77.8,
+   "step": "ingest",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0747,
+    "summary": {
+     "base_commit": "69ecc26ae1b086f3acea217d82eedd6af94e4f59",
+     "files_included": 14
+    }
+   }
+  },
+  {
+   "seq": 5,
+   "ts": "2026-12-04T14:18:53.207+00:00",
+   "t_ms": 78.5,
+   "step": "create_workspace",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 6,
+   "ts": "2026-12-04T14:18:53.319+00:00",
+   "t_ms": 195.7,
+   "step": "create_workspace",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.1172,
+    "summary": {
+     "workspace": "run-20261204141853-f3cf99"
+    }
+   }
+  },
+  {
+   "seq": 7,
+   "ts": "2026-12-04T14:18:53.319+00:00",
+   "t_ms": 196.7,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "retrieving",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 8,
+   "ts": "2026-12-04T14:18:53.319+00:00",
+   "t_ms": 197.0,
+   "step": "index",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 9,
+   "ts": "2026-12-04T14:18:53.381+00:00",
+   "t_ms": 251.2,
+   "step": "index",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0542,
+    "summary": {
+     "files_indexed": 14,
+     "symbols": 35,
+     "test_links": 6
+    }
+   }
+  },
+  {
+   "seq": 10,
+   "ts": "2026-12-04T14:18:53.381+00:00",
+   "t_ms": 251.6,
+   "step": "retrieve",
+   "kind": "step_started",
+   "data": {
+    "retriever": "repopilot_symbol_aware"
+   }
+  },
+  {
+   "seq": 11,
+   "ts": "2026-12-04T14:18:53.381+00:00",
+   "t_ms": 253.8,
+   "step": "retrieve",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0019,
+    "summary": {
+     "top_files": [
+      "taskboard/store.py",
+      "taskboard/auth.py",
+      "taskboard/handlers.py"
+     ],
+     "context_chars": 3281,
+     "seconds": 0.0013
+    }
+   }
+  },
+  {
+   "seq": 12,
+   "ts": "2026-12-04T14:18:53.381+00:00",
+   "t_ms": 255.1,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "planning",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 13,
+   "ts": "2026-12-04T14:18:53.381+00:00",
+   "t_ms": 255.4,
+   "step": "planning",
+   "kind": "plan",
+   "data": {
+    "generated_by": "deterministic template (no model)",
+    "steps": [
+     "No reproduction test supplied: the fix cannot be validated against a failing test.",
+     "Investigate the top-ranked files: `taskboard/store.py`, `taskboard/auth.py`, `taskboard/handlers.py`.",
+     "Generate a candidate patch with: Template-based search repair (deterministic, no LLM).",
+     "Validate the patch: format, paths inside the workspace, protected files, size limits.",
+     "Apply it in the isolated worktree and run the reproduction test plus `python -m pytest -q tests` in the sandbox.",
+     "Stop for human review. Nothing is merged or pushed."
+    ],
+    "hypotheses": [
+     {
+      "symbol": "InMemoryTaskStore.all",
+      "path": "taskboard/store.py",
+      "lines": "22-23",
+      "why": "lexical match (BM25 1.00)"
+     },
+     {
+      "symbol": "check_api_key",
+      "path": "taskboard/auth.py",
+      "lines": "6-8",
+      "why": "lexical match (BM25 0.64)"
+     },
+     {
+      "symbol": "InMemoryTaskStore",
+      "path": "taskboard/store.py",
+      "lines": "8-26",
+      "why": "lexical match (BM25 0.45)"
+     }
+    ]
+   }
+  },
+  {
+   "seq": 14,
+   "ts": "2026-12-04T14:18:53.381+00:00",
+   "t_ms": 261.5,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "patching",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 15,
+   "ts": "2026-12-04T14:18:53.381+00:00",
+   "t_ms": 261.8,
+   "step": "propose_patch",
+   "kind": "step_started",
+   "data": {
+    "strategy": "template_search"
+   }
+  },
+  {
+   "seq": 16,
+   "ts": "2026-12-04T14:18:53.381+00:00",
+   "t_ms": 262.3,
+   "step": "propose_patch",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0,
+    "summary": {
+     "status": "needs_clarification"
+    }
+   }
+  },
+  {
+   "seq": 17,
+   "ts": "2026-12-04T14:18:53.381+00:00",
+   "t_ms": 263.1,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "needs_clarification",
+    "detail": "This strategy needs a failing reproduction test to validate a fix. Please provide a minimal failing example: the exact input, the observed output and the expected output."
+   }
+  },
+  {
+   "seq": 18,
+   "ts": "2026-12-04T14:18:53.397+00:00",
+   "t_ms": 263.8,
+   "step": "workflow",
+   "kind": "run_finished",
+   "data": {
+    "outcome": "needs_clarification",
+    "status": "needs_clarification",
+    "total_s": 0.264
+   }
+  }
+ ],
+ "recorded_from": {
+  "experiment_id": "exp-20261204T141544Z",
+  "config": "repopilot",
+  "hidden_validation": null,
+  "evaluation_category": "correct_clarification"
+ }
+}

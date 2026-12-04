@@ -1,0 +1,866 @@
+{
+ "schema_version": 1,
+ "run_id": "run-20261204141703-55f83b",
+ "created_at": "2026-12-04T14:17:03.980+00:00",
+ "finished_at": "2026-12-04T14:17:08.847+00:00",
+ "execution_mode": "offline_deterministic",
+ "recorded": true,
+ "case_id": "IK-002",
+ "source": "benchmark",
+ "issue": {
+  "case_id": "IK-002",
+  "title": "Tax is charged on the pre-discount subtotal",
+  "body": "With discount code WELCOME10 on a $100.00 US order, `invoice_total` returns $97.00. Tax\nshould be charged on the discounted amount: $90.00 + 7% = $96.30. The breakdown shown on\nthe rendered invoice already says $96.30, so the two disagree.\n",
+  "reproduction_steps": [
+   "Invoice('Acme', [LineItem('A1', 'Widget', '100.00', 1)], discount_code='WELCOME10')",
+   "invoice_total(inv)",
+   "Observe 97.00, expected 96.30"
+  ],
+  "expected_behavior": "invoice_total applies tax after the discount code, consistent with breakdown().",
+  "reproduction_test": "from decimal import Decimal\n\nfrom invoicekit.models import Invoice, LineItem\nfrom invoicekit.totals import invoice_total\n\n\ndef test_tax_after_discount():\n    inv = Invoice(\"Acme\", [LineItem(\"A1\", \"Widget\", \"100.00\", 1)], discount_code=\"WELCOME10\")\n    assert invoice_total(inv) == Decimal(\"96.30\")\n"
+ },
+ "strategy": {
+  "name": "template_search",
+  "label": "Template-based search repair (deterministic, no LLM)",
+  "uses_model": false,
+  "operators": [
+   "cmp",
+   "bool",
+   "arith",
+   "const",
+   "not"
+  ],
+  "top_k_files": 3
+ },
+ "retriever": "keyword_baseline",
+ "status": "no_patch",
+ "status_history": [
+  {
+   "status": "created",
+   "at": "2026-12-04T14:17:03.980+00:00"
+  },
+  {
+   "status": "preparing",
+   "at": "2026-12-04T14:17:03.980+00:00",
+   "detail": ""
+  },
+  {
+   "status": "retrieving",
+   "at": "2026-12-04T14:17:04.155+00:00",
+   "detail": ""
+  },
+  {
+   "status": "planning",
+   "at": "2026-12-04T14:17:04.187+00:00",
+   "detail": ""
+  },
+  {
+   "status": "reproducing",
+   "at": "2026-12-04T14:17:04.187+00:00",
+   "detail": ""
+  },
+  {
+   "status": "patching",
+   "at": "2026-12-04T14:17:04.724+00:00",
+   "detail": ""
+  },
+  {
+   "status": "no_patch",
+   "at": "2026-12-04T14:17:08.847+00:00",
+   "detail": "None of the 26 evaluated single-edit candidates made the reproduction test and the regression suite pass."
+  }
+ ],
+ "outcome": "no_patch_found",
+ "outcome_detail": "None of the 26 evaluated single-edit candidates made the reproduction test and the regression suite pass.",
+ "repository": {
+  "name": "invoicekit",
+  "kind": "sample",
+  "base_commit": "95668dbe202ec345422d627792017eaa0e3a2c21",
+  "files_total": 15,
+  "files_included": 15,
+  "files_excluded": 0,
+  "excluded_examples": []
+ },
+ "workspace": {
+  "run_id": "run-20261204141703-55f83b",
+  "path_name": "run-20261204141703-55f83b",
+  "base_commit": "95668dbe202ec345422d627792017eaa0e3a2c21",
+  "created_at": "2026-12-04T14:17:04.155950+00:00",
+  "state": "active",
+  "isolation": "git worktree (file isolation only)"
+ },
+ "index": {
+  "files_indexed": 15,
+  "python_modules": 14,
+  "test_modules": 6,
+  "symbols": 43,
+  "classes": 4,
+  "functions": 36,
+  "methods": 3,
+  "chunks": 58,
+  "parse_errors": [],
+  "test_links": 8,
+  "skipped": 0,
+  "build_seconds": 0.0331
+ },
+ "retrieval": {
+  "retriever": "keyword_baseline",
+  "files": [
+   {
+    "path": "invoicekit/totals.py",
+    "score": 106.0,
+    "rank": 1,
+    "reasons": [
+     "106 keyword hits (discount, invoice, inv, tax, decimal, discounted)"
+    ]
+   },
+   {
+    "path": "invoicekit/discounts.py",
+    "score": 41.0,
+    "rank": 2,
+    "reasons": [
+     "41 keyword hits (code, decimal, discount, discount_code, inv, def)"
+    ]
+   },
+   {
+    "path": "invoicekit/formatting.py",
+    "score": 35.0,
+    "rank": 3,
+    "reasons": [
+     "35 keyword hits (invoice, inv, import, amount, breakdown, tax)"
+    ]
+   },
+   {
+    "path": "invoicekit/money.py",
+    "score": 27.0,
+    "rank": 4,
+    "reasons": [
+     "27 keyword hits (decimal, amount, def, import)"
+    ]
+   },
+   {
+    "path": "invoicekit/tax.py",
+    "score": 24.0,
+    "rank": 5,
+    "reasons": [
+     "24 keyword hits (decimal, tax, amount, def, discount, import)"
+    ]
+   },
+   {
+    "path": "invoicekit/models.py",
+    "score": 23.0,
+    "rank": 6,
+    "reasons": [
+     "23 keyword hits (decimal, import, def, lineitem, invoice, inv)"
+    ]
+   },
+   {
+    "path": "invoicekit/dates.py",
+    "score": 9.0,
+    "rank": 7,
+    "reasons": [
+     "9 keyword hits (def, invoice, inv, after, import)"
+    ]
+   },
+   {
+    "path": "invoicekit/__init__.py",
+    "score": 4.0,
+    "rank": 8,
+    "reasons": [
+     "4 keyword hits (inv, invoice, invoicekit)"
+    ]
+   }
+  ],
+  "symbols": [],
+  "tests": [
+   {
+    "path": "tests/test_totals.py",
+    "score": 56.0,
+    "rank": 1,
+    "reasons": [
+     "56 keyword hits (inv, invoice, lineitem, decimal, invoice_total, breakdown)"
+    ]
+   },
+   {
+    "path": "tests/test_discounts.py",
+    "score": 39.0,
+    "rank": 2,
+    "reasons": [
+     "39 keyword hits (discount, code, decimal, def, inv, import)"
+    ]
+   },
+   {
+    "path": "tests/test_formatting.py",
+    "score": 29.0,
+    "rank": 3,
+    "reasons": [
+     "29 keyword hits (inv, invoice, acme, lineitem, import, invoicekit)"
+    ]
+   },
+   {
+    "path": "tests/test_models.py",
+    "score": 26.0,
+    "rank": 4,
+    "reasons": [
+     "26 keyword hits (inv, invoice, lineitem, def, acme, widget)"
+    ]
+   },
+   {
+    "path": "tests/test_money.py",
+    "score": 24.0,
+    "rank": 5,
+    "reasons": [
+     "24 keyword hits (decimal, def, assert, import, invoice, inv)"
+    ]
+   }
+  ],
+  "context": [
+   {
+    "path": "invoicekit/totals.py",
+    "start_line": 1,
+    "end_line": 40,
+    "label": "whole file (truncated to budget)",
+    "text": "   1 | \"\"\"Invoice total calculation.\"\"\"\n   2 | \n   3 | from decimal import Decimal\n   4 | \n   5 | from .discounts import bulk_discount_rate, code_discount_rate\n   6 | from .models import Invoice, LineItem\n   7 | from .money import round_money\n   8 | from .tax import tax_for\n   9 | \n  10 | \n  11 | def line_total(item: LineItem) -> Decimal:\n  12 |     \"\"\"Price of a line after its bulk discount.\"\"\"\n  13 |     gross = item.unit_price * item.quantity\n  14 |     return gross * (Decimal(\"1\") - bulk_discount_rate(item.quantity))\n  15 | \n  16 | \n  17 | def subtotal(invoice: Invoice) -> Decimal:\n  18 |     return sum((line_total(i) for i in invoice.items), Decimal(\"0\"))\n  19 | \n  20 | \n  21 | def invoice_total(invoice: Invoice) -> Decimal:\n  22 |     \"\"\"Subtotal minus code discount, plus tax on the discounted amount.\"\"\"\n  23 |     base = subtotal(invoice)\n  24 |     discounted = base * (Decimal(\"1\") - code_discount_rate(invoice.discount_code))\n  25 |     tax = tax_for(base, invoice.region)\n  26 |     return round_money(discounted + tax)\n  27 | \n  28 | \n  29 | def breakdown(invoice: Invoice) -> dict:\n  30 |     base = subtotal(invoice)\n  31 |     rate = code_discount_rate(invoice.discount_code)\n  32 |     discounted = base * (Decimal(\"1\") - rate)\n  33 |     tax = tax_for(discounted, invoice.region)\n  34 |     return {\n  35 |         \"subtotal\": round_money(base),\n  36 |         \"discount\": round_money(base - discounted),\n  37 |         \"tax\": round_money(tax),\n  38 |         \"total\": round_money(discounted + tax),\n  39 |     }\n  40 | "
+   },
+   {
+    "path": "invoicekit/discounts.py",
+    "start_line": 1,
+    "end_line": 36,
+    "label": "whole file (truncated to budget)",
+    "text": "   1 | \"\"\"Bulk and promotional discounts.\"\"\"\n   2 | \n   3 | from decimal import Decimal\n   4 | \n   5 | DISCOUNT_CODES = {\n   6 |     \"WELCOME10\": Decimal(\"0.10\"),\n   7 |     \"SPRING15\": Decimal(\"0.15\"),\n   8 |     \"VIP25\": Decimal(\"0.25\"),\n   9 | }\n  10 | \n  11 | \n  12 | class InvalidDiscountCode(ValueError):\n  13 |     \"\"\"Raised when an unknown promotional code is used.\"\"\"\n  14 | \n  15 | \n  16 | def bulk_discount_rate(quantity: int) -> Decimal:\n  17 |     \"\"\"Return the bulk discount rate for a line quantity.\n  18 | \n  19 |     100 units or more get 10%, 50 units or more get 5%.\n  20 |     \"\"\"\n  21 |     if quantity >= 100:\n  22 |         return Decimal(\"0.10\")\n  23 |     if quantity >= 50:\n  24 |         return Decimal(\"0.05\")\n  25 |     return Decimal(\"0\")\n  26 | \n  27 | \n  28 | def code_discount_rate(code) -> Decimal:\n  29 |     \"\"\"Return the discount rate for a promotional code (case-insensitive).\"\"\"\n  30 |     if code is None:\n  31 |         return Decimal(\"0\")\n  32 |     rate = DISCOUNT_CODES.get(code.strip().upper())\n  33 |     if rate is None:\n  34 |         raise InvalidDiscountCode(f\"unknown discount code: {code}\")\n  35 |     return rate\n  36 | "
+   },
+   {
+    "path": "invoicekit/formatting.py",
+    "start_line": 1,
+    "end_line": 18,
+    "label": "whole file (truncated to budget)",
+    "text": "   1 | \"\"\"Plain-text invoice rendering.\"\"\"\n   2 | \n   3 | from .models import Invoice\n   4 | from .money import format_money\n   5 | from .totals import breakdown, line_total\n   6 | \n   7 | \n   8 | def render_invoice(invoice: Invoice) -> str:\n   9 |     lines = [f\"INVOICE for {invoice.customer}\", \"-\" * 40]\n  10 |     for item in invoice.items:\n  11 |         amount = format_money(line_total(item), invoice.currency)\n  12 |         lines.append(f\"{item.quantity:>4} x {item.description:<20} {amount:>12}\")\n  13 |     parts = breakdown(invoice)\n  14 |     lines.append(\"-\" * 40)\n  15 |     for label in (\"subtotal\", \"discount\", \"tax\", \"total\"):\n  16 |         lines.append(f\"{label.upper():<26} {format_money(parts[label], invoice.currency):>12}\")\n  17 |     return \"\\n\".join(lines)\n  18 | "
+   }
+  ],
+  "query_terms": [
+   "tax",
+   "charged",
+   "pre",
+   "discount",
+   "subtotal",
+   "code",
+   "welcome10",
+   "order",
+   "invoice_total",
+   "discounted",
+   "amount",
+   "breakdown",
+   "shown",
+   "rendered",
+   "invoice",
+   "already",
+   "says",
+   "disagree",
+   "acme",
+   "lineitem",
+   "widget",
+   "discount_code",
+   "inv",
+   "observe",
+   "applies",
+   "after",
+   "consistent",
+   "decimal",
+   "import",
+   "invoicekit",
+   "models",
+   "totals",
+   "def",
+   "test_tax_after_discount",
+   "assert"
+  ],
+  "seconds": 0.0009273000177927315,
+  "context_chars": 3512,
+  "approx_tokens": 878,
+  "approx_tokens_method": "characters/4 heuristic (no tokenizer)"
+ },
+ "plan": {
+  "generated_by": "deterministic template (no model)",
+  "steps": [
+   "Reproduce the issue in the sandbox with `python -m pytest -q repopilot_checks/test_repro_issue.py` (must fail first).",
+   "Investigate the top-ranked files: `invoicekit/totals.py`, `invoicekit/discounts.py`, `invoicekit/formatting.py`.",
+   "Generate a candidate patch with: Template-based search repair (deterministic, no LLM).",
+   "Validate the patch: format, paths inside the workspace, protected files, size limits.",
+   "Apply it in the isolated worktree and run the reproduction test plus `python -m pytest -q tests` in the sandbox.",
+   "Stop for human review. Nothing is merged or pushed."
+  ],
+  "hypotheses": []
+ },
+ "reproduction": [
+  {
+   "command_id": "reproduction",
+   "kind": "reproduction",
+   "phase": "before_patch",
+   "command": "python -m pytest -q repopilot_checks/test_repro_issue.py",
+   "status": "failed",
+   "exit_code": 1,
+   "started_at": "2026-12-04T14:17:04.505949+00:00",
+   "ended_at": "2026-12-04T14:17:04.654009+00:00",
+   "duration_s": 0.148,
+   "counts": {
+    "passed": 0,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0
+   },
+   "tests": [
+    {
+     "name": "test_tax_after_discount",
+     "classname": "repopilot_checks.test_repro_issue",
+     "outcome": "failed",
+     "message": "AssertionError: assert Decimal('97.00') == Decimal('96.30')\n +  where Decimal('97.00') = invoice_total(Invoice(customer='Acme', items=[LineItem(sku='A1', description='Widget', unit_price=Decimal('100.00'), quantity=1)], discount_code='WELCOME10', region='US', currency='USD'))\n +  and   Decimal('96.3",
+     "time": 0.0
+    }
+   ],
+   "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n___________________________ test_tax_after_discount ____________________________\n\n    def test_tax_after_discount():\n        inv = Invoice(\"Acme\", [LineItem(\"A1\", \"Widget\", \"100.00\", 1)], discount_code=\"WELCOME10\")\n>       assert invoice_total(inv) == Decimal(\"96.30\")\nE       AssertionError: assert Decimal('97.00') == Decimal('96.30')\nE        +  where Decimal('97.00') = invoice_total(Invoice(customer='Acme', items=[LineItem(sku='A1', description='Widget', unit_price=Decimal('100.00'), quantity=1)], discount_code='WELCOME10', region='US', currency='USD'))\nE        +  and   Decimal('96.30') = Decimal('96.30')\n\nrepopilot_checks/test_repro_issue.py:9: AssertionError\n--------------- generated xml file: /tmp/rp-out/reproduction.xml ---------------\n1 failed in 0.01s\n",
+   "stderr": "",
+   "detail": "",
+   "environment": {
+    "runtime": "docker",
+    "image": "repopilot-sandbox:1",
+    "network": "none",
+    "user": "10001:10001",
+    "read_only_rootfs": true,
+    "tmpfs": "/tmp (128m)",
+    "memory": "512m",
+    "cpus": "1",
+    "pids_limit": 128,
+    "capabilities": "all dropped",
+    "no_new_privileges": true,
+    "host_mounts": "none",
+    "env_passed": "none",
+    "docker_socket": "not mounted",
+    "container": "repopilot-ee61028d5f76",
+    "python": "3.11.18",
+    "uid": 10001
+   }
+  }
+ ],
+ "proposal": {
+  "status": "no_patch",
+  "rationale": "None of the 26 evaluated single-edit candidates made the reproduction test and the regression suite pass.",
+  "question": "",
+  "metadata": {
+   "candidates_generated": 26,
+   "candidates_evaluated": 26,
+   "functions_considered": 7,
+   "search_seconds": 4.08,
+   "attempts": [
+    {
+     "id": "m001",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m002",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m003",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m004",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m005",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m006",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m007",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m008",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m009",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m010",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m011",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m012",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m013",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m014",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m015",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m016",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m017",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m018",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m019",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m020",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m021",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m022",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m023",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m024",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m025",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m026",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    }
+   ]
+  },
+  "usage": {}
+ },
+ "patch": {
+  "attempts": []
+ },
+ "tests_after": [],
+ "review": {
+  "status": "not_requested",
+  "history": []
+ },
+ "sandbox": {
+  "runtime": "docker",
+  "image": "repopilot-sandbox:1",
+  "network": "none",
+  "user": "10001:10001",
+  "read_only_rootfs": true,
+  "tmpfs": "/tmp (128m)",
+  "memory": "512m",
+  "cpus": "1",
+  "pids_limit": 128,
+  "capabilities": "all dropped",
+  "no_new_privileges": true,
+  "host_mounts": "none",
+  "env_passed": "none",
+  "docker_socket": "not mounted"
+ },
+ "usage": {},
+ "timings": {
+  "total_s": 4.857,
+  "steps_s": {
+   "ingest": 0.052,
+   "create_workspace": 0.111,
+   "index": 0.033,
+   "retrieve": 0.001,
+   "reproduce": 0.529,
+   "propose_patch": 4.121
+  }
+ },
+ "limitations": [
+  "Passing the reproduction and regression tests is evidence about those tests only; it does not prove the patch is correct.",
+  "A git worktree isolates files, not execution. Tests ran in a Docker container with network disabled; container isolation is not a guarantee against every attack.",
+  "Nothing is merged or pushed. Review decisions are recorded locally only."
+ ],
+ "trace": [
+  {
+   "seq": 1,
+   "ts": "2026-12-04T14:17:03.980+00:00",
+   "t_ms": 0.1,
+   "step": "workflow",
+   "kind": "run_started",
+   "data": {
+    "run_id": "run-20261204141703-55f83b",
+    "case_id": "IK-002",
+    "strategy": "template_search",
+    "retriever": "keyword_baseline",
+    "execution_mode": "offline_deterministic"
+   }
+  },
+  {
+   "seq": 2,
+   "ts": "2026-12-04T14:17:03.980+00:00",
+   "t_ms": 1.4,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "preparing",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 3,
+   "ts": "2026-12-04T14:17:03.980+00:00",
+   "t_ms": 1.7,
+   "step": "ingest",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 4,
+   "ts": "2026-12-04T14:17:04.031+00:00",
+   "t_ms": 54.0,
+   "step": "ingest",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0522,
+    "summary": {
+     "base_commit": "95668dbe202ec345422d627792017eaa0e3a2c21",
+     "files_included": 15
+    }
+   }
+  },
+  {
+   "seq": 5,
+   "ts": "2026-12-04T14:17:04.044+00:00",
+   "t_ms": 54.7,
+   "step": "create_workspace",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 6,
+   "ts": "2026-12-04T14:17:04.155+00:00",
+   "t_ms": 165.8,
+   "step": "create_workspace",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.111,
+    "summary": {
+     "workspace": "run-20261204141703-55f83b"
+    }
+   }
+  },
+  {
+   "seq": 7,
+   "ts": "2026-12-04T14:17:04.155+00:00",
+   "t_ms": 166.7,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "retrieving",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 8,
+   "ts": "2026-12-04T14:17:04.155+00:00",
+   "t_ms": 167.0,
+   "step": "index",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 9,
+   "ts": "2026-12-04T14:17:04.187+00:00",
+   "t_ms": 200.3,
+   "step": "index",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0332,
+    "summary": {
+     "files_indexed": 15,
+     "symbols": 43,
+     "test_links": 8
+    }
+   }
+  },
+  {
+   "seq": 10,
+   "ts": "2026-12-04T14:17:04.187+00:00",
+   "t_ms": 200.6,
+   "step": "retrieve",
+   "kind": "step_started",
+   "data": {
+    "retriever": "keyword_baseline"
+   }
+  },
+  {
+   "seq": 11,
+   "ts": "2026-12-04T14:17:04.187+00:00",
+   "t_ms": 202.1,
+   "step": "retrieve",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0012,
+    "summary": {
+     "top_files": [
+      "invoicekit/totals.py",
+      "invoicekit/discounts.py",
+      "invoicekit/formatting.py"
+     ],
+     "context_chars": 3512,
+     "seconds": 0.0009
+    }
+   }
+  },
+  {
+   "seq": 12,
+   "ts": "2026-12-04T14:17:04.187+00:00",
+   "t_ms": 203.1,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "planning",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 13,
+   "ts": "2026-12-04T14:17:04.187+00:00",
+   "t_ms": 203.4,
+   "step": "planning",
+   "kind": "plan",
+   "data": {
+    "generated_by": "deterministic template (no model)",
+    "steps": [
+     "Reproduce the issue in the sandbox with `python -m pytest -q repopilot_checks/test_repro_issue.py` (must fail first).",
+     "Investigate the top-ranked files: `invoicekit/totals.py`, `invoicekit/discounts.py`, `invoicekit/formatting.py`.",
+     "Generate a candidate patch with: Template-based search repair (deterministic, no LLM).",
+     "Validate the patch: format, paths inside the workspace, protected files, size limits.",
+     "Apply it in the isolated worktree and run the reproduction test plus `python -m pytest -q tests` in the sandbox.",
+     "Stop for human review. Nothing is merged or pushed."
+    ],
+    "hypotheses": []
+   }
+  },
+  {
+   "seq": 14,
+   "ts": "2026-12-04T14:17:04.187+00:00",
+   "t_ms": 205.4,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "reproducing",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 15,
+   "ts": "2026-12-04T14:17:04.187+00:00",
+   "t_ms": 205.7,
+   "step": "reproduce",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 16,
+   "ts": "2026-12-04T14:17:04.724+00:00",
+   "t_ms": 734.3,
+   "step": "reproduce",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.5286,
+    "summary": {
+     "status": "failed",
+     "exit_code": 1
+    }
+   }
+  },
+  {
+   "seq": 17,
+   "ts": "2026-12-04T14:17:04.724+00:00",
+   "t_ms": 734.8,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "patching",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 18,
+   "ts": "2026-12-04T14:17:04.724+00:00",
+   "t_ms": 735.1,
+   "step": "propose_patch",
+   "kind": "step_started",
+   "data": {
+    "strategy": "template_search"
+   }
+  },
+  {
+   "seq": 19,
+   "ts": "2026-12-04T14:17:04.735+00:00",
+   "t_ms": 749.1,
+   "step": "patching",
+   "kind": "tool_call",
+   "data": {
+    "tool": "generate_mutation_candidates",
+    "args": {
+     "files": [
+      "invoicekit/totals.py",
+      "invoicekit/discounts.py",
+      "invoicekit/formatting.py"
+     ],
+     "functions": 7,
+     "limit": 80
+    },
+    "result": {
+     "candidates": 26
+    }
+   }
+  },
+  {
+   "seq": 20,
+   "ts": "2026-12-04T14:17:08.845+00:00",
+   "t_ms": 4855.5,
+   "step": "patching",
+   "kind": "tool_call",
+   "data": {
+    "tool": "sandbox_candidate_search",
+    "args": {
+     "candidates": 26,
+     "commands": [
+      "python -m pytest -q repopilot_checks/test_repro_issue.py",
+      "python -m pytest -q tests"
+     ]
+    },
+    "result": {
+     "ok": true,
+     "evaluated": 26,
+     "first_passing": null,
+     "duration_s": 4.08,
+     "error": ""
+    }
+   }
+  },
+  {
+   "seq": 21,
+   "ts": "2026-12-04T14:17:08.846+00:00",
+   "t_ms": 4856.1,
+   "step": "propose_patch",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 4.1207,
+    "summary": {
+     "status": "no_patch"
+    }
+   }
+  },
+  {
+   "seq": 22,
+   "ts": "2026-12-04T14:17:08.847+00:00",
+   "t_ms": 4856.8,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "no_patch",
+    "detail": "None of the 26 evaluated single-edit candidates made the reproduction test and the regression suite pass."
+   }
+  },
+  {
+   "seq": 23,
+   "ts": "2026-12-04T14:17:08.847+00:00",
+   "t_ms": 4857.2,
+   "step": "workflow",
+   "kind": "run_finished",
+   "data": {
+    "outcome": "no_patch_found",
+    "status": "no_patch",
+    "total_s": 4.857
+   }
+  }
+ ],
+ "recorded_from": {
+  "experiment_id": "exp-20261204T141544Z",
+  "config": "baseline",
+  "hidden_validation": null,
+  "evaluation_category": "no_candidate_passed"
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "case_id": "TB-005",
+  "split": "test",
+  "category": "needs_clarification",
+  "difficulty": "n/a",
+  "expected_outcome": "needs_clarification",
+  "relevant_files": [
+    "taskboard/handlers.py",
+    "taskboard/store.py"
+  ],
+  "relevant_symbols": [
+    "list_tasks",
+    "all"
+  ],
+  "bug_injection": [],
+  "provenance": "Synthetic. Authored for RepoPilot on 2026-12-04 (AI-assisted, by the project author). Not a real-world issue.",
+  "limitations": "Small synthetic repository; bug injected by text replacement; authored by the same person who built the system."
+}

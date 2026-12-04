@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "case_id": "TK-003",
+  "repository": "textkit",
+  "title": "Reading time is rounded down",
+  "body": "`reading_time_minutes` reports 1 minute for a 250-word article (should round up to 2) and\n0 minutes for a 50-word note (should be 1). Empty text should still be 0 minutes.\n",
+  "reproduction_steps": [
+    "reading_time_minutes('w ' * 250)",
+    "Observe 1, expected 2"
+  ],
+  "expected_behavior": "Minutes are rounded up; empty text gives 0.",
+  "has_reproduction_test": true
+}

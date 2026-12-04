@@ -1,0 +1,914 @@
+{
+ "schema_version": 1,
+ "run_id": "run-20261204141657-1b8dca",
+ "created_at": "2026-12-04T14:16:57.371+00:00",
+ "finished_at": "2026-12-04T14:17:03.676+00:00",
+ "execution_mode": "offline_deterministic",
+ "recorded": true,
+ "case_id": "TK-004",
+ "source": "benchmark",
+ "issue": {
+  "case_id": "TK-004",
+  "title": "slugify produces repeated hyphens",
+  "body": "`slugify(\"Hello,  World!\")` returns `\"hello---world\"`. Slugs should only ever have a single\nhyphen between words, regardless of how much punctuation or whitespace separates them.\n",
+  "reproduction_steps": [
+   "slugify('Hello,  World!')",
+   "Observe 'hello---world'"
+  ],
+  "expected_behavior": "Runs of separators collapse into one hyphen: 'hello-world'.",
+  "reproduction_test": "from textkit.slugify import slugify\n\n\ndef test_single_hyphen_between_words():\n    assert slugify(\"Hello,  World!\") == \"hello-world\"\n"
+ },
+ "strategy": {
+  "name": "template_search",
+  "label": "Template-based search repair (deterministic, no LLM)",
+  "uses_model": false,
+  "operators": [
+   "cmp",
+   "bool",
+   "arith",
+   "const",
+   "not"
+  ],
+  "top_k_files": 3
+ },
+ "retriever": "keyword_baseline",
+ "status": "no_patch",
+ "status_history": [
+  {
+   "status": "created",
+   "at": "2026-12-04T14:16:57.371+00:00"
+  },
+  {
+   "status": "preparing",
+   "at": "2026-12-04T14:16:57.371+00:00",
+   "detail": ""
+  },
+  {
+   "status": "retrieving",
+   "at": "2026-12-04T14:16:57.498+00:00",
+   "detail": ""
+  },
+  {
+   "status": "planning",
+   "at": "2026-12-04T14:16:57.513+00:00",
+   "detail": ""
+  },
+  {
+   "status": "reproducing",
+   "at": "2026-12-04T14:16:57.513+00:00",
+   "detail": ""
+  },
+  {
+   "status": "patching",
+   "at": "2026-12-04T14:16:57.970+00:00",
+   "detail": ""
+  },
+  {
+   "status": "no_patch",
+   "at": "2026-12-04T14:17:03.676+00:00",
+   "detail": "None of the 38 evaluated single-edit candidates made the reproduction test and the regression suite pass."
+  }
+ ],
+ "outcome": "no_patch_found",
+ "outcome_detail": "None of the 38 evaluated single-edit candidates made the reproduction test and the regression suite pass.",
+ "repository": {
+  "name": "textkit",
+  "kind": "sample",
+  "base_commit": "bd9e4cc888c9c930931543b85521deb6fd871c11",
+  "files_total": 12,
+  "files_included": 12,
+  "files_excluded": 0,
+  "excluded_examples": []
+ },
+ "workspace": {
+  "run_id": "run-20261204141657-1b8dca",
+  "path_name": "run-20261204141657-1b8dca",
+  "base_commit": "bd9e4cc888c9c930931543b85521deb6fd871c11",
+  "created_at": "2026-12-04T14:16:57.493696+00:00",
+  "state": "active",
+  "isolation": "git worktree (file isolation only)"
+ },
+ "index": {
+  "files_indexed": 12,
+  "python_modules": 11,
+  "test_modules": 5,
+  "symbols": 23,
+  "classes": 0,
+  "functions": 23,
+  "methods": 0,
+  "chunks": 35,
+  "parse_errors": [],
+  "test_links": 5,
+  "skipped": 0,
+  "build_seconds": 0.0204
+ },
+ "retrieval": {
+  "retriever": "keyword_baseline",
+  "files": [
+   {
+    "path": "textkit/stats.py",
+    "score": 10.0,
+    "rank": 1,
+    "reasons": [
+     "10 keyword hits (words, def, import)"
+    ]
+   },
+   {
+    "path": "textkit/slugify.py",
+    "score": 9.0,
+    "rank": 2,
+    "reasons": [
+     "9 keyword hits (import, slugify, hyphens, single, hyphen, between)"
+    ]
+   },
+   {
+    "path": "textkit/csvtools.py",
+    "score": 3.0,
+    "rank": 3,
+    "reasons": [
+     "3 keyword hits (def, import)"
+    ]
+   },
+   {
+    "path": "textkit/wrap.py",
+    "score": 3.0,
+    "rank": 4,
+    "reasons": [
+     "3 keyword hits (words, import, def)"
+    ]
+   },
+   {
+    "path": "textkit/__init__.py",
+    "score": 1.0,
+    "rank": 5,
+    "reasons": [
+     "1 keyword hits (textkit)"
+    ]
+   },
+   {
+    "path": "textkit/truncate.py",
+    "score": 1.0,
+    "rank": 6,
+    "reasons": [
+     "1 keyword hits (def)"
+    ]
+   }
+  ],
+  "symbols": [],
+  "tests": [
+   {
+    "path": "tests/test_slugify.py",
+    "score": 17.0,
+    "rank": 1,
+    "reasons": [
+     "17 keyword hits (slugify, def, assert, hello, world, textkit)"
+    ]
+   },
+   {
+    "path": "tests/test_wrap.py",
+    "score": 13.0,
+    "rank": 2,
+    "reasons": [
+     "13 keyword hits (def, hello, world, import, assert, single)"
+    ]
+   },
+   {
+    "path": "tests/test_truncate.py",
+    "score": 9.0,
+    "rank": 3,
+    "reasons": [
+     "9 keyword hits (hello, def, assert, world, textkit, import)"
+    ]
+   },
+   {
+    "path": "tests/test_csvtools.py",
+    "score": 8.0,
+    "rank": 4,
+    "reasons": [
+     "8 keyword hits (def, assert, textkit, import)"
+    ]
+   },
+   {
+    "path": "tests/test_stats.py",
+    "score": 8.0,
+    "rank": 5,
+    "reasons": [
+     "8 keyword hits (def, assert, textkit, import)"
+    ]
+   }
+  ],
+  "context": [
+   {
+    "path": "textkit/stats.py",
+    "start_line": 1,
+    "end_line": 31,
+    "label": "whole file (truncated to budget)",
+    "text": "   1 | \"\"\"Reading statistics.\"\"\"\n   2 | \n   3 | import math\n   4 | import re\n   5 | \n   6 | _WORD = re.compile(r\"[A-Za-z0-9']+\")\n   7 | \n   8 | \n   9 | def words(text: str):\n  10 |     return _WORD.findall(text)\n  11 | \n  12 | \n  13 | def word_count(text: str) -> int:\n  14 |     return len(words(text))\n  15 | \n  16 | \n  17 | def average_word_length(text: str) -> float:\n  18 |     \"\"\"Mean word length in characters; 0.0 for text without words.\"\"\"\n  19 |     ws = words(text)\n  20 |     if not ws:\n  21 |         return 0.0\n  22 |     return sum(len(w) for w in ws) / len(ws)\n  23 | \n  24 | \n  25 | def reading_time_minutes(text: str, wpm: int = 200) -> int:\n  26 |     \"\"\"Whole minutes needed to read the text, rounded up (0 for empty text).\"\"\"\n  27 |     if wpm <= 0:\n  28 |         raise ValueError(\"wpm must be positive\")\n  29 |     count = word_count(text)\n  30 |     return math.ceil(count / wpm)\n  31 | "
+   },
+   {
+    "path": "textkit/slugify.py",
+    "start_line": 1,
+    "end_line": 16,
+    "label": "whole file (truncated to budget)",
+    "text": "   1 | \"\"\"URL slug generation.\"\"\"\n   2 | \n   3 | import re\n   4 | import unicodedata\n   5 | \n   6 | _NON_ALNUM = re.compile(r\"[^a-z0-9]\")\n   7 | \n   8 | \n   9 | def slugify(text: str, max_length: int = 50) -> str:\n  10 |     \"\"\"Lowercase ASCII slug with single hyphens between words.\"\"\"\n  11 |     normalized = unicodedata.normalize(\"NFKD\", text).encode(\"ascii\", \"ignore\").decode(\"ascii\")\n  12 |     slug = _NON_ALNUM.sub(\"-\", normalized.lower()).strip(\"-\")\n  13 |     if len(slug) > max_length:\n  14 |         slug = slug[:max_length].rstrip(\"-\")\n  15 |     return slug\n  16 | "
+   },
+   {
+    "path": "textkit/csvtools.py",
+    "start_line": 1,
+    "end_line": 32,
+    "label": "whole file (truncated to budget)",
+    "text": "   1 | \"\"\"Minimal CSV row parsing with quoted fields.\"\"\"\n   2 | \n   3 | from typing import List\n   4 | \n   5 | \n   6 | def parse_row(line: str, delimiter: str = \",\") -> List[str]:\n   7 |     fields, current, in_quotes, i = [], [], False, 0\n   8 |     while i < len(line):\n   9 |         ch = line[i]\n  10 |         if in_quotes:\n  11 |             if ch == '\"' and i + 1 < len(line) and line[i + 1] == '\"':\n  12 |                 current.append('\"')\n  13 |                 i += 1\n  14 |             elif ch == '\"':\n  15 |                 in_quotes = False\n  16 |             else:\n  17 |                 current.append(ch)\n  18 |         elif ch == '\"':\n  19 |             in_quotes = True\n  20 |         elif ch == delimiter:\n  21 |             fields.append(\"\".join(current))\n  22 |             current = []\n  23 |         else:\n  24 |             current.append(ch)\n  25 |         i += 1\n  26 |     fields.append(\"\".join(current))\n  27 |     return fields\n  28 | \n  29 | \n  30 | def parse_csv(text: str, delimiter: str = \",\") -> List[List[str]]:\n  31 |     return [parse_row(line, delimiter) for line in text.splitlines() if line.strip()]\n  32 | "
+   }
+  ],
+  "query_terms": [
+   "slugify",
+   "produces",
+   "repeated",
+   "hyphens",
+   "hello",
+   "world",
+   "slugs",
+   "ever",
+   "have",
+   "single",
+   "hyphen",
+   "between",
+   "words",
+   "regardless",
+   "how",
+   "much",
+   "punctuation",
+   "whitespace",
+   "separates",
+   "observe",
+   "runs",
+   "separators",
+   "collapse",
+   "textkit",
+   "import",
+   "def",
+   "test_single_hyphen_between_words",
+   "assert"
+  ],
+  "seconds": 0.0004789999802596867,
+  "context_chars": 2638,
+  "approx_tokens": 659,
+  "approx_tokens_method": "characters/4 heuristic (no tokenizer)"
+ },
+ "plan": {
+  "generated_by": "deterministic template (no model)",
+  "steps": [
+   "Reproduce the issue in the sandbox with `python -m pytest -q repopilot_checks/test_repro_issue.py` (must fail first).",
+   "Investigate the top-ranked files: `textkit/stats.py`, `textkit/slugify.py`, `textkit/csvtools.py`.",
+   "Generate a candidate patch with: Template-based search repair (deterministic, no LLM).",
+   "Validate the patch: format, paths inside the workspace, protected files, size limits.",
+   "Apply it in the isolated worktree and run the reproduction test plus `python -m pytest -q tests` in the sandbox.",
+   "Stop for human review. Nothing is merged or pushed."
+  ],
+  "hypotheses": []
+ },
+ "reproduction": [
+  {
+   "command_id": "reproduction",
+   "kind": "reproduction",
+   "phase": "before_patch",
+   "command": "python -m pytest -q repopilot_checks/test_repro_issue.py",
+   "status": "failed",
+   "exit_code": 1,
+   "started_at": "2026-12-04T14:16:57.760164+00:00",
+   "ended_at": "2026-12-04T14:16:57.900924+00:00",
+   "duration_s": 0.141,
+   "counts": {
+    "passed": 0,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0
+   },
+   "tests": [
+    {
+     "name": "test_single_hyphen_between_words",
+     "classname": "repopilot_checks.test_repro_issue",
+     "outcome": "failed",
+     "message": "AssertionError: assert 'hello---world' == 'hello-world'\n  \n  - hello-world\n  + hello---world\n  ?       ++",
+     "time": 0.0
+    }
+   ],
+   "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_______________________ test_single_hyphen_between_words _______________________\n\n    def test_single_hyphen_between_words():\n>       assert slugify(\"Hello,  World!\") == \"hello-world\"\nE       AssertionError: assert 'hello---world' == 'hello-world'\nE         \nE         - hello-world\nE         + hello---world\nE         ?       ++\n\nrepopilot_checks/test_repro_issue.py:5: AssertionError\n--------------- generated xml file: /tmp/rp-out/reproduction.xml ---------------\n1 failed in 0.01s\n",
+   "stderr": "",
+   "detail": "",
+   "environment": {
+    "runtime": "docker",
+    "image": "repopilot-sandbox:1",
+    "network": "none",
+    "user": "10001:10001",
+    "read_only_rootfs": true,
+    "tmpfs": "/tmp (128m)",
+    "memory": "512m",
+    "cpus": "1",
+    "pids_limit": 128,
+    "capabilities": "all dropped",
+    "no_new_privileges": true,
+    "host_mounts": "none",
+    "env_passed": "none",
+    "docker_socket": "not mounted",
+    "container": "repopilot-5858427fdaee",
+    "python": "3.11.18",
+    "uid": 10001
+   }
+  }
+ ],
+ "proposal": {
+  "status": "no_patch",
+  "rationale": "None of the 38 evaluated single-edit candidates made the reproduction test and the regression suite pass.",
+  "question": "",
+  "metadata": {
+   "candidates_generated": 38,
+   "candidates_evaluated": 38,
+   "functions_considered": 7,
+   "search_seconds": 5.67,
+   "attempts": [
+    {
+     "id": "m001",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m002",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m003",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m004",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m005",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m006",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m007",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m008",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m009",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m010",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m011",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m012",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m013",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m014",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m015",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m016",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m017",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m018",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m019",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m020",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m021",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m022",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m023",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m024",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m025",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m026",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m027",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m028",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m029",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m030",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m031",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m032",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m033",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m034",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m035",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m036",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m037",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m038",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    }
+   ]
+  },
+  "usage": {}
+ },
+ "patch": {
+  "attempts": []
+ },
+ "tests_after": [],
+ "review": {
+  "status": "not_requested",
+  "history": []
+ },
+ "sandbox": {
+  "runtime": "docker",
+  "image": "repopilot-sandbox:1",
+  "network": "none",
+  "user": "10001:10001",
+  "read_only_rootfs": true,
+  "tmpfs": "/tmp (128m)",
+  "memory": "512m",
+  "cpus": "1",
+  "pids_limit": 128,
+  "capabilities": "all dropped",
+  "no_new_privileges": true,
+  "host_mounts": "none",
+  "env_passed": "none",
+  "docker_socket": "not mounted"
+ },
+ "usage": {},
+ "timings": {
+  "total_s": 6.304,
+  "steps_s": {
+   "ingest": 0.041,
+   "create_workspace": 0.082,
+   "index": 0.02,
+   "retrieve": 0.001,
+   "reproduce": 0.447,
+   "propose_patch": 5.705
+  }
+ },
+ "limitations": [
+  "Passing the reproduction and regression tests is evidence about those tests only; it does not prove the patch is correct.",
+  "A git worktree isolates files, not execution. Tests ran in a Docker container with network disabled; container isolation is not a guarantee against every attack.",
+  "Nothing is merged or pushed. Review decisions are recorded locally only."
+ ],
+ "trace": [
+  {
+   "seq": 1,
+   "ts": "2026-12-04T14:16:57.371+00:00",
+   "t_ms": 0.1,
+   "step": "workflow",
+   "kind": "run_started",
+   "data": {
+    "run_id": "run-20261204141657-1b8dca",
+    "case_id": "TK-004",
+    "strategy": "template_search",
+    "retriever": "keyword_baseline",
+    "execution_mode": "offline_deterministic"
+   }
+  },
+  {
+   "seq": 2,
+   "ts": "2026-12-04T14:16:57.371+00:00",
+   "t_ms": 1.5,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "preparing",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 3,
+   "ts": "2026-12-04T14:16:57.371+00:00",
+   "t_ms": 1.8,
+   "step": "ingest",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 4,
+   "ts": "2026-12-04T14:16:57.413+00:00",
+   "t_ms": 42.6,
+   "step": "ingest",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0408,
+    "summary": {
+     "base_commit": "bd9e4cc888c9c930931543b85521deb6fd871c11",
+     "files_included": 12
+    }
+   }
+  },
+  {
+   "seq": 5,
+   "ts": "2026-12-04T14:16:57.413+00:00",
+   "t_ms": 43.2,
+   "step": "create_workspace",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 6,
+   "ts": "2026-12-04T14:16:57.497+00:00",
+   "t_ms": 124.8,
+   "step": "create_workspace",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0816,
+    "summary": {
+     "workspace": "run-20261204141657-1b8dca"
+    }
+   }
+  },
+  {
+   "seq": 7,
+   "ts": "2026-12-04T14:16:57.498+00:00",
+   "t_ms": 125.8,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "retrieving",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 8,
+   "ts": "2026-12-04T14:16:57.498+00:00",
+   "t_ms": 126.1,
+   "step": "index",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 9,
+   "ts": "2026-12-04T14:16:57.513+00:00",
+   "t_ms": 146.6,
+   "step": "index",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0204,
+    "summary": {
+     "files_indexed": 12,
+     "symbols": 23,
+     "test_links": 5
+    }
+   }
+  },
+  {
+   "seq": 10,
+   "ts": "2026-12-04T14:16:57.513+00:00",
+   "t_ms": 146.9,
+   "step": "retrieve",
+   "kind": "step_started",
+   "data": {
+    "retriever": "keyword_baseline"
+   }
+  },
+  {
+   "seq": 11,
+   "ts": "2026-12-04T14:16:57.513+00:00",
+   "t_ms": 147.8,
+   "step": "retrieve",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0007,
+    "summary": {
+     "top_files": [
+      "textkit/stats.py",
+      "textkit/slugify.py",
+      "textkit/csvtools.py"
+     ],
+     "context_chars": 2638,
+     "seconds": 0.0005
+    }
+   }
+  },
+  {
+   "seq": 12,
+   "ts": "2026-12-04T14:16:57.513+00:00",
+   "t_ms": 148.8,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "planning",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 13,
+   "ts": "2026-12-04T14:16:57.513+00:00",
+   "t_ms": 149.0,
+   "step": "planning",
+   "kind": "plan",
+   "data": {
+    "generated_by": "deterministic template (no model)",
+    "steps": [
+     "Reproduce the issue in the sandbox with `python -m pytest -q repopilot_checks/test_repro_issue.py` (must fail first).",
+     "Investigate the top-ranked files: `textkit/stats.py`, `textkit/slugify.py`, `textkit/csvtools.py`.",
+     "Generate a candidate patch with: Template-based search repair (deterministic, no LLM).",
+     "Validate the patch: format, paths inside the workspace, protected files, size limits.",
+     "Apply it in the isolated worktree and run the reproduction test plus `python -m pytest -q tests` in the sandbox.",
+     "Stop for human review. Nothing is merged or pushed."
+    ],
+    "hypotheses": []
+   }
+  },
+  {
+   "seq": 14,
+   "ts": "2026-12-04T14:16:57.513+00:00",
+   "t_ms": 150.8,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "reproducing",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 15,
+   "ts": "2026-12-04T14:16:57.513+00:00",
+   "t_ms": 151.1,
+   "step": "reproduce",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 16,
+   "ts": "2026-12-04T14:16:57.970+00:00",
+   "t_ms": 597.8,
+   "step": "reproduce",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.4467,
+    "summary": {
+     "status": "failed",
+     "exit_code": 1
+    }
+   }
+  },
+  {
+   "seq": 17,
+   "ts": "2026-12-04T14:16:57.970+00:00",
+   "t_ms": 598.2,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "patching",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 18,
+   "ts": "2026-12-04T14:16:57.970+00:00",
+   "t_ms": 598.3,
+   "step": "propose_patch",
+   "kind": "step_started",
+   "data": {
+    "strategy": "template_search"
+   }
+  },
+  {
+   "seq": 19,
+   "ts": "2026-12-04T14:16:57.982+00:00",
+   "t_ms": 614.3,
+   "step": "patching",
+   "kind": "tool_call",
+   "data": {
+    "tool": "generate_mutation_candidates",
+    "args": {
+     "files": [
+      "textkit/stats.py",
+      "textkit/slugify.py",
+      "textkit/csvtools.py"
+     ],
+     "functions": 7,
+     "limit": 80
+    },
+    "result": {
+     "candidates": 38
+    }
+   }
+  },
+  {
+   "seq": 20,
+   "ts": "2026-12-04T14:17:03.675+00:00",
+   "t_ms": 6302.9,
+   "step": "patching",
+   "kind": "tool_call",
+   "data": {
+    "tool": "sandbox_candidate_search",
+    "args": {
+     "candidates": 38,
+     "commands": [
+      "python -m pytest -q repopilot_checks/test_repro_issue.py",
+      "python -m pytest -q tests"
+     ]
+    },
+    "result": {
+     "ok": true,
+     "evaluated": 38,
+     "first_passing": null,
+     "duration_s": 5.67,
+     "error": ""
+    }
+   }
+  },
+  {
+   "seq": 21,
+   "ts": "2026-12-04T14:17:03.675+00:00",
+   "t_ms": 6303.3,
+   "step": "propose_patch",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 5.7048,
+    "summary": {
+     "status": "no_patch"
+    }
+   }
+  },
+  {
+   "seq": 22,
+   "ts": "2026-12-04T14:17:03.676+00:00",
+   "t_ms": 6303.8,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "no_patch",
+    "detail": "None of the 38 evaluated single-edit candidates made the reproduction test and the regression suite pass."
+   }
+  },
+  {
+   "seq": 23,
+   "ts": "2026-12-04T14:17:03.676+00:00",
+   "t_ms": 6304.0,
+   "step": "workflow",
+   "kind": "run_finished",
+   "data": {
+    "outcome": "no_patch_found",
+    "status": "no_patch",
+    "total_s": 6.304
+   }
+  }
+ ],
+ "recorded_from": {
+  "experiment_id": "exp-20261204T141544Z",
+  "config": "baseline",
+  "hidden_validation": null,
+  "evaluation_category": "no_candidate_passed"
+ }
+}

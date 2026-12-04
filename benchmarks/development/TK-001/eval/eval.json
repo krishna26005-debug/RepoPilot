@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "case_id": "TK-001",
+  "split": "development",
+  "category": "missing_error_handling",
+  "difficulty": "easy",
+  "expected_outcome": "patch",
+  "relevant_files": [
+    "textkit/stats.py"
+  ],
+  "relevant_symbols": [
+    "average_word_length"
+  ],
+  "bug_injection": [
+    {
+      "path": "textkit/stats.py",
+      "find": "    ws = words(text)\n    if not ws:\n        return 0.0\n",
+      "replace": "    ws = words(text)\n"
+    }
+  ],
+  "provenance": "Synthetic. Authored for RepoPilot on 2026-12-04 (AI-assisted, by the project author). Not a real-world issue.",
+  "limitations": "Small synthetic repository; bug injected by text replacement; authored by the same person who built the system."
+}

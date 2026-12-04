@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "case_id": "TK-005",
+  "split": "test",
+  "category": "boundary_condition",
+  "difficulty": "easy",
+  "expected_outcome": "patch",
+  "relevant_files": [
+    "textkit/wrap.py"
+  ],
+  "relevant_symbols": [
+    "wrap"
+  ],
+  "bug_injection": [
+    {
+      "path": "textkit/wrap.py",
+      "find": "len(current) + 1 + len(word) <= width",
+      "replace": "len(current) + 1 + len(word) < width"
+    }
+  ],
+  "provenance": "Synthetic. Authored for RepoPilot on 2026-12-04 (AI-assisted, by the project author). Not a real-world issue.",
+  "limitations": "Small synthetic repository; bug injected by text replacement; authored by the same person who built the system."
+}

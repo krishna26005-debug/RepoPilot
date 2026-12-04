@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "case_id": "IK-005",
+  "split": "test",
+  "category": "multi_file",
+  "difficulty": "hard",
+  "expected_outcome": "patch",
+  "relevant_files": [
+    "invoicekit/models.py",
+    "invoicekit/tax.py"
+  ],
+  "relevant_symbols": [
+    "Invoice",
+    "tax_rate"
+  ],
+  "bug_injection": [
+    {
+      "path": "invoicekit/models.py",
+      "find": "SUPPORTED_REGIONS = (\"US\", \"EU\", \"IN\", \"UK\")",
+      "replace": "SUPPORTED_REGIONS = (\"US\", \"EU\", \"IN\")"
+    },
+    {
+      "path": "invoicekit/tax.py",
+      "find": "    \"UK\": Decimal(\"0.20\"),\n",
+      "replace": ""
+    }
+  ],
+  "provenance": "Synthetic. Authored for RepoPilot on 2026-12-04 (AI-assisted, by the project author). Not a real-world issue.",
+  "limitations": "Small synthetic repository; bug injected by text replacement; authored by the same person who built the system."
+}

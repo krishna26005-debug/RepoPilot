@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "case_id": "TK-001",
+  "repository": "textkit",
+  "title": "average_word_length crashes on empty text",
+  "body": "`textkit.stats.average_word_length(\"\")` raises `ZeroDivisionError`. The docstring says it\nshould return 0.0 for text without words (we call it on user bios, many of which are empty\nor contain only punctuation).\n",
+  "reproduction_steps": [
+    "average_word_length('')",
+    "Observe ZeroDivisionError"
+  ],
+  "expected_behavior": "Returns 0.0 when the text contains no words.",
+  "has_reproduction_test": true
+}

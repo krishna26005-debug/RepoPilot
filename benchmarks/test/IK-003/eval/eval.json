@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "case_id": "IK-003",
+  "split": "test",
+  "category": "input_validation",
+  "difficulty": "medium",
+  "expected_outcome": "patch",
+  "relevant_files": [
+    "invoicekit/models.py"
+  ],
+  "relevant_symbols": [
+    "LineItem",
+    "__post_init__"
+  ],
+  "bug_injection": [
+    {
+      "path": "invoicekit/models.py",
+      "find": "        if self.unit_price < 0:\n            raise ValueError(\"unit_price cannot be negative\")\n",
+      "replace": ""
+    }
+  ],
+  "provenance": "Synthetic. Authored for RepoPilot on 2026-12-04 (AI-assisted, by the project author). Not a real-world issue.",
+  "limitations": "Small synthetic repository; bug injected by text replacement; authored by the same person who built the system."
+}

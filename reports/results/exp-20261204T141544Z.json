@@ -1,0 +1,3398 @@
+{
+  "experiment_id": "exp-20261204T141544Z",
+  "started_at": "2026-12-04T14:15:44.506737+00:00",
+  "benchmark": {
+    "benchmark": "repopilot-synthetic",
+    "version": "1.1.0",
+    "frozen_on": "2026-12-04",
+    "description": "Synthetic, hand-authored Python bug-fix cases on three small fixture repositories written for RepoPilot. Not a public benchmark; results do not transfer to real-world repositories.",
+    "provenance": "All repositories, issues and tests were authored for this project (AI-assisted) on 2026-12-04. No third-party code or issues are included."
+  },
+  "splits": {
+    "development": [
+      "IK-001",
+      "TB-001",
+      "TB-004",
+      "TK-001",
+      "TK-004",
+      "TK-006"
+    ],
+    "test": [
+      "IK-002",
+      "IK-003",
+      "IK-004",
+      "IK-005",
+      "TB-002",
+      "TB-003",
+      "TB-005",
+      "TK-002",
+      "TK-003",
+      "TK-005"
+    ]
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "docker_server": "29.9.3",
+    "sandbox_image": "repopilot-sandbox:1",
+    "sandbox_image_id": "sha256:0cc095322a816fd7ea300476f967bfb1ed0731b97b9a5a33916d7fb53cd9bd3d"
+  },
+  "configs": {
+    "baseline": {
+      "retriever": "keyword_baseline",
+      "strategy": "template_search",
+      "label": "Baseline: keyword file retrieval + template search repair"
+    },
+    "repopilot": {
+      "retriever": "repopilot_symbol_aware",
+      "strategy": "template_search",
+      "label": "RepoPilot: symbol-aware retrieval + template search repair"
+    }
+  },
+  "model": {
+    "used": false,
+    "note": "No model provider was configured; all patches come from the deterministic template search repair. No LLM results are included."
+  },
+  "retrieval": {
+    "keyword_baseline": {
+      "per_case": [
+        {
+          "gold_ranks": {
+            "invoicekit/discounts.py": 2
+          },
+          "first_gold_rank": 2,
+          "mrr": 0.5,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "IK-001",
+          "split": "development",
+          "top_files": [
+            "invoicekit/totals.py",
+            "invoicekit/discounts.py",
+            "invoicekit/models.py",
+            "invoicekit/formatting.py",
+            "invoicekit/money.py"
+          ],
+          "context_chars": 4103,
+          "approx_tokens": 1025,
+          "retrieval_ms": 0.539,
+          "gold_files": [
+            "invoicekit/discounts.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "taskboard/handlers.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "TB-001",
+          "split": "development",
+          "top_files": [
+            "taskboard/handlers.py",
+            "taskboard/router.py",
+            "taskboard/store.py",
+            "taskboard/models.py",
+            "taskboard/http.py"
+          ],
+          "context_chars": 3825,
+          "approx_tokens": 956,
+          "retrieval_ms": 0.99,
+          "gold_files": [
+            "taskboard/handlers.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "taskboard/handlers.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "TB-004",
+          "split": "development",
+          "top_files": [
+            "taskboard/handlers.py",
+            "taskboard/store.py",
+            "taskboard/router.py",
+            "taskboard/models.py",
+            "taskboard/http.py"
+          ],
+          "context_chars": 3920,
+          "approx_tokens": 980,
+          "retrieval_ms": 0.727,
+          "gold_files": [
+            "taskboard/handlers.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "textkit/stats.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "TK-001",
+          "split": "development",
+          "top_files": [
+            "textkit/stats.py",
+            "textkit/slugify.py",
+            "textkit/truncate.py",
+            "textkit/wrap.py",
+            "textkit/csvtools.py"
+          ],
+          "context_chars": 1900,
+          "approx_tokens": 475,
+          "retrieval_ms": 0.23,
+          "gold_files": [
+            "textkit/stats.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "textkit/slugify.py": 2
+          },
+          "first_gold_rank": 2,
+          "mrr": 0.5,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "TK-004",
+          "split": "development",
+          "top_files": [
+            "textkit/stats.py",
+            "textkit/slugify.py",
+            "textkit/csvtools.py",
+            "textkit/wrap.py",
+            "textkit/__init__.py"
+          ],
+          "context_chars": 2638,
+          "approx_tokens": 659,
+          "retrieval_ms": 0.253,
+          "gold_files": [
+            "textkit/slugify.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "textkit/csvtools.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "TK-006",
+          "split": "development",
+          "top_files": [
+            "textkit/csvtools.py",
+            "textkit/__init__.py"
+          ],
+          "context_chars": 1230,
+          "approx_tokens": 307,
+          "retrieval_ms": 0.156,
+          "gold_files": [
+            "textkit/csvtools.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "invoicekit/totals.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "IK-002",
+          "split": "test",
+          "top_files": [
+            "invoicekit/totals.py",
+            "invoicekit/discounts.py",
+            "invoicekit/formatting.py",
+            "invoicekit/money.py",
+            "invoicekit/tax.py"
+          ],
+          "context_chars": 3512,
+          "approx_tokens": 878,
+          "retrieval_ms": 1.048,
+          "gold_files": [
+            "invoicekit/totals.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "invoicekit/models.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "IK-003",
+          "split": "test",
+          "top_files": [
+            "invoicekit/models.py",
+            "invoicekit/totals.py",
+            "invoicekit/dates.py",
+            "invoicekit/formatting.py",
+            "invoicekit/discounts.py"
+          ],
+          "context_chars": 3510,
+          "approx_tokens": 877,
+          "retrieval_ms": 1.324,
+          "gold_files": [
+            "invoicekit/models.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "invoicekit/dates.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "IK-004",
+          "split": "test",
+          "top_files": [
+            "invoicekit/dates.py",
+            "invoicekit/totals.py",
+            "invoicekit/formatting.py",
+            "invoicekit/models.py",
+            "invoicekit/money.py"
+          ],
+          "context_chars": 3033,
+          "approx_tokens": 758,
+          "retrieval_ms": 0.377,
+          "gold_files": [
+            "invoicekit/dates.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "invoicekit/models.py": 2,
+            "invoicekit/tax.py": 4
+          },
+          "first_gold_rank": 2,
+          "mrr": 0.5,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.5,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "IK-005",
+          "split": "test",
+          "top_files": [
+            "invoicekit/totals.py",
+            "invoicekit/models.py",
+            "invoicekit/formatting.py",
+            "invoicekit/tax.py",
+            "invoicekit/money.py"
+          ],
+          "context_chars": 3715,
+          "approx_tokens": 928,
+          "retrieval_ms": 0.977,
+          "gold_files": [
+            "invoicekit/models.py",
+            "invoicekit/tax.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "taskboard/pagination.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "TB-002",
+          "split": "test",
+          "top_files": [
+            "taskboard/pagination.py",
+            "taskboard/handlers.py",
+            "taskboard/store.py",
+            "taskboard/router.py",
+            "taskboard/models.py"
+          ],
+          "context_chars": 3753,
+          "approx_tokens": 938,
+          "retrieval_ms": 0.471,
+          "gold_files": [
+            "taskboard/pagination.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "taskboard/models.py": 4
+          },
+          "first_gold_rank": 4,
+          "mrr": 0.25,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": false,
+          "recall@3": 0.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "TB-003",
+          "split": "test",
+          "top_files": [
+            "taskboard/handlers.py",
+            "taskboard/store.py",
+            "taskboard/router.py",
+            "taskboard/models.py",
+            "taskboard/http.py"
+          ],
+          "context_chars": 3920,
+          "approx_tokens": 980,
+          "retrieval_ms": 0.453,
+          "gold_files": [
+            "taskboard/models.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "taskboard/handlers.py": 1,
+            "taskboard/store.py": 2
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": false,
+          "recall@1": 0.5,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "TB-005",
+          "split": "test",
+          "top_files": [
+            "taskboard/handlers.py",
+            "taskboard/store.py",
+            "taskboard/router.py",
+            "taskboard/auth.py",
+            "taskboard/models.py"
+          ],
+          "context_chars": 3920,
+          "approx_tokens": 980,
+          "retrieval_ms": 0.239,
+          "gold_files": [
+            "taskboard/handlers.py",
+            "taskboard/store.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "textkit/truncate.py": 2
+          },
+          "first_gold_rank": 2,
+          "mrr": 0.5,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "TK-002",
+          "split": "test",
+          "top_files": [
+            "textkit/stats.py",
+            "textkit/truncate.py",
+            "textkit/slugify.py",
+            "textkit/csvtools.py",
+            "textkit/wrap.py"
+          ],
+          "context_chars": 1947,
+          "approx_tokens": 486,
+          "retrieval_ms": 0.226,
+          "gold_files": [
+            "textkit/truncate.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "textkit/stats.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "TK-003",
+          "split": "test",
+          "top_files": [
+            "textkit/stats.py",
+            "textkit/wrap.py",
+            "textkit/slugify.py",
+            "textkit/truncate.py",
+            "textkit/csvtools.py"
+          ],
+          "context_chars": 2262,
+          "approx_tokens": 565,
+          "retrieval_ms": 0.463,
+          "gold_files": [
+            "textkit/stats.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "textkit/wrap.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": null,
+          "case_id": "TK-005",
+          "split": "test",
+          "top_files": [
+            "textkit/wrap.py",
+            "textkit/csvtools.py",
+            "textkit/stats.py",
+            "textkit/truncate.py",
+            "textkit/slugify.py"
+          ],
+          "context_chars": 2841,
+          "approx_tokens": 710,
+          "retrieval_ms": 0.234,
+          "gold_files": [
+            "textkit/wrap.py"
+          ]
+        }
+      ],
+      "by_split": {
+        "development": {
+          "cases": 6,
+          "all_gold_in_top1": {
+            "num": 4,
+            "den": 6,
+            "rate": 0.6667
+          },
+          "mean_recall@1": 0.6667,
+          "all_gold_in_top3": {
+            "num": 6,
+            "den": 6,
+            "rate": 1.0
+          },
+          "mean_recall@3": 1.0,
+          "all_gold_in_top5": {
+            "num": 6,
+            "den": 6,
+            "rate": 1.0
+          },
+          "mean_recall@5": 1.0,
+          "mrr": 0.8333,
+          "symbol_hit@5": null,
+          "mean_context_chars": 2936,
+          "median_retrieval_ms": 0.4
+        },
+        "test": {
+          "cases": 10,
+          "all_gold_in_top1": {
+            "num": 6,
+            "den": 10,
+            "rate": 0.6
+          },
+          "mean_recall@1": 0.65,
+          "all_gold_in_top3": {
+            "num": 8,
+            "den": 10,
+            "rate": 0.8
+          },
+          "mean_recall@3": 0.85,
+          "all_gold_in_top5": {
+            "num": 10,
+            "den": 10,
+            "rate": 1.0
+          },
+          "mean_recall@5": 1.0,
+          "mrr": 0.825,
+          "symbol_hit@5": null,
+          "mean_context_chars": 3241,
+          "median_retrieval_ms": 0.46
+        }
+      },
+      "all": {
+        "cases": 16,
+        "all_gold_in_top1": {
+          "num": 10,
+          "den": 16,
+          "rate": 0.625
+        },
+        "mean_recall@1": 0.6562,
+        "all_gold_in_top3": {
+          "num": 14,
+          "den": 16,
+          "rate": 0.875
+        },
+        "mean_recall@3": 0.9062,
+        "all_gold_in_top5": {
+          "num": 16,
+          "den": 16,
+          "rate": 1.0
+        },
+        "mean_recall@5": 1.0,
+        "mrr": 0.8281,
+        "symbol_hit@5": null,
+        "mean_context_chars": 3127,
+        "median_retrieval_ms": 0.46
+      }
+    },
+    "repopilot_symbol_aware": {
+      "per_case": [
+        {
+          "gold_ranks": {
+            "invoicekit/discounts.py": 3
+          },
+          "first_gold_rank": 3,
+          "mrr": 0.3333,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "IK-001",
+          "split": "development",
+          "top_files": [
+            "invoicekit/models.py",
+            "invoicekit/totals.py",
+            "invoicekit/discounts.py",
+            "invoicekit/formatting.py",
+            "invoicekit/money.py"
+          ],
+          "context_chars": 4040,
+          "approx_tokens": 1010,
+          "retrieval_ms": 2.503,
+          "gold_files": [
+            "invoicekit/discounts.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "taskboard/handlers.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "TB-001",
+          "split": "development",
+          "top_files": [
+            "taskboard/handlers.py",
+            "taskboard/router.py",
+            "taskboard/http.py",
+            "taskboard/store.py",
+            "taskboard/models.py"
+          ],
+          "context_chars": 3002,
+          "approx_tokens": 750,
+          "retrieval_ms": 1.311,
+          "gold_files": [
+            "taskboard/handlers.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "taskboard/handlers.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "TB-004",
+          "split": "development",
+          "top_files": [
+            "taskboard/handlers.py",
+            "taskboard/store.py",
+            "taskboard/models.py",
+            "taskboard/pagination.py",
+            "taskboard/router.py"
+          ],
+          "context_chars": 4358,
+          "approx_tokens": 1089,
+          "retrieval_ms": 1.817,
+          "gold_files": [
+            "taskboard/handlers.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "textkit/stats.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "TK-001",
+          "split": "development",
+          "top_files": [
+            "textkit/stats.py",
+            "textkit/wrap.py",
+            "textkit/slugify.py",
+            "textkit/truncate.py",
+            "textkit/csvtools.py"
+          ],
+          "context_chars": 1917,
+          "approx_tokens": 479,
+          "retrieval_ms": 0.789,
+          "gold_files": [
+            "textkit/stats.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "textkit/slugify.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "TK-004",
+          "split": "development",
+          "top_files": [
+            "textkit/slugify.py",
+            "textkit/stats.py",
+            "textkit/wrap.py",
+            "textkit/csvtools.py",
+            "textkit/truncate.py"
+          ],
+          "context_chars": 1964,
+          "approx_tokens": 491,
+          "retrieval_ms": 0.712,
+          "gold_files": [
+            "textkit/slugify.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "textkit/csvtools.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "TK-006",
+          "split": "development",
+          "top_files": [
+            "textkit/csvtools.py",
+            "textkit/stats.py",
+            "textkit/truncate.py",
+            "textkit/slugify.py",
+            "textkit/wrap.py"
+          ],
+          "context_chars": 2258,
+          "approx_tokens": 564,
+          "retrieval_ms": 0.473,
+          "gold_files": [
+            "textkit/csvtools.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "invoicekit/totals.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "IK-002",
+          "split": "test",
+          "top_files": [
+            "invoicekit/totals.py",
+            "invoicekit/models.py",
+            "invoicekit/discounts.py",
+            "invoicekit/tax.py",
+            "invoicekit/formatting.py"
+          ],
+          "context_chars": 4035,
+          "approx_tokens": 1008,
+          "retrieval_ms": 1.168,
+          "gold_files": [
+            "invoicekit/totals.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "invoicekit/models.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "IK-003",
+          "split": "test",
+          "top_files": [
+            "invoicekit/models.py",
+            "invoicekit/totals.py",
+            "invoicekit/discounts.py",
+            "invoicekit/money.py",
+            "invoicekit/formatting.py"
+          ],
+          "context_chars": 3825,
+          "approx_tokens": 956,
+          "retrieval_ms": 1.3,
+          "gold_files": [
+            "invoicekit/models.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "invoicekit/dates.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "IK-004",
+          "split": "test",
+          "top_files": [
+            "invoicekit/dates.py",
+            "invoicekit/models.py",
+            "invoicekit/formatting.py",
+            "invoicekit/totals.py",
+            "invoicekit/__init__.py"
+          ],
+          "context_chars": 2965,
+          "approx_tokens": 741,
+          "retrieval_ms": 0.9,
+          "gold_files": [
+            "invoicekit/dates.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "invoicekit/models.py": 1,
+            "invoicekit/tax.py": 3
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": false,
+          "recall@1": 0.5,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "IK-005",
+          "split": "test",
+          "top_files": [
+            "invoicekit/models.py",
+            "invoicekit/totals.py",
+            "invoicekit/tax.py",
+            "invoicekit/formatting.py",
+            "invoicekit/discounts.py"
+          ],
+          "context_chars": 3594,
+          "approx_tokens": 898,
+          "retrieval_ms": 2.606,
+          "gold_files": [
+            "invoicekit/models.py",
+            "invoicekit/tax.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "taskboard/pagination.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "TB-002",
+          "split": "test",
+          "top_files": [
+            "taskboard/pagination.py",
+            "taskboard/handlers.py",
+            "taskboard/models.py",
+            "taskboard/store.py",
+            "taskboard/router.py"
+          ],
+          "context_chars": 3838,
+          "approx_tokens": 959,
+          "retrieval_ms": 1.581,
+          "gold_files": [
+            "taskboard/pagination.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "taskboard/models.py": 3
+          },
+          "first_gold_rank": 3,
+          "mrr": 0.3333,
+          "all_gold_in_top1": false,
+          "recall@1": 0.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "TB-003",
+          "split": "test",
+          "top_files": [
+            "taskboard/handlers.py",
+            "taskboard/store.py",
+            "taskboard/models.py",
+            "taskboard/http.py",
+            "taskboard/router.py"
+          ],
+          "context_chars": 4224,
+          "approx_tokens": 1056,
+          "retrieval_ms": 1.289,
+          "gold_files": [
+            "taskboard/models.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "taskboard/handlers.py": 3,
+            "taskboard/store.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": false,
+          "recall@1": 0.5,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "TB-005",
+          "split": "test",
+          "top_files": [
+            "taskboard/store.py",
+            "taskboard/auth.py",
+            "taskboard/handlers.py",
+            "taskboard/models.py",
+            "taskboard/pagination.py"
+          ],
+          "context_chars": 3281,
+          "approx_tokens": 820,
+          "retrieval_ms": 0.502,
+          "gold_files": [
+            "taskboard/handlers.py",
+            "taskboard/store.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "textkit/truncate.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "TK-002",
+          "split": "test",
+          "top_files": [
+            "textkit/truncate.py",
+            "textkit/stats.py",
+            "textkit/slugify.py",
+            "textkit/wrap.py",
+            "textkit/csvtools.py"
+          ],
+          "context_chars": 1679,
+          "approx_tokens": 419,
+          "retrieval_ms": 0.67,
+          "gold_files": [
+            "textkit/truncate.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "textkit/stats.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "TK-003",
+          "split": "test",
+          "top_files": [
+            "textkit/stats.py",
+            "textkit/wrap.py",
+            "textkit/slugify.py",
+            "textkit/csvtools.py",
+            "textkit/truncate.py"
+          ],
+          "context_chars": 1955,
+          "approx_tokens": 488,
+          "retrieval_ms": 1.257,
+          "gold_files": [
+            "textkit/stats.py"
+          ]
+        },
+        {
+          "gold_ranks": {
+            "textkit/wrap.py": 1
+          },
+          "first_gold_rank": 1,
+          "mrr": 1.0,
+          "all_gold_in_top1": true,
+          "recall@1": 1.0,
+          "all_gold_in_top3": true,
+          "recall@3": 1.0,
+          "all_gold_in_top5": true,
+          "recall@5": 1.0,
+          "symbol_hit@5": true,
+          "case_id": "TK-005",
+          "split": "test",
+          "top_files": [
+            "textkit/wrap.py",
+            "textkit/truncate.py",
+            "textkit/csvtools.py",
+            "textkit/stats.py",
+            "textkit/slugify.py"
+          ],
+          "context_chars": 2197,
+          "approx_tokens": 549,
+          "retrieval_ms": 0.94,
+          "gold_files": [
+            "textkit/wrap.py"
+          ]
+        }
+      ],
+      "by_split": {
+        "development": {
+          "cases": 6,
+          "all_gold_in_top1": {
+            "num": 5,
+            "den": 6,
+            "rate": 0.8333
+          },
+          "mean_recall@1": 0.8333,
+          "all_gold_in_top3": {
+            "num": 6,
+            "den": 6,
+            "rate": 1.0
+          },
+          "mean_recall@3": 1.0,
+          "all_gold_in_top5": {
+            "num": 6,
+            "den": 6,
+            "rate": 1.0
+          },
+          "mean_recall@5": 1.0,
+          "mrr": 0.8889,
+          "symbol_hit@5": {
+            "num": 6,
+            "den": 6,
+            "rate": 1.0
+          },
+          "mean_context_chars": 2923,
+          "median_retrieval_ms": 1.05
+        },
+        "test": {
+          "cases": 10,
+          "all_gold_in_top1": {
+            "num": 7,
+            "den": 10,
+            "rate": 0.7
+          },
+          "mean_recall@1": 0.8,
+          "all_gold_in_top3": {
+            "num": 10,
+            "den": 10,
+            "rate": 1.0
+          },
+          "mean_recall@3": 1.0,
+          "all_gold_in_top5": {
+            "num": 10,
+            "den": 10,
+            "rate": 1.0
+          },
+          "mean_recall@5": 1.0,
+          "mrr": 0.9333,
+          "symbol_hit@5": {
+            "num": 10,
+            "den": 10,
+            "rate": 1.0
+          },
+          "mean_context_chars": 3159,
+          "median_retrieval_ms": 1.21
+        }
+      },
+      "all": {
+        "cases": 16,
+        "all_gold_in_top1": {
+          "num": 12,
+          "den": 16,
+          "rate": 0.75
+        },
+        "mean_recall@1": 0.8125,
+        "all_gold_in_top3": {
+          "num": 16,
+          "den": 16,
+          "rate": 1.0
+        },
+        "mean_recall@3": 1.0,
+        "all_gold_in_top5": {
+          "num": 16,
+          "den": 16,
+          "rate": 1.0
+        },
+        "mean_recall@5": 1.0,
+        "mrr": 0.9167,
+        "symbol_hit@5": {
+          "num": 16,
+          "den": 16,
+          "rate": 1.0
+        },
+        "mean_context_chars": 3071,
+        "median_retrieval_ms": 1.21
+      }
+    }
+  },
+  "oracle_check": {
+    "cases": [
+      {
+        "case_id": "IK-001",
+        "expected_outcome": "patch",
+        "outcome": "patch_ready_for_review",
+        "repro_before": "failed",
+        "repro_after": "passed",
+        "regression_after": "passed",
+        "hidden_after": "passed",
+        "hidden_on_buggy_base": "failed",
+        "ok": true
+      },
+      {
+        "case_id": "TB-001",
+        "expected_outcome": "patch",
+        "outcome": "patch_ready_for_review",
+        "repro_before": "failed",
+        "repro_after": "passed",
+        "regression_after": "passed",
+        "hidden_after": "passed",
+        "hidden_on_buggy_base": "failed",
+        "ok": true
+      },
+      {
+        "case_id": "TB-004",
+        "expected_outcome": "patch",
+        "outcome": "patch_ready_for_review",
+        "repro_before": "failed",
+        "repro_after": "passed",
+        "regression_after": "passed",
+        "hidden_after": "passed",
+        "hidden_on_buggy_base": "failed",
+        "ok": true
+      },
+      {
+        "case_id": "TK-001",
+        "expected_outcome": "patch",
+        "outcome": "patch_ready_for_review",
+        "repro_before": "failed",
+        "repro_after": "passed",
+        "regression_after": "passed",
+        "hidden_after": "passed",
+        "hidden_on_buggy_base": "failed",
+        "ok": true
+      },
+      {
+        "case_id": "TK-004",
+        "expected_outcome": "patch",
+        "outcome": "patch_ready_for_review",
+        "repro_before": "failed",
+        "repro_after": "passed",
+        "regression_after": "passed",
+        "hidden_after": "passed",
+        "hidden_on_buggy_base": "failed",
+        "ok": true
+      },
+      {
+        "case_id": "TK-006",
+        "expected_outcome": "needs_clarification",
+        "outcome": "needs_clarification",
+        "repro_before": null,
+        "repro_after": null,
+        "regression_after": null,
+        "hidden_after": null,
+        "hidden_on_buggy_base": null,
+        "ok": true
+      },
+      {
+        "case_id": "IK-002",
+        "expected_outcome": "patch",
+        "outcome": "patch_ready_for_review",
+        "repro_before": "failed",
+        "repro_after": "passed",
+        "regression_after": "passed",
+        "hidden_after": "passed",
+        "hidden_on_buggy_base": "failed",
+        "ok": true
+      },
+      {
+        "case_id": "IK-003",
+        "expected_outcome": "patch",
+        "outcome": "patch_ready_for_review",
+        "repro_before": "failed",
+        "repro_after": "passed",
+        "regression_after": "passed",
+        "hidden_after": "passed",
+        "hidden_on_buggy_base": "failed",
+        "ok": true
+      },
+      {
+        "case_id": "IK-004",
+        "expected_outcome": "patch",
+        "outcome": "patch_ready_for_review",
+        "repro_before": "failed",
+        "repro_after": "passed",
+        "regression_after": "passed",
+        "hidden_after": "passed",
+        "hidden_on_buggy_base": "failed",
+        "ok": true
+      },
+      {
+        "case_id": "IK-005",
+        "expected_outcome": "patch",
+        "outcome": "patch_ready_for_review",
+        "repro_before": "failed",
+        "repro_after": "passed",
+        "regression_after": "passed",
+        "hidden_after": "passed",
+        "hidden_on_buggy_base": "failed",
+        "ok": true
+      },
+      {
+        "case_id": "TB-002",
+        "expected_outcome": "patch",
+        "outcome": "patch_ready_for_review",
+        "repro_before": "failed",
+        "repro_after": "passed",
+        "regression_after": "passed",
+        "hidden_after": "passed",
+        "hidden_on_buggy_base": "failed",
+        "ok": true
+      },
+      {
+        "case_id": "TB-003",
+        "expected_outcome": "patch",
+        "outcome": "patch_ready_for_review",
+        "repro_before": "failed",
+        "repro_after": "passed",
+        "regression_after": "passed",
+        "hidden_after": "passed",
+        "hidden_on_buggy_base": "failed",
+        "ok": true
+      },
+      {
+        "case_id": "TB-005",
+        "expected_outcome": "needs_clarification",
+        "outcome": "needs_clarification",
+        "repro_before": null,
+        "repro_after": null,
+        "regression_after": null,
+        "hidden_after": null,
+        "hidden_on_buggy_base": null,
+        "ok": true
+      },
+      {
+        "case_id": "TK-002",
+        "expected_outcome": "patch",
+        "outcome": "patch_ready_for_review",
+        "repro_before": "failed",
+        "repro_after": "passed",
+        "regression_after": "passed",
+        "hidden_after": "passed",
+        "hidden_on_buggy_base": "failed",
+        "ok": true
+      },
+      {
+        "case_id": "TK-003",
+        "expected_outcome": "patch",
+        "outcome": "patch_ready_for_review",
+        "repro_before": "failed",
+        "repro_after": "passed",
+        "regression_after": "passed",
+        "hidden_after": "passed",
+        "hidden_on_buggy_base": "failed",
+        "ok": true
+      },
+      {
+        "case_id": "TK-005",
+        "expected_outcome": "patch",
+        "outcome": "patch_ready_for_review",
+        "repro_before": "failed",
+        "repro_after": "passed",
+        "regression_after": "passed",
+        "hidden_after": "passed",
+        "hidden_on_buggy_base": "failed",
+        "ok": true
+      }
+    ],
+    "all_ok": true,
+    "ok_count": 16
+  },
+  "repair": {
+    "baseline": {
+      "per_case": [
+        {
+          "case_id": "IK-001",
+          "split": "development",
+          "category_label": "boundary_condition",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141633-399f38",
+          "outcome": "patch_ready_for_review",
+          "status": "awaiting_review",
+          "patch_generated": true,
+          "patch_applied": true,
+          "repro_after": "passed",
+          "regression_after": "passed",
+          "hidden": "passed",
+          "hidden_counts": {
+            "passed": 1,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "gold_files": [
+            "invoicekit/discounts.py"
+          ],
+          "top_k_files_used": [
+            "invoicekit/totals.py",
+            "invoicekit/discounts.py",
+            "invoicekit/models.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "passed_hidden_validation",
+          "candidates_generated": 30,
+          "candidates_evaluated": 11,
+          "chosen": {
+            "id": "m011",
+            "path": "invoicekit/discounts.py",
+            "symbol": "bulk_discount_rate",
+            "line": 21,
+            "operator": "cmp:>->>=",
+            "before": "if quantity > 100:",
+            "after": "if quantity >= 100:"
+          },
+          "diff": "diff --git a/invoicekit/discounts.py b/invoicekit/discounts.py\nindex 371be38..5ad1da2 100644\n--- a/invoicekit/discounts.py\n+++ b/invoicekit/discounts.py\n@@ -18,7 +18,7 @@ def bulk_discount_rate(quantity: int) -> Decimal:\n \n     100 units or more get 10%, 50 units or more get 5%.\n     \"\"\"\n-    if quantity > 100:\n+    if quantity >= 100:\n         return Decimal(\"0.10\")\n     if quantity >= 50:\n         return Decimal(\"0.05\")\n",
+          "runtime_s": 3.559,
+          "hidden_result": {
+            "command_id": "hidden",
+            "kind": "hidden_validation",
+            "phase": "evaluation",
+            "command": "python -m pytest -q repopilot_checks/test_hidden_validation.py",
+            "status": "passed",
+            "exit_code": 0,
+            "started_at": "2026-12-04T14:16:37.775248+00:00",
+            "ended_at": "2026-12-04T14:16:37.917259+00:00",
+            "duration_s": 0.142,
+            "counts": {
+              "passed": 1,
+              "failed": 0,
+              "error": 0,
+              "skipped": 0
+            },
+            "tests": [
+              {
+                "name": "test_tier_boundaries",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              }
+            ],
+            "stdout": ".                                                                        [100%]\n------------------ generated xml file: /tmp/rp-out/hidden.xml ------------------\n1 passed in 0.01s\n",
+            "stderr": "",
+            "detail": "",
+            "environment": {
+              "runtime": "docker",
+              "image": "repopilot-sandbox:1",
+              "network": "none",
+              "user": "10001:10001",
+              "read_only_rootfs": true,
+              "tmpfs": "/tmp (128m)",
+              "memory": "512m",
+              "cpus": "1",
+              "pids_limit": 128,
+              "capabilities": "all dropped",
+              "no_new_privileges": true,
+              "host_mounts": "none",
+              "env_passed": "none",
+              "docker_socket": "not mounted",
+              "container": "repopilot-41114a0ef162",
+              "python": "3.11.18",
+              "uid": 10001
+            }
+          }
+        },
+        {
+          "case_id": "TB-001",
+          "split": "development",
+          "category_label": "incorrect_api_response",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141638-c9ea16",
+          "outcome": "no_patch_found",
+          "status": "no_patch",
+          "patch_generated": false,
+          "patch_applied": false,
+          "repro_after": null,
+          "regression_after": null,
+          "hidden": null,
+          "hidden_counts": null,
+          "gold_files": [
+            "taskboard/handlers.py"
+          ],
+          "top_k_files_used": [
+            "taskboard/handlers.py",
+            "taskboard/router.py",
+            "taskboard/store.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "no_candidate_passed",
+          "candidates_generated": 49,
+          "candidates_evaluated": 49,
+          "chosen": null,
+          "diff": "",
+          "runtime_s": 9.359,
+          "hidden_result": null
+        },
+        {
+          "case_id": "TB-004",
+          "split": "development",
+          "category_label": "incorrect_api_response",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141647-322b00",
+          "outcome": "patch_ready_for_review",
+          "status": "awaiting_review",
+          "patch_generated": true,
+          "patch_applied": true,
+          "repro_after": "passed",
+          "regression_after": "passed",
+          "hidden": "passed",
+          "hidden_counts": {
+            "passed": 1,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "gold_files": [
+            "taskboard/handlers.py"
+          ],
+          "top_k_files_used": [
+            "taskboard/handlers.py",
+            "taskboard/store.py",
+            "taskboard/router.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "passed_hidden_validation",
+          "candidates_generated": 52,
+          "candidates_evaluated": 19,
+          "chosen": {
+            "id": "m019",
+            "path": "taskboard/handlers.py",
+            "symbol": "list_tasks",
+            "line": 28,
+            "operator": "cmp:!=->==",
+            "before": "tasks = [t for t in store.all() if status is None or t.status != status]",
+            "after": "tasks = [t for t in store.all() if status is None or t.status == status]"
+          },
+          "diff": "diff --git a/taskboard/handlers.py b/taskboard/handlers.py\nindex 800076c..4dd08e9 100644\n--- a/taskboard/handlers.py\n+++ b/taskboard/handlers.py\n@@ -25,7 +25,7 @@ def list_tasks(store: InMemoryTaskStore, query: dict) -> Response:\n     status = query.get(\"status\")\n     if status is not None and status not in VALID_STATUSES:\n         return json_error(400, f\"unknown status filter: {status}\")\n-    tasks = [t for t in store.all() if status is None or t.status != status]\n+    tasks = [t for t in store.all() if status is None or t.status == status]\n     try:\n         page = paginate(\n             [t.to_dict() for t in tasks],\n",
+          "runtime_s": 4.698,
+          "hidden_result": {
+            "command_id": "hidden",
+            "kind": "hidden_validation",
+            "phase": "evaluation",
+            "command": "python -m pytest -q repopilot_checks/test_hidden_validation.py",
+            "status": "passed",
+            "exit_code": 0,
+            "started_at": "2026-12-04T14:16:52.839661+00:00",
+            "ended_at": "2026-12-04T14:16:52.979680+00:00",
+            "duration_s": 0.14,
+            "counts": {
+              "passed": 1,
+              "failed": 0,
+              "error": 0,
+              "skipped": 0
+            },
+            "tests": [
+              {
+                "name": "test_filter_each_status",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              }
+            ],
+            "stdout": ".                                                                        [100%]\n------------------ generated xml file: /tmp/rp-out/hidden.xml ------------------\n1 passed in 0.01s\n",
+            "stderr": "",
+            "detail": "",
+            "environment": {
+              "runtime": "docker",
+              "image": "repopilot-sandbox:1",
+              "network": "none",
+              "user": "10001:10001",
+              "read_only_rootfs": true,
+              "tmpfs": "/tmp (128m)",
+              "memory": "512m",
+              "cpus": "1",
+              "pids_limit": 128,
+              "capabilities": "all dropped",
+              "no_new_privileges": true,
+              "host_mounts": "none",
+              "env_passed": "none",
+              "docker_socket": "not mounted",
+              "container": "repopilot-0106acf865ad",
+              "python": "3.11.18",
+              "uid": 10001
+            }
+          }
+        },
+        {
+          "case_id": "TK-001",
+          "split": "development",
+          "category_label": "missing_error_handling",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141653-009b39",
+          "outcome": "no_patch_found",
+          "status": "no_patch",
+          "patch_generated": false,
+          "patch_applied": false,
+          "repro_after": null,
+          "regression_after": null,
+          "hidden": null,
+          "hidden_counts": null,
+          "gold_files": [
+            "textkit/stats.py"
+          ],
+          "top_k_files_used": [
+            "textkit/stats.py",
+            "textkit/slugify.py",
+            "textkit/truncate.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "no_candidate_passed",
+          "candidates_generated": 20,
+          "candidates_evaluated": 20,
+          "chosen": null,
+          "diff": "",
+          "runtime_s": 4.022,
+          "hidden_result": null
+        },
+        {
+          "case_id": "TK-004",
+          "split": "development",
+          "category_label": "input_validation",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141657-1b8dca",
+          "outcome": "no_patch_found",
+          "status": "no_patch",
+          "patch_generated": false,
+          "patch_applied": false,
+          "repro_after": null,
+          "regression_after": null,
+          "hidden": null,
+          "hidden_counts": null,
+          "gold_files": [
+            "textkit/slugify.py"
+          ],
+          "top_k_files_used": [
+            "textkit/stats.py",
+            "textkit/slugify.py",
+            "textkit/csvtools.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "no_candidate_passed",
+          "candidates_generated": 38,
+          "candidates_evaluated": 38,
+          "chosen": null,
+          "diff": "",
+          "runtime_s": 6.304,
+          "hidden_result": null
+        },
+        {
+          "case_id": "TK-006",
+          "split": "development",
+          "category_label": "needs_clarification",
+          "expected_outcome": "needs_clarification",
+          "run_id": "run-20261204141703-f3ac44",
+          "outcome": "needs_clarification",
+          "status": "needs_clarification",
+          "patch_generated": false,
+          "patch_applied": false,
+          "repro_after": null,
+          "regression_after": null,
+          "hidden": null,
+          "hidden_counts": null,
+          "gold_files": [
+            "textkit/csvtools.py"
+          ],
+          "top_k_files_used": [
+            "textkit/csvtools.py",
+            "textkit/__init__.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "correct_clarification",
+          "candidates_generated": null,
+          "candidates_evaluated": null,
+          "chosen": null,
+          "diff": "",
+          "runtime_s": 0.179,
+          "hidden_result": null
+        },
+        {
+          "case_id": "IK-002",
+          "split": "test",
+          "category_label": "broken_calculation",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141703-55f83b",
+          "outcome": "no_patch_found",
+          "status": "no_patch",
+          "patch_generated": false,
+          "patch_applied": false,
+          "repro_after": null,
+          "regression_after": null,
+          "hidden": null,
+          "hidden_counts": null,
+          "gold_files": [
+            "invoicekit/totals.py"
+          ],
+          "top_k_files_used": [
+            "invoicekit/totals.py",
+            "invoicekit/discounts.py",
+            "invoicekit/formatting.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "no_candidate_passed",
+          "candidates_generated": 26,
+          "candidates_evaluated": 26,
+          "chosen": null,
+          "diff": "",
+          "runtime_s": 4.857,
+          "hidden_result": null
+        },
+        {
+          "case_id": "IK-003",
+          "split": "test",
+          "category_label": "input_validation",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141709-eac67a",
+          "outcome": "no_patch_found",
+          "status": "no_patch",
+          "patch_generated": false,
+          "patch_applied": false,
+          "repro_after": null,
+          "regression_after": null,
+          "hidden": null,
+          "hidden_counts": null,
+          "gold_files": [
+            "invoicekit/models.py"
+          ],
+          "top_k_files_used": [
+            "invoicekit/models.py",
+            "invoicekit/totals.py",
+            "invoicekit/dates.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "no_candidate_passed",
+          "candidates_generated": 26,
+          "candidates_evaluated": 26,
+          "chosen": null,
+          "diff": "",
+          "runtime_s": 5.157,
+          "hidden_result": null
+        },
+        {
+          "case_id": "IK-004",
+          "split": "test",
+          "category_label": "boundary_condition",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141714-2538b1",
+          "outcome": "patch_ready_for_review",
+          "status": "awaiting_review",
+          "patch_generated": true,
+          "patch_applied": true,
+          "repro_after": "passed",
+          "regression_after": "passed",
+          "hidden": "passed",
+          "hidden_counts": {
+            "passed": 4,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "gold_files": [
+            "invoicekit/dates.py"
+          ],
+          "top_k_files_used": [
+            "invoicekit/dates.py",
+            "invoicekit/totals.py",
+            "invoicekit/formatting.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "passed_hidden_validation",
+          "candidates_generated": 26,
+          "candidates_evaluated": 6,
+          "chosen": {
+            "id": "m006",
+            "path": "invoicekit/dates.py",
+            "symbol": "is_overdue",
+            "line": 16,
+            "operator": "cmp:>=->>",
+            "before": "return today >= due",
+            "after": "return today > due"
+          },
+          "diff": "diff --git a/invoicekit/dates.py b/invoicekit/dates.py\nindex 35f83a9..698f3f6 100644\n--- a/invoicekit/dates.py\n+++ b/invoicekit/dates.py\n@@ -13,7 +13,7 @@ def due_date(issue_date: date, terms_days: int = DEFAULT_TERMS_DAYS) -> date:\n \n def is_overdue(due: date, today: date) -> bool:\n     \"\"\"An invoice is overdue only after its due date has passed.\"\"\"\n-    return today >= due\n+    return today > due\n \n \n def days_overdue(due: date, today: date) -> int:\n",
+          "runtime_s": 2.729,
+          "hidden_result": {
+            "command_id": "hidden",
+            "kind": "hidden_validation",
+            "phase": "evaluation",
+            "command": "python -m pytest -q repopilot_checks/test_hidden_validation.py",
+            "status": "passed",
+            "exit_code": 0,
+            "started_at": "2026-12-04T14:17:17.542429+00:00",
+            "ended_at": "2026-12-04T14:17:17.692070+00:00",
+            "duration_s": 0.15,
+            "counts": {
+              "passed": 4,
+              "failed": 0,
+              "error": 0,
+              "skipped": 0
+            },
+            "tests": [
+              {
+                "name": "test_overdue_next_day",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              },
+              {
+                "name": "test_not_overdue_before",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              },
+              {
+                "name": "test_days_overdue_zero_on_due_date",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              },
+              {
+                "name": "test_not_overdue_on_due_date_other_month",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              }
+            ],
+            "stdout": "....                                                                     [100%]\n------------------ generated xml file: /tmp/rp-out/hidden.xml ------------------\n4 passed in 0.01s\n",
+            "stderr": "",
+            "detail": "",
+            "environment": {
+              "runtime": "docker",
+              "image": "repopilot-sandbox:1",
+              "network": "none",
+              "user": "10001:10001",
+              "read_only_rootfs": true,
+              "tmpfs": "/tmp (128m)",
+              "memory": "512m",
+              "cpus": "1",
+              "pids_limit": 128,
+              "capabilities": "all dropped",
+              "no_new_privileges": true,
+              "host_mounts": "none",
+              "env_passed": "none",
+              "docker_socket": "not mounted",
+              "container": "repopilot-e6e3c4e3518a",
+              "python": "3.11.18",
+              "uid": 10001
+            }
+          }
+        },
+        {
+          "case_id": "IK-005",
+          "split": "test",
+          "category_label": "multi_file",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141718-74848e",
+          "outcome": "no_patch_found",
+          "status": "no_patch",
+          "patch_generated": false,
+          "patch_applied": false,
+          "repro_after": null,
+          "regression_after": null,
+          "hidden": null,
+          "hidden_counts": null,
+          "gold_files": [
+            "invoicekit/models.py",
+            "invoicekit/tax.py"
+          ],
+          "top_k_files_used": [
+            "invoicekit/totals.py",
+            "invoicekit/models.py",
+            "invoicekit/formatting.py"
+          ],
+          "gold_in_top_k": false,
+          "category": "relevant_file_not_retrieved",
+          "candidates_generated": 26,
+          "candidates_evaluated": 26,
+          "chosen": null,
+          "diff": "",
+          "runtime_s": 5.186,
+          "hidden_result": null
+        },
+        {
+          "case_id": "TB-002",
+          "split": "test",
+          "category_label": "boundary_condition",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141723-8e7c0b",
+          "outcome": "patch_ready_for_review",
+          "status": "awaiting_review",
+          "patch_generated": true,
+          "patch_applied": true,
+          "repro_after": "passed",
+          "regression_after": "passed",
+          "hidden": "passed",
+          "hidden_counts": {
+            "passed": 2,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "gold_files": [
+            "taskboard/pagination.py"
+          ],
+          "top_k_files_used": [
+            "taskboard/pagination.py",
+            "taskboard/handlers.py",
+            "taskboard/store.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "passed_hidden_validation",
+          "candidates_generated": 66,
+          "candidates_evaluated": 27,
+          "chosen": {
+            "id": "m027",
+            "path": "taskboard/pagination.py",
+            "symbol": "paginate",
+            "line": 22,
+            "operator": "const:1->0",
+            "before": "end = start + page_size - 1",
+            "after": "end = start + page_size - 0"
+          },
+          "diff": "diff --git a/taskboard/pagination.py b/taskboard/pagination.py\nindex 68b0b5e..ccd6a96 100644\n--- a/taskboard/pagination.py\n+++ b/taskboard/pagination.py\n@@ -19,7 +19,7 @@ def paginate(items: List, page: int = 1, page_size: int = 20) -> Dict:\n     total = len(items)\n     pages = math.ceil(total / page_size) if total else 0\n     start = (page - 1) * page_size\n-    end = start + page_size - 1\n+    end = start + page_size - 0\n     return {\n         \"items\": items[start:end],\n         \"page\": page,\n",
+          "runtime_s": 5.947,
+          "hidden_result": {
+            "command_id": "hidden",
+            "kind": "hidden_validation",
+            "phase": "evaluation",
+            "command": "python -m pytest -q repopilot_checks/test_hidden_validation.py",
+            "status": "passed",
+            "exit_code": 0,
+            "started_at": "2026-12-04T14:17:29.748207+00:00",
+            "ended_at": "2026-12-04T14:17:29.885549+00:00",
+            "duration_s": 0.137,
+            "counts": {
+              "passed": 2,
+              "failed": 0,
+              "error": 0,
+              "skipped": 0
+            },
+            "tests": [
+              {
+                "name": "test_every_item_once",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              },
+              {
+                "name": "test_last_page_partial",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              }
+            ],
+            "stdout": "..                                                                       [100%]\n------------------ generated xml file: /tmp/rp-out/hidden.xml ------------------\n2 passed in 0.01s\n",
+            "stderr": "",
+            "detail": "",
+            "environment": {
+              "runtime": "docker",
+              "image": "repopilot-sandbox:1",
+              "network": "none",
+              "user": "10001:10001",
+              "read_only_rootfs": true,
+              "tmpfs": "/tmp (128m)",
+              "memory": "512m",
+              "cpus": "1",
+              "pids_limit": 128,
+              "capabilities": "all dropped",
+              "no_new_privileges": true,
+              "host_mounts": "none",
+              "env_passed": "none",
+              "docker_socket": "not mounted",
+              "container": "repopilot-0e54b84afaf3",
+              "python": "3.11.18",
+              "uid": 10001
+            }
+          }
+        },
+        {
+          "case_id": "TB-003",
+          "split": "test",
+          "category_label": "missing_error_handling",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141730-1b542b",
+          "outcome": "no_patch_found",
+          "status": "no_patch",
+          "patch_generated": false,
+          "patch_applied": false,
+          "repro_after": null,
+          "regression_after": null,
+          "hidden": null,
+          "hidden_counts": null,
+          "gold_files": [
+            "taskboard/models.py"
+          ],
+          "top_k_files_used": [
+            "taskboard/handlers.py",
+            "taskboard/store.py",
+            "taskboard/router.py"
+          ],
+          "gold_in_top_k": false,
+          "category": "relevant_file_not_retrieved",
+          "candidates_generated": 52,
+          "candidates_evaluated": 52,
+          "chosen": null,
+          "diff": "",
+          "runtime_s": 8.591,
+          "hidden_result": null
+        },
+        {
+          "case_id": "TB-005",
+          "split": "test",
+          "category_label": "needs_clarification",
+          "expected_outcome": "needs_clarification",
+          "run_id": "run-20261204141739-a1e68d",
+          "outcome": "needs_clarification",
+          "status": "needs_clarification",
+          "patch_generated": false,
+          "patch_applied": false,
+          "repro_after": null,
+          "regression_after": null,
+          "hidden": null,
+          "hidden_counts": null,
+          "gold_files": [
+            "taskboard/handlers.py",
+            "taskboard/store.py"
+          ],
+          "top_k_files_used": [
+            "taskboard/handlers.py",
+            "taskboard/store.py",
+            "taskboard/router.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "correct_clarification",
+          "candidates_generated": null,
+          "candidates_evaluated": null,
+          "chosen": null,
+          "diff": "",
+          "runtime_s": 0.193,
+          "hidden_result": null
+        },
+        {
+          "case_id": "TK-002",
+          "split": "test",
+          "category_label": "boundary_condition",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141739-ef1f7a",
+          "outcome": "patch_ready_for_review",
+          "status": "awaiting_review",
+          "patch_generated": true,
+          "patch_applied": true,
+          "repro_after": "passed",
+          "regression_after": "passed",
+          "hidden": "passed",
+          "hidden_counts": {
+            "passed": 3,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "gold_files": [
+            "textkit/truncate.py"
+          ],
+          "top_k_files_used": [
+            "textkit/stats.py",
+            "textkit/truncate.py",
+            "textkit/slugify.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "passed_hidden_validation",
+          "candidates_generated": 21,
+          "candidates_evaluated": 14,
+          "chosen": {
+            "id": "m014",
+            "path": "textkit/truncate.py",
+            "symbol": "truncate",
+            "line": 8,
+            "operator": "cmp:<-><=",
+            "before": "if len(text) < limit:",
+            "after": "if len(text) <= limit:"
+          },
+          "diff": "diff --git a/textkit/truncate.py b/textkit/truncate.py\nindex 4558133..d20e1d8 100644\n--- a/textkit/truncate.py\n+++ b/textkit/truncate.py\n@@ -5,6 +5,6 @@ def truncate(text: str, limit: int, suffix: str = \"...\") -> str:\n     \"\"\"Shorten text so the result (including suffix) is at most `limit` characters.\"\"\"\n     if limit < len(suffix):\n         raise ValueError(\"limit must be at least the suffix length\")\n-    if len(text) < limit:\n+    if len(text) <= limit:\n         return text\n     return text[: limit - len(suffix)].rstrip() + suffix\n",
+          "runtime_s": 3.743,
+          "hidden_result": {
+            "command_id": "hidden",
+            "kind": "hidden_validation",
+            "phase": "evaluation",
+            "command": "python -m pytest -q repopilot_checks/test_hidden_validation.py",
+            "status": "passed",
+            "exit_code": 0,
+            "started_at": "2026-12-04T14:17:43.509547+00:00",
+            "ended_at": "2026-12-04T14:17:43.645571+00:00",
+            "duration_s": 0.136,
+            "counts": {
+              "passed": 3,
+              "failed": 0,
+              "error": 0,
+              "skipped": 0
+            },
+            "tests": [
+              {
+                "name": "test_one_over_limit",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              },
+              {
+                "name": "test_result_never_exceeds_limit",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              },
+              {
+                "name": "test_exact_limit_unchanged",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              }
+            ],
+            "stdout": "...                                                                      [100%]\n------------------ generated xml file: /tmp/rp-out/hidden.xml ------------------\n3 passed in 0.01s\n",
+            "stderr": "",
+            "detail": "",
+            "environment": {
+              "runtime": "docker",
+              "image": "repopilot-sandbox:1",
+              "network": "none",
+              "user": "10001:10001",
+              "read_only_rootfs": true,
+              "tmpfs": "/tmp (128m)",
+              "memory": "512m",
+              "cpus": "1",
+              "pids_limit": 128,
+              "capabilities": "all dropped",
+              "no_new_privileges": true,
+              "host_mounts": "none",
+              "env_passed": "none",
+              "docker_socket": "not mounted",
+              "container": "repopilot-ddefe7759044",
+              "python": "3.11.18",
+              "uid": 10001
+            }
+          }
+        },
+        {
+          "case_id": "TK-003",
+          "split": "test",
+          "category_label": "broken_calculation",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141743-b71b14",
+          "outcome": "no_patch_found",
+          "status": "no_patch",
+          "patch_generated": false,
+          "patch_applied": false,
+          "repro_after": null,
+          "regression_after": null,
+          "hidden": null,
+          "hidden_counts": null,
+          "gold_files": [
+            "textkit/stats.py"
+          ],
+          "top_k_files_used": [
+            "textkit/stats.py",
+            "textkit/wrap.py",
+            "textkit/slugify.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "no_candidate_passed",
+          "candidates_generated": 27,
+          "candidates_evaluated": 27,
+          "chosen": null,
+          "diff": "",
+          "runtime_s": 4.891,
+          "hidden_result": null
+        },
+        {
+          "case_id": "TK-005",
+          "split": "test",
+          "category_label": "boundary_condition",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141748-3aab35",
+          "outcome": "patch_ready_for_review",
+          "status": "awaiting_review",
+          "patch_generated": true,
+          "patch_applied": true,
+          "repro_after": "passed",
+          "regression_after": "passed",
+          "hidden": "passed",
+          "hidden_counts": {
+            "passed": 3,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "gold_files": [
+            "textkit/wrap.py"
+          ],
+          "top_k_files_used": [
+            "textkit/wrap.py",
+            "textkit/csvtools.py",
+            "textkit/stats.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "passed_hidden_validation",
+          "candidates_generated": 47,
+          "candidates_evaluated": 8,
+          "chosen": {
+            "id": "m008",
+            "path": "textkit/wrap.py",
+            "symbol": "wrap",
+            "line": 15,
+            "operator": "cmp:<-><=",
+            "before": "elif len(current) + 1 + len(word) < width:",
+            "after": "elif len(current) + 1 + len(word) <= width:"
+          },
+          "diff": "diff --git a/textkit/wrap.py b/textkit/wrap.py\nindex c359c89..28ac51a 100644\n--- a/textkit/wrap.py\n+++ b/textkit/wrap.py\n@@ -12,7 +12,7 @@ def wrap(text: str, width: int = 72) -> List[str]:\n     for word in text.split():\n         if not current:\n             current = word\n-        elif len(current) + 1 + len(word) < width:\n+        elif len(current) + 1 + len(word) <= width:\n             current = f\"{current} {word}\"\n         else:\n             lines.append(current)\n",
+          "runtime_s": 3.034,
+          "hidden_result": {
+            "command_id": "hidden",
+            "kind": "hidden_validation",
+            "phase": "evaluation",
+            "command": "python -m pytest -q repopilot_checks/test_hidden_validation.py",
+            "status": "passed",
+            "exit_code": 0,
+            "started_at": "2026-12-04T14:17:51.963825+00:00",
+            "ended_at": "2026-12-04T14:17:52.106439+00:00",
+            "duration_s": 0.143,
+            "counts": {
+              "passed": 3,
+              "failed": 0,
+              "error": 0,
+              "skipped": 0
+            },
+            "tests": [
+              {
+                "name": "test_never_exceeds_width",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.001
+              },
+              {
+                "name": "test_one_over_wraps",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              },
+              {
+                "name": "test_exact_width_line_kept_together",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              }
+            ],
+            "stdout": "...                                                                      [100%]\n------------------ generated xml file: /tmp/rp-out/hidden.xml ------------------\n3 passed in 0.01s\n",
+            "stderr": "",
+            "detail": "",
+            "environment": {
+              "runtime": "docker",
+              "image": "repopilot-sandbox:1",
+              "network": "none",
+              "user": "10001:10001",
+              "read_only_rootfs": true,
+              "tmpfs": "/tmp (128m)",
+              "memory": "512m",
+              "cpus": "1",
+              "pids_limit": 128,
+              "capabilities": "all dropped",
+              "no_new_privileges": true,
+              "host_mounts": "none",
+              "env_passed": "none",
+              "docker_socket": "not mounted",
+              "container": "repopilot-21633d27562c",
+              "python": "3.11.18",
+              "uid": 10001
+            }
+          }
+        }
+      ],
+      "by_split": {
+        "development": {
+          "cases_attempted": 6,
+          "patch_cases": 5,
+          "clarification_cases": 1,
+          "patches_generated": {
+            "num": 2,
+            "den": 5,
+            "rate": 0.4
+          },
+          "patches_valid_and_applied": {
+            "num": 2,
+            "den": 5,
+            "rate": 0.4
+          },
+          "reproduction_pass_after_patch": {
+            "num": 2,
+            "den": 5,
+            "rate": 0.4
+          },
+          "regression_pass_after_patch": {
+            "num": 2,
+            "den": 5,
+            "rate": 0.4
+          },
+          "hidden_validation_pass": {
+            "num": 2,
+            "den": 5,
+            "rate": 0.4
+          },
+          "overfit_patches": {
+            "num": 0,
+            "den": 2,
+            "rate": 0.0
+          },
+          "correct_clarifications": {
+            "num": 1,
+            "den": 1,
+            "rate": 1.0
+          },
+          "environment_failures": {
+            "num": 0,
+            "den": 6,
+            "rate": 0.0
+          },
+          "median_runtime_s": 4.36,
+          "total_runtime_s": 28.12,
+          "categories": {
+            "correct_clarification": 1,
+            "no_candidate_passed": 3,
+            "passed_hidden_validation": 2
+          }
+        },
+        "test": {
+          "cases_attempted": 10,
+          "patch_cases": 9,
+          "clarification_cases": 1,
+          "patches_generated": {
+            "num": 4,
+            "den": 9,
+            "rate": 0.4444
+          },
+          "patches_valid_and_applied": {
+            "num": 4,
+            "den": 9,
+            "rate": 0.4444
+          },
+          "reproduction_pass_after_patch": {
+            "num": 4,
+            "den": 9,
+            "rate": 0.4444
+          },
+          "regression_pass_after_patch": {
+            "num": 4,
+            "den": 9,
+            "rate": 0.4444
+          },
+          "hidden_validation_pass": {
+            "num": 4,
+            "den": 9,
+            "rate": 0.4444
+          },
+          "overfit_patches": {
+            "num": 0,
+            "den": 4,
+            "rate": 0.0
+          },
+          "correct_clarifications": {
+            "num": 1,
+            "den": 1,
+            "rate": 1.0
+          },
+          "environment_failures": {
+            "num": 0,
+            "den": 10,
+            "rate": 0.0
+          },
+          "median_runtime_s": 4.87,
+          "total_runtime_s": 44.33,
+          "categories": {
+            "correct_clarification": 1,
+            "no_candidate_passed": 3,
+            "passed_hidden_validation": 4,
+            "relevant_file_not_retrieved": 2
+          }
+        }
+      }
+    },
+    "repopilot": {
+      "per_case": [
+        {
+          "case_id": "IK-001",
+          "split": "development",
+          "category_label": "boundary_condition",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141752-602b76",
+          "outcome": "patch_ready_for_review",
+          "status": "awaiting_review",
+          "patch_generated": true,
+          "patch_applied": true,
+          "repro_after": "passed",
+          "regression_after": "passed",
+          "hidden": "passed",
+          "hidden_counts": {
+            "passed": 1,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "gold_files": [
+            "invoicekit/discounts.py"
+          ],
+          "top_k_files_used": [
+            "invoicekit/models.py",
+            "invoicekit/totals.py",
+            "invoicekit/discounts.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "passed_hidden_validation",
+          "candidates_generated": 30,
+          "candidates_evaluated": 4,
+          "chosen": {
+            "id": "m004",
+            "path": "invoicekit/discounts.py",
+            "symbol": "bulk_discount_rate",
+            "line": 21,
+            "operator": "cmp:>->>=",
+            "before": "if quantity > 100:",
+            "after": "if quantity >= 100:"
+          },
+          "diff": "diff --git a/invoicekit/discounts.py b/invoicekit/discounts.py\nindex 371be38..5ad1da2 100644\n--- a/invoicekit/discounts.py\n+++ b/invoicekit/discounts.py\n@@ -18,7 +18,7 @@ def bulk_discount_rate(quantity: int) -> Decimal:\n \n     100 units or more get 10%, 50 units or more get 5%.\n     \"\"\"\n-    if quantity > 100:\n+    if quantity >= 100:\n         return Decimal(\"0.10\")\n     if quantity >= 50:\n         return Decimal(\"0.05\")\n",
+          "runtime_s": 2.579,
+          "hidden_result": {
+            "command_id": "hidden",
+            "kind": "hidden_validation",
+            "phase": "evaluation",
+            "command": "python -m pytest -q repopilot_checks/test_hidden_validation.py",
+            "status": "passed",
+            "exit_code": 0,
+            "started_at": "2026-12-04T14:17:55.062387+00:00",
+            "ended_at": "2026-12-04T14:17:55.206006+00:00",
+            "duration_s": 0.144,
+            "counts": {
+              "passed": 1,
+              "failed": 0,
+              "error": 0,
+              "skipped": 0
+            },
+            "tests": [
+              {
+                "name": "test_tier_boundaries",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              }
+            ],
+            "stdout": ".                                                                        [100%]\n------------------ generated xml file: /tmp/rp-out/hidden.xml ------------------\n1 passed in 0.01s\n",
+            "stderr": "",
+            "detail": "",
+            "environment": {
+              "runtime": "docker",
+              "image": "repopilot-sandbox:1",
+              "network": "none",
+              "user": "10001:10001",
+              "read_only_rootfs": true,
+              "tmpfs": "/tmp (128m)",
+              "memory": "512m",
+              "cpus": "1",
+              "pids_limit": 128,
+              "capabilities": "all dropped",
+              "no_new_privileges": true,
+              "host_mounts": "none",
+              "env_passed": "none",
+              "docker_socket": "not mounted",
+              "container": "repopilot-caa74e42e96f",
+              "python": "3.11.18",
+              "uid": 10001
+            }
+          }
+        },
+        {
+          "case_id": "TB-001",
+          "split": "development",
+          "category_label": "incorrect_api_response",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141755-96c94c",
+          "outcome": "no_patch_found",
+          "status": "no_patch",
+          "patch_generated": false,
+          "patch_applied": false,
+          "repro_after": null,
+          "regression_after": null,
+          "hidden": null,
+          "hidden_counts": null,
+          "gold_files": [
+            "taskboard/handlers.py"
+          ],
+          "top_k_files_used": [
+            "taskboard/handlers.py",
+            "taskboard/router.py",
+            "taskboard/http.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "no_candidate_passed",
+          "candidates_generated": 42,
+          "candidates_evaluated": 42,
+          "chosen": null,
+          "diff": "",
+          "runtime_s": 7.574,
+          "hidden_result": null
+        },
+        {
+          "case_id": "TB-004",
+          "split": "development",
+          "category_label": "incorrect_api_response",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141803-3b3888",
+          "outcome": "patch_ready_for_review",
+          "status": "awaiting_review",
+          "patch_generated": true,
+          "patch_applied": true,
+          "repro_after": "passed",
+          "regression_after": "passed",
+          "hidden": "passed",
+          "hidden_counts": {
+            "passed": 1,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "gold_files": [
+            "taskboard/handlers.py"
+          ],
+          "top_k_files_used": [
+            "taskboard/handlers.py",
+            "taskboard/store.py",
+            "taskboard/models.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "passed_hidden_validation",
+          "candidates_generated": 59,
+          "candidates_evaluated": 8,
+          "chosen": {
+            "id": "m008",
+            "path": "taskboard/handlers.py",
+            "symbol": "list_tasks",
+            "line": 28,
+            "operator": "cmp:!=->==",
+            "before": "tasks = [t for t in store.all() if status is None or t.status != status]",
+            "after": "tasks = [t for t in store.all() if status is None or t.status == status]"
+          },
+          "diff": "diff --git a/taskboard/handlers.py b/taskboard/handlers.py\nindex 800076c..4dd08e9 100644\n--- a/taskboard/handlers.py\n+++ b/taskboard/handlers.py\n@@ -25,7 +25,7 @@ def list_tasks(store: InMemoryTaskStore, query: dict) -> Response:\n     status = query.get(\"status\")\n     if status is not None and status not in VALID_STATUSES:\n         return json_error(400, f\"unknown status filter: {status}\")\n-    tasks = [t for t in store.all() if status is None or t.status != status]\n+    tasks = [t for t in store.all() if status is None or t.status == status]\n     try:\n         page = paginate(\n             [t.to_dict() for t in tasks],\n",
+          "runtime_s": 3.115,
+          "hidden_result": {
+            "command_id": "hidden",
+            "kind": "hidden_validation",
+            "phase": "evaluation",
+            "command": "python -m pytest -q repopilot_checks/test_hidden_validation.py",
+            "status": "passed",
+            "exit_code": 0,
+            "started_at": "2026-12-04T14:18:06.788988+00:00",
+            "ended_at": "2026-12-04T14:18:06.925884+00:00",
+            "duration_s": 0.137,
+            "counts": {
+              "passed": 1,
+              "failed": 0,
+              "error": 0,
+              "skipped": 0
+            },
+            "tests": [
+              {
+                "name": "test_filter_each_status",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              }
+            ],
+            "stdout": ".                                                                        [100%]\n------------------ generated xml file: /tmp/rp-out/hidden.xml ------------------\n1 passed in 0.01s\n",
+            "stderr": "",
+            "detail": "",
+            "environment": {
+              "runtime": "docker",
+              "image": "repopilot-sandbox:1",
+              "network": "none",
+              "user": "10001:10001",
+              "read_only_rootfs": true,
+              "tmpfs": "/tmp (128m)",
+              "memory": "512m",
+              "cpus": "1",
+              "pids_limit": 128,
+              "capabilities": "all dropped",
+              "no_new_privileges": true,
+              "host_mounts": "none",
+              "env_passed": "none",
+              "docker_socket": "not mounted",
+              "container": "repopilot-e477f1e5678e",
+              "python": "3.11.18",
+              "uid": 10001
+            }
+          }
+        },
+        {
+          "case_id": "TK-001",
+          "split": "development",
+          "category_label": "missing_error_handling",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141807-ca88ed",
+          "outcome": "no_patch_found",
+          "status": "no_patch",
+          "patch_generated": false,
+          "patch_applied": false,
+          "repro_after": null,
+          "regression_after": null,
+          "hidden": null,
+          "hidden_counts": null,
+          "gold_files": [
+            "textkit/stats.py"
+          ],
+          "top_k_files_used": [
+            "textkit/stats.py",
+            "textkit/wrap.py",
+            "textkit/slugify.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "no_candidate_passed",
+          "candidates_generated": 27,
+          "candidates_evaluated": 27,
+          "chosen": null,
+          "diff": "",
+          "runtime_s": 4.964,
+          "hidden_result": null
+        },
+        {
+          "case_id": "TK-004",
+          "split": "development",
+          "category_label": "input_validation",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141812-b9543d",
+          "outcome": "no_patch_found",
+          "status": "no_patch",
+          "patch_generated": false,
+          "patch_applied": false,
+          "repro_after": null,
+          "regression_after": null,
+          "hidden": null,
+          "hidden_counts": null,
+          "gold_files": [
+            "textkit/slugify.py"
+          ],
+          "top_k_files_used": [
+            "textkit/slugify.py",
+            "textkit/stats.py",
+            "textkit/wrap.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "no_candidate_passed",
+          "candidates_generated": 28,
+          "candidates_evaluated": 28,
+          "chosen": null,
+          "diff": "",
+          "runtime_s": 5.229,
+          "hidden_result": null
+        },
+        {
+          "case_id": "TK-006",
+          "split": "development",
+          "category_label": "needs_clarification",
+          "expected_outcome": "needs_clarification",
+          "run_id": "run-20261204141817-d6993c",
+          "outcome": "needs_clarification",
+          "status": "needs_clarification",
+          "patch_generated": false,
+          "patch_applied": false,
+          "repro_after": null,
+          "regression_after": null,
+          "hidden": null,
+          "hidden_counts": null,
+          "gold_files": [
+            "textkit/csvtools.py"
+          ],
+          "top_k_files_used": [
+            "textkit/csvtools.py",
+            "textkit/stats.py",
+            "textkit/truncate.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "correct_clarification",
+          "candidates_generated": null,
+          "candidates_evaluated": null,
+          "chosen": null,
+          "diff": "",
+          "runtime_s": 0.177,
+          "hidden_result": null
+        },
+        {
+          "case_id": "IK-002",
+          "split": "test",
+          "category_label": "broken_calculation",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141817-826fc9",
+          "outcome": "no_patch_found",
+          "status": "no_patch",
+          "patch_generated": false,
+          "patch_applied": false,
+          "repro_after": null,
+          "regression_after": null,
+          "hidden": null,
+          "hidden_counts": null,
+          "gold_files": [
+            "invoicekit/totals.py"
+          ],
+          "top_k_files_used": [
+            "invoicekit/totals.py",
+            "invoicekit/models.py",
+            "invoicekit/discounts.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "no_candidate_passed",
+          "candidates_generated": 30,
+          "candidates_evaluated": 30,
+          "chosen": null,
+          "diff": "",
+          "runtime_s": 5.432,
+          "hidden_result": null
+        },
+        {
+          "case_id": "IK-003",
+          "split": "test",
+          "category_label": "input_validation",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141823-1db041",
+          "outcome": "no_patch_found",
+          "status": "no_patch",
+          "patch_generated": false,
+          "patch_applied": false,
+          "repro_after": null,
+          "regression_after": null,
+          "hidden": null,
+          "hidden_counts": null,
+          "gold_files": [
+            "invoicekit/models.py"
+          ],
+          "top_k_files_used": [
+            "invoicekit/models.py",
+            "invoicekit/totals.py",
+            "invoicekit/discounts.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "no_candidate_passed",
+          "candidates_generated": 26,
+          "candidates_evaluated": 26,
+          "chosen": null,
+          "diff": "",
+          "runtime_s": 5.274,
+          "hidden_result": null
+        },
+        {
+          "case_id": "IK-004",
+          "split": "test",
+          "category_label": "boundary_condition",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141829-cbfda2",
+          "outcome": "patch_ready_for_review",
+          "status": "awaiting_review",
+          "patch_generated": true,
+          "patch_applied": true,
+          "repro_after": "passed",
+          "regression_after": "passed",
+          "hidden": "passed",
+          "hidden_counts": {
+            "passed": 4,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "gold_files": [
+            "invoicekit/dates.py"
+          ],
+          "top_k_files_used": [
+            "invoicekit/dates.py",
+            "invoicekit/models.py",
+            "invoicekit/formatting.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "passed_hidden_validation",
+          "candidates_generated": 26,
+          "candidates_evaluated": 1,
+          "chosen": {
+            "id": "m001",
+            "path": "invoicekit/dates.py",
+            "symbol": "is_overdue",
+            "line": 16,
+            "operator": "cmp:>=->>",
+            "before": "return today >= due",
+            "after": "return today > due"
+          },
+          "diff": "diff --git a/invoicekit/dates.py b/invoicekit/dates.py\nindex 35f83a9..698f3f6 100644\n--- a/invoicekit/dates.py\n+++ b/invoicekit/dates.py\n@@ -13,7 +13,7 @@ def due_date(issue_date: date, terms_days: int = DEFAULT_TERMS_DAYS) -> date:\n \n def is_overdue(due: date, today: date) -> bool:\n     \"\"\"An invoice is overdue only after its due date has passed.\"\"\"\n-    return today >= due\n+    return today > due\n \n \n def days_overdue(due: date, today: date) -> int:\n",
+          "runtime_s": 2.07,
+          "hidden_result": {
+            "command_id": "hidden",
+            "kind": "hidden_validation",
+            "phase": "evaluation",
+            "command": "python -m pytest -q repopilot_checks/test_hidden_validation.py",
+            "status": "passed",
+            "exit_code": 0,
+            "started_at": "2026-12-04T14:18:31.408969+00:00",
+            "ended_at": "2026-12-04T14:18:31.552859+00:00",
+            "duration_s": 0.144,
+            "counts": {
+              "passed": 4,
+              "failed": 0,
+              "error": 0,
+              "skipped": 0
+            },
+            "tests": [
+              {
+                "name": "test_overdue_next_day",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              },
+              {
+                "name": "test_not_overdue_before",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              },
+              {
+                "name": "test_days_overdue_zero_on_due_date",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              },
+              {
+                "name": "test_not_overdue_on_due_date_other_month",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              }
+            ],
+            "stdout": "....                                                                     [100%]\n------------------ generated xml file: /tmp/rp-out/hidden.xml ------------------\n4 passed in 0.01s\n",
+            "stderr": "",
+            "detail": "",
+            "environment": {
+              "runtime": "docker",
+              "image": "repopilot-sandbox:1",
+              "network": "none",
+              "user": "10001:10001",
+              "read_only_rootfs": true,
+              "tmpfs": "/tmp (128m)",
+              "memory": "512m",
+              "cpus": "1",
+              "pids_limit": 128,
+              "capabilities": "all dropped",
+              "no_new_privileges": true,
+              "host_mounts": "none",
+              "env_passed": "none",
+              "docker_socket": "not mounted",
+              "container": "repopilot-853767994d72",
+              "python": "3.11.18",
+              "uid": 10001
+            }
+          }
+        },
+        {
+          "case_id": "IK-005",
+          "split": "test",
+          "category_label": "multi_file",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141831-a1eba8",
+          "outcome": "no_patch_found",
+          "status": "no_patch",
+          "patch_generated": false,
+          "patch_applied": false,
+          "repro_after": null,
+          "regression_after": null,
+          "hidden": null,
+          "hidden_counts": null,
+          "gold_files": [
+            "invoicekit/models.py",
+            "invoicekit/tax.py"
+          ],
+          "top_k_files_used": [
+            "invoicekit/models.py",
+            "invoicekit/totals.py",
+            "invoicekit/tax.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "no_candidate_passed",
+          "candidates_generated": 21,
+          "candidates_evaluated": 21,
+          "chosen": null,
+          "diff": "",
+          "runtime_s": 4.191,
+          "hidden_result": null
+        },
+        {
+          "case_id": "TB-002",
+          "split": "test",
+          "category_label": "boundary_condition",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141836-c2f005",
+          "outcome": "patch_ready_for_review",
+          "status": "awaiting_review",
+          "patch_generated": true,
+          "patch_applied": true,
+          "repro_after": "passed",
+          "regression_after": "passed",
+          "hidden": "passed",
+          "hidden_counts": {
+            "passed": 2,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "gold_files": [
+            "taskboard/pagination.py"
+          ],
+          "top_k_files_used": [
+            "taskboard/pagination.py",
+            "taskboard/handlers.py",
+            "taskboard/models.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "passed_hidden_validation",
+          "candidates_generated": 79,
+          "candidates_evaluated": 27,
+          "chosen": {
+            "id": "m027",
+            "path": "taskboard/pagination.py",
+            "symbol": "paginate",
+            "line": 22,
+            "operator": "const:1->0",
+            "before": "end = start + page_size - 1",
+            "after": "end = start + page_size - 0"
+          },
+          "diff": "diff --git a/taskboard/pagination.py b/taskboard/pagination.py\nindex 68b0b5e..ccd6a96 100644\n--- a/taskboard/pagination.py\n+++ b/taskboard/pagination.py\n@@ -19,7 +19,7 @@ def paginate(items: List, page: int = 1, page_size: int = 20) -> Dict:\n     total = len(items)\n     pages = math.ceil(total / page_size) if total else 0\n     start = (page - 1) * page_size\n-    end = start + page_size - 1\n+    end = start + page_size - 0\n     return {\n         \"items\": items[start:end],\n         \"page\": page,\n",
+          "runtime_s": 5.851,
+          "hidden_result": {
+            "command_id": "hidden",
+            "kind": "hidden_validation",
+            "phase": "evaluation",
+            "command": "python -m pytest -q repopilot_checks/test_hidden_validation.py",
+            "status": "passed",
+            "exit_code": 0,
+            "started_at": "2026-12-04T14:18:42.503749+00:00",
+            "ended_at": "2026-12-04T14:18:42.646842+00:00",
+            "duration_s": 0.143,
+            "counts": {
+              "passed": 2,
+              "failed": 0,
+              "error": 0,
+              "skipped": 0
+            },
+            "tests": [
+              {
+                "name": "test_every_item_once",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              },
+              {
+                "name": "test_last_page_partial",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              }
+            ],
+            "stdout": "..                                                                       [100%]\n------------------ generated xml file: /tmp/rp-out/hidden.xml ------------------\n2 passed in 0.01s\n",
+            "stderr": "",
+            "detail": "",
+            "environment": {
+              "runtime": "docker",
+              "image": "repopilot-sandbox:1",
+              "network": "none",
+              "user": "10001:10001",
+              "read_only_rootfs": true,
+              "tmpfs": "/tmp (128m)",
+              "memory": "512m",
+              "cpus": "1",
+              "pids_limit": 128,
+              "capabilities": "all dropped",
+              "no_new_privileges": true,
+              "host_mounts": "none",
+              "env_passed": "none",
+              "docker_socket": "not mounted",
+              "container": "repopilot-c48b02eab4ab",
+              "python": "3.11.18",
+              "uid": 10001
+            }
+          }
+        },
+        {
+          "case_id": "TB-003",
+          "split": "test",
+          "category_label": "missing_error_handling",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141843-af7173",
+          "outcome": "no_patch_found",
+          "status": "no_patch",
+          "patch_generated": false,
+          "patch_applied": false,
+          "repro_after": null,
+          "regression_after": null,
+          "hidden": null,
+          "hidden_counts": null,
+          "gold_files": [
+            "taskboard/models.py"
+          ],
+          "top_k_files_used": [
+            "taskboard/handlers.py",
+            "taskboard/store.py",
+            "taskboard/models.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "no_candidate_passed",
+          "candidates_generated": 57,
+          "candidates_evaluated": 57,
+          "chosen": null,
+          "diff": "",
+          "runtime_s": 9.845,
+          "hidden_result": null
+        },
+        {
+          "case_id": "TB-005",
+          "split": "test",
+          "category_label": "needs_clarification",
+          "expected_outcome": "needs_clarification",
+          "run_id": "run-20261204141853-f3cf99",
+          "outcome": "needs_clarification",
+          "status": "needs_clarification",
+          "patch_generated": false,
+          "patch_applied": false,
+          "repro_after": null,
+          "regression_after": null,
+          "hidden": null,
+          "hidden_counts": null,
+          "gold_files": [
+            "taskboard/handlers.py",
+            "taskboard/store.py"
+          ],
+          "top_k_files_used": [
+            "taskboard/store.py",
+            "taskboard/auth.py",
+            "taskboard/handlers.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "correct_clarification",
+          "candidates_generated": null,
+          "candidates_evaluated": null,
+          "chosen": null,
+          "diff": "",
+          "runtime_s": 0.264,
+          "hidden_result": null
+        },
+        {
+          "case_id": "TK-002",
+          "split": "test",
+          "category_label": "boundary_condition",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141853-a99de8",
+          "outcome": "patch_ready_for_review",
+          "status": "awaiting_review",
+          "patch_generated": true,
+          "patch_applied": true,
+          "repro_after": "passed",
+          "regression_after": "passed",
+          "hidden": "passed",
+          "hidden_counts": {
+            "passed": 3,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "gold_files": [
+            "textkit/truncate.py"
+          ],
+          "top_k_files_used": [
+            "textkit/truncate.py",
+            "textkit/stats.py",
+            "textkit/slugify.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "passed_hidden_validation",
+          "candidates_generated": 21,
+          "candidates_evaluated": 3,
+          "chosen": {
+            "id": "m003",
+            "path": "textkit/truncate.py",
+            "symbol": "truncate",
+            "line": 8,
+            "operator": "cmp:<-><=",
+            "before": "if len(text) < limit:",
+            "after": "if len(text) <= limit:"
+          },
+          "diff": "diff --git a/textkit/truncate.py b/textkit/truncate.py\nindex 4558133..d20e1d8 100644\n--- a/textkit/truncate.py\n+++ b/textkit/truncate.py\n@@ -5,6 +5,6 @@ def truncate(text: str, limit: int, suffix: str = \"...\") -> str:\n     \"\"\"Shorten text so the result (including suffix) is at most `limit` characters.\"\"\"\n     if limit < len(suffix):\n         raise ValueError(\"limit must be at least the suffix length\")\n-    if len(text) < limit:\n+    if len(text) <= limit:\n         return text\n     return text[: limit - len(suffix)].rstrip() + suffix\n",
+          "runtime_s": 2.268,
+          "hidden_result": {
+            "command_id": "hidden",
+            "kind": "hidden_validation",
+            "phase": "evaluation",
+            "command": "python -m pytest -q repopilot_checks/test_hidden_validation.py",
+            "status": "passed",
+            "exit_code": 0,
+            "started_at": "2026-12-04T14:18:56.213256+00:00",
+            "ended_at": "2026-12-04T14:18:56.372484+00:00",
+            "duration_s": 0.159,
+            "counts": {
+              "passed": 3,
+              "failed": 0,
+              "error": 0,
+              "skipped": 0
+            },
+            "tests": [
+              {
+                "name": "test_one_over_limit",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              },
+              {
+                "name": "test_result_never_exceeds_limit",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              },
+              {
+                "name": "test_exact_limit_unchanged",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              }
+            ],
+            "stdout": "...                                                                      [100%]\n------------------ generated xml file: /tmp/rp-out/hidden.xml ------------------\n3 passed in 0.01s\n",
+            "stderr": "",
+            "detail": "",
+            "environment": {
+              "runtime": "docker",
+              "image": "repopilot-sandbox:1",
+              "network": "none",
+              "user": "10001:10001",
+              "read_only_rootfs": true,
+              "tmpfs": "/tmp (128m)",
+              "memory": "512m",
+              "cpus": "1",
+              "pids_limit": 128,
+              "capabilities": "all dropped",
+              "no_new_privileges": true,
+              "host_mounts": "none",
+              "env_passed": "none",
+              "docker_socket": "not mounted",
+              "container": "repopilot-c8cac18aa4f2",
+              "python": "3.11.18",
+              "uid": 10001
+            }
+          }
+        },
+        {
+          "case_id": "TK-003",
+          "split": "test",
+          "category_label": "broken_calculation",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141856-b60de4",
+          "outcome": "no_patch_found",
+          "status": "no_patch",
+          "patch_generated": false,
+          "patch_applied": false,
+          "repro_after": null,
+          "regression_after": null,
+          "hidden": null,
+          "hidden_counts": null,
+          "gold_files": [
+            "textkit/stats.py"
+          ],
+          "top_k_files_used": [
+            "textkit/stats.py",
+            "textkit/wrap.py",
+            "textkit/slugify.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "no_candidate_passed",
+          "candidates_generated": 27,
+          "candidates_evaluated": 27,
+          "chosen": null,
+          "diff": "",
+          "runtime_s": 4.985,
+          "hidden_result": null
+        },
+        {
+          "case_id": "TK-005",
+          "split": "test",
+          "category_label": "boundary_condition",
+          "expected_outcome": "patch",
+          "run_id": "run-20261204141901-3b70e0",
+          "outcome": "patch_ready_for_review",
+          "status": "awaiting_review",
+          "patch_generated": true,
+          "patch_applied": true,
+          "repro_after": "passed",
+          "regression_after": "passed",
+          "hidden": "passed",
+          "hidden_counts": {
+            "passed": 3,
+            "failed": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          "gold_files": [
+            "textkit/wrap.py"
+          ],
+          "top_k_files_used": [
+            "textkit/wrap.py",
+            "textkit/truncate.py",
+            "textkit/csvtools.py"
+          ],
+          "gold_in_top_k": true,
+          "category": "passed_hidden_validation",
+          "candidates_generated": 42,
+          "candidates_evaluated": 8,
+          "chosen": {
+            "id": "m008",
+            "path": "textkit/wrap.py",
+            "symbol": "wrap",
+            "line": 15,
+            "operator": "cmp:<-><=",
+            "before": "elif len(current) + 1 + len(word) < width:",
+            "after": "elif len(current) + 1 + len(word) <= width:"
+          },
+          "diff": "diff --git a/textkit/wrap.py b/textkit/wrap.py\nindex c359c89..28ac51a 100644\n--- a/textkit/wrap.py\n+++ b/textkit/wrap.py\n@@ -12,7 +12,7 @@ def wrap(text: str, width: int = 72) -> List[str]:\n     for word in text.split():\n         if not current:\n             current = word\n-        elif len(current) + 1 + len(word) < width:\n+        elif len(current) + 1 + len(word) <= width:\n             current = f\"{current} {word}\"\n         else:\n             lines.append(current)\n",
+          "runtime_s": 3.017,
+          "hidden_result": {
+            "command_id": "hidden",
+            "kind": "hidden_validation",
+            "phase": "evaluation",
+            "command": "python -m pytest -q repopilot_checks/test_hidden_validation.py",
+            "status": "passed",
+            "exit_code": 0,
+            "started_at": "2026-12-04T14:19:04.860697+00:00",
+            "ended_at": "2026-12-04T14:19:05.001043+00:00",
+            "duration_s": 0.14,
+            "counts": {
+              "passed": 3,
+              "failed": 0,
+              "error": 0,
+              "skipped": 0
+            },
+            "tests": [
+              {
+                "name": "test_never_exceeds_width",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              },
+              {
+                "name": "test_one_over_wraps",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              },
+              {
+                "name": "test_exact_width_line_kept_together",
+                "classname": "repopilot_checks.test_hidden_validation",
+                "outcome": "passed",
+                "message": "",
+                "time": 0.0
+              }
+            ],
+            "stdout": "...                                                                      [100%]\n------------------ generated xml file: /tmp/rp-out/hidden.xml ------------------\n3 passed in 0.01s\n",
+            "stderr": "",
+            "detail": "",
+            "environment": {
+              "runtime": "docker",
+              "image": "repopilot-sandbox:1",
+              "network": "none",
+              "user": "10001:10001",
+              "read_only_rootfs": true,
+              "tmpfs": "/tmp (128m)",
+              "memory": "512m",
+              "cpus": "1",
+              "pids_limit": 128,
+              "capabilities": "all dropped",
+              "no_new_privileges": true,
+              "host_mounts": "none",
+              "env_passed": "none",
+              "docker_socket": "not mounted",
+              "container": "repopilot-989ac4bd1f94",
+              "python": "3.11.18",
+              "uid": 10001
+            }
+          }
+        }
+      ],
+      "by_split": {
+        "development": {
+          "cases_attempted": 6,
+          "patch_cases": 5,
+          "clarification_cases": 1,
+          "patches_generated": {
+            "num": 2,
+            "den": 5,
+            "rate": 0.4
+          },
+          "patches_valid_and_applied": {
+            "num": 2,
+            "den": 5,
+            "rate": 0.4
+          },
+          "reproduction_pass_after_patch": {
+            "num": 2,
+            "den": 5,
+            "rate": 0.4
+          },
+          "regression_pass_after_patch": {
+            "num": 2,
+            "den": 5,
+            "rate": 0.4
+          },
+          "hidden_validation_pass": {
+            "num": 2,
+            "den": 5,
+            "rate": 0.4
+          },
+          "overfit_patches": {
+            "num": 0,
+            "den": 2,
+            "rate": 0.0
+          },
+          "correct_clarifications": {
+            "num": 1,
+            "den": 1,
+            "rate": 1.0
+          },
+          "environment_failures": {
+            "num": 0,
+            "den": 6,
+            "rate": 0.0
+          },
+          "median_runtime_s": 4.04,
+          "total_runtime_s": 23.64,
+          "categories": {
+            "correct_clarification": 1,
+            "no_candidate_passed": 3,
+            "passed_hidden_validation": 2
+          }
+        },
+        "test": {
+          "cases_attempted": 10,
+          "patch_cases": 9,
+          "clarification_cases": 1,
+          "patches_generated": {
+            "num": 4,
+            "den": 9,
+            "rate": 0.4444
+          },
+          "patches_valid_and_applied": {
+            "num": 4,
+            "den": 9,
+            "rate": 0.4444
+          },
+          "reproduction_pass_after_patch": {
+            "num": 4,
+            "den": 9,
+            "rate": 0.4444
+          },
+          "regression_pass_after_patch": {
+            "num": 4,
+            "den": 9,
+            "rate": 0.4444
+          },
+          "hidden_validation_pass": {
+            "num": 4,
+            "den": 9,
+            "rate": 0.4444
+          },
+          "overfit_patches": {
+            "num": 0,
+            "den": 4,
+            "rate": 0.0
+          },
+          "correct_clarifications": {
+            "num": 1,
+            "den": 1,
+            "rate": 1.0
+          },
+          "environment_failures": {
+            "num": 0,
+            "den": 10,
+            "rate": 0.0
+          },
+          "median_runtime_s": 4.59,
+          "total_runtime_s": 43.2,
+          "categories": {
+            "correct_clarification": 1,
+            "no_candidate_passed": 5,
+            "passed_hidden_validation": 4
+          }
+        }
+      }
+    }
+  },
+  "finished_at": "2026-12-04T14:19:05.171127+00:00"
+}

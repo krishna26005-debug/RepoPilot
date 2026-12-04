@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "case_id": "TK-006",
+  "repository": "textkit",
+  "title": "CSV parsing is broken for some of our files",
+  "body": "Some CSV exports from our partners don't parse correctly with textkit. Can you fix the CSV\nparser?\n",
+  "reproduction_steps": [],
+  "expected_behavior": "Ambiguous: no failing input, expected output or file format is given.",
+  "has_reproduction_test": false
+}

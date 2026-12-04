@@ -1,0 +1,493 @@
+{
+ "schema_version": 1,
+ "run_id": "run-20261204141703-f3ac44",
+ "created_at": "2026-12-04T14:17:03.731+00:00",
+ "finished_at": "2026-12-04T14:17:03.901+00:00",
+ "execution_mode": "offline_deterministic",
+ "recorded": true,
+ "case_id": "TK-006",
+ "source": "benchmark",
+ "issue": {
+  "case_id": "TK-006",
+  "title": "CSV parsing is broken for some of our files",
+  "body": "Some CSV exports from our partners don't parse correctly with textkit. Can you fix the CSV\nparser?\n",
+  "reproduction_steps": [],
+  "expected_behavior": "Ambiguous: no failing input, expected output or file format is given.",
+  "reproduction_test": null
+ },
+ "strategy": {
+  "name": "template_search",
+  "label": "Template-based search repair (deterministic, no LLM)",
+  "uses_model": false,
+  "operators": [
+   "cmp",
+   "bool",
+   "arith",
+   "const",
+   "not"
+  ],
+  "top_k_files": 3
+ },
+ "retriever": "keyword_baseline",
+ "status": "needs_clarification",
+ "status_history": [
+  {
+   "status": "created",
+   "at": "2026-12-04T14:17:03.731+00:00"
+  },
+  {
+   "status": "preparing",
+   "at": "2026-12-04T14:17:03.731+00:00",
+   "detail": ""
+  },
+  {
+   "status": "retrieving",
+   "at": "2026-12-04T14:17:03.878+00:00",
+   "detail": ""
+  },
+  {
+   "status": "planning",
+   "at": "2026-12-04T14:17:03.901+00:00",
+   "detail": ""
+  },
+  {
+   "status": "patching",
+   "at": "2026-12-04T14:17:03.901+00:00",
+   "detail": ""
+  },
+  {
+   "status": "needs_clarification",
+   "at": "2026-12-04T14:17:03.901+00:00",
+   "detail": "This strategy needs a failing reproduction test to validate a fix. Please provide a minimal failing example: the exact input, the observed output and the expected output."
+  }
+ ],
+ "outcome": "needs_clarification",
+ "outcome_detail": "This strategy needs a failing reproduction test to validate a fix. Please provide a minimal failing example: the exact input, the observed output and the expected output.",
+ "repository": {
+  "name": "textkit",
+  "kind": "sample",
+  "base_commit": "4f63c42de599c7adc19a71b71d3cfcf12a40392d",
+  "files_total": 12,
+  "files_included": 12,
+  "files_excluded": 0,
+  "excluded_examples": []
+ },
+ "workspace": {
+  "run_id": "run-20261204141703-f3ac44",
+  "path_name": "run-20261204141703-f3ac44",
+  "base_commit": "4f63c42de599c7adc19a71b71d3cfcf12a40392d",
+  "created_at": "2026-12-04T14:17:03.875728+00:00",
+  "state": "active",
+  "isolation": "git worktree (file isolation only)"
+ },
+ "index": {
+  "files_indexed": 12,
+  "python_modules": 11,
+  "test_modules": 5,
+  "symbols": 23,
+  "classes": 0,
+  "functions": 23,
+  "methods": 0,
+  "chunks": 35,
+  "parse_errors": [],
+  "test_links": 5,
+  "skipped": 0,
+  "build_seconds": 0.029
+ },
+ "retrieval": {
+  "retriever": "keyword_baseline",
+  "files": [
+   {
+    "path": "textkit/csvtools.py",
+    "score": 6.0,
+    "rank": 1,
+    "reasons": [
+     "6 keyword hits (parse, csv, parsing)"
+    ]
+   },
+   {
+    "path": "textkit/__init__.py",
+    "score": 1.0,
+    "rank": 2,
+    "reasons": [
+     "1 keyword hits (textkit)"
+    ]
+   }
+  ],
+  "symbols": [],
+  "tests": [
+   {
+    "path": "tests/test_csvtools.py",
+    "score": 11.0,
+    "rank": 1,
+    "reasons": [
+     "11 keyword hits (parse, csv, textkit)"
+    ]
+   },
+   {
+    "path": "tests/test_slugify.py",
+    "score": 1.0,
+    "rank": 2,
+    "reasons": [
+     "1 keyword hits (textkit)"
+    ]
+   },
+   {
+    "path": "tests/test_stats.py",
+    "score": 1.0,
+    "rank": 3,
+    "reasons": [
+     "1 keyword hits (textkit)"
+    ]
+   },
+   {
+    "path": "tests/test_truncate.py",
+    "score": 1.0,
+    "rank": 4,
+    "reasons": [
+     "1 keyword hits (textkit)"
+    ]
+   },
+   {
+    "path": "tests/test_wrap.py",
+    "score": 1.0,
+    "rank": 5,
+    "reasons": [
+     "1 keyword hits (textkit)"
+    ]
+   }
+  ],
+  "context": [
+   {
+    "path": "textkit/csvtools.py",
+    "start_line": 1,
+    "end_line": 32,
+    "label": "whole file (truncated to budget)",
+    "text": "   1 | \"\"\"Minimal CSV row parsing with quoted fields.\"\"\"\n   2 | \n   3 | from typing import List\n   4 | \n   5 | \n   6 | def parse_row(line: str, delimiter: str = \",\") -> List[str]:\n   7 |     fields, current, in_quotes, i = [], [], False, 0\n   8 |     while i < len(line):\n   9 |         ch = line[i]\n  10 |         if in_quotes:\n  11 |             if ch == '\"' and i + 1 < len(line) and line[i + 1] == '\"':\n  12 |                 current.append('\"')\n  13 |                 i += 1\n  14 |             elif ch == '\"':\n  15 |                 in_quotes = False\n  16 |             else:\n  17 |                 current.append(ch)\n  18 |         elif ch == '\"':\n  19 |             in_quotes = True\n  20 |         elif ch == delimiter:\n  21 |             fields.append(\"\".join(current))\n  22 |             current = []\n  23 |         else:\n  24 |             current.append(ch)\n  25 |         i += 1\n  26 |     fields.append(\"\".join(current))\n  27 |     return fields\n  28 | \n  29 | \n  30 | def parse_csv(text: str, delimiter: str = \",\") -> List[List[str]]:\n  31 |     return [parse_row(line, delimiter) for line in text.splitlines() if line.strip()]\n  32 | "
+   },
+   {
+    "path": "textkit/__init__.py",
+    "start_line": 1,
+    "end_line": 2,
+    "label": "whole file (truncated to budget)",
+    "text": "   1 | \"\"\"textkit: small text utilities (RepoPilot benchmark fixture).\"\"\"\n   2 | "
+   }
+  ],
+  "query_terms": [
+   "csv",
+   "parsing",
+   "broken",
+   "files",
+   "exports",
+   "partners",
+   "don",
+   "parse",
+   "correctly",
+   "textkit",
+   "parser",
+   "ambiguous",
+   "failing",
+   "input",
+   "output",
+   "file",
+   "format",
+   "given"
+  ],
+  "seconds": 0.00034039997262880206,
+  "context_chars": 1230,
+  "approx_tokens": 307,
+  "approx_tokens_method": "characters/4 heuristic (no tokenizer)"
+ },
+ "plan": {
+  "generated_by": "deterministic template (no model)",
+  "steps": [
+   "No reproduction test supplied: the fix cannot be validated against a failing test.",
+   "Investigate the top-ranked files: `textkit/csvtools.py`, `textkit/__init__.py`.",
+   "Generate a candidate patch with: Template-based search repair (deterministic, no LLM).",
+   "Validate the patch: format, paths inside the workspace, protected files, size limits.",
+   "Apply it in the isolated worktree and run the reproduction test plus `python -m pytest -q tests` in the sandbox.",
+   "Stop for human review. Nothing is merged or pushed."
+  ],
+  "hypotheses": []
+ },
+ "reproduction": [],
+ "proposal": {
+  "status": "needs_clarification",
+  "rationale": "",
+  "question": "This strategy needs a failing reproduction test to validate a fix. Please provide a minimal failing example: the exact input, the observed output and the expected output.",
+  "metadata": {
+   "reason": "no reproduction test supplied"
+  },
+  "usage": {}
+ },
+ "patch": {
+  "attempts": []
+ },
+ "tests_after": [],
+ "review": {
+  "status": "not_requested",
+  "history": []
+ },
+ "sandbox": {
+  "runtime": "docker",
+  "image": "repopilot-sandbox:1",
+  "network": "none",
+  "user": "10001:10001",
+  "read_only_rootfs": true,
+  "tmpfs": "/tmp (128m)",
+  "memory": "512m",
+  "cpus": "1",
+  "pids_limit": 128,
+  "capabilities": "all dropped",
+  "no_new_privileges": true,
+  "host_mounts": "none",
+  "env_passed": "none",
+  "docker_socket": "not mounted"
+ },
+ "usage": {},
+ "timings": {
+  "total_s": 0.179,
+  "steps_s": {
+   "ingest": 0.049,
+   "create_workspace": 0.093,
+   "index": 0.029,
+   "retrieve": 0.001,
+   "propose_patch": 0.0
+  }
+ },
+ "limitations": [
+  "Passing the reproduction and regression tests is evidence about those tests only; it does not prove the patch is correct.",
+  "A git worktree isolates files, not execution. Tests ran in a Docker container with network disabled; container isolation is not a guarantee against every attack.",
+  "Nothing is merged or pushed. Review decisions are recorded locally only."
+ ],
+ "trace": [
+  {
+   "seq": 1,
+   "ts": "2026-12-04T14:17:03.731+00:00",
+   "t_ms": 0.1,
+   "step": "workflow",
+   "kind": "run_started",
+   "data": {
+    "run_id": "run-20261204141703-f3ac44",
+    "case_id": "TK-006",
+    "strategy": "template_search",
+    "retriever": "keyword_baseline",
+    "execution_mode": "offline_deterministic"
+   }
+  },
+  {
+   "seq": 2,
+   "ts": "2026-12-04T14:17:03.731+00:00",
+   "t_ms": 0.9,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "preparing",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 3,
+   "ts": "2026-12-04T14:17:03.731+00:00",
+   "t_ms": 1.0,
+   "step": "ingest",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 4,
+   "ts": "2026-12-04T14:17:03.782+00:00",
+   "t_ms": 50.3,
+   "step": "ingest",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0492,
+    "summary": {
+     "base_commit": "4f63c42de599c7adc19a71b71d3cfcf12a40392d",
+     "files_included": 12
+    }
+   }
+  },
+  {
+   "seq": 5,
+   "ts": "2026-12-04T14:17:03.782+00:00",
+   "t_ms": 50.8,
+   "step": "create_workspace",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 6,
+   "ts": "2026-12-04T14:17:03.875+00:00",
+   "t_ms": 143.4,
+   "step": "create_workspace",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0926,
+    "summary": {
+     "workspace": "run-20261204141703-f3ac44"
+    }
+   }
+  },
+  {
+   "seq": 7,
+   "ts": "2026-12-04T14:17:03.878+00:00",
+   "t_ms": 144.2,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "retrieving",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 8,
+   "ts": "2026-12-04T14:17:03.878+00:00",
+   "t_ms": 144.4,
+   "step": "index",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 9,
+   "ts": "2026-12-04T14:17:03.901+00:00",
+   "t_ms": 173.6,
+   "step": "index",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0291,
+    "summary": {
+     "files_indexed": 12,
+     "symbols": 23,
+     "test_links": 5
+    }
+   }
+  },
+  {
+   "seq": 10,
+   "ts": "2026-12-04T14:17:03.901+00:00",
+   "t_ms": 173.9,
+   "step": "retrieve",
+   "kind": "step_started",
+   "data": {
+    "retriever": "keyword_baseline"
+   }
+  },
+  {
+   "seq": 11,
+   "ts": "2026-12-04T14:17:03.901+00:00",
+   "t_ms": 174.7,
+   "step": "retrieve",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0005,
+    "summary": {
+     "top_files": [
+      "textkit/csvtools.py",
+      "textkit/__init__.py"
+     ],
+     "context_chars": 1230,
+     "seconds": 0.0003
+    }
+   }
+  },
+  {
+   "seq": 12,
+   "ts": "2026-12-04T14:17:03.901+00:00",
+   "t_ms": 175.5,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "planning",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 13,
+   "ts": "2026-12-04T14:17:03.901+00:00",
+   "t_ms": 175.7,
+   "step": "planning",
+   "kind": "plan",
+   "data": {
+    "generated_by": "deterministic template (no model)",
+    "steps": [
+     "No reproduction test supplied: the fix cannot be validated against a failing test.",
+     "Investigate the top-ranked files: `textkit/csvtools.py`, `textkit/__init__.py`.",
+     "Generate a candidate patch with: Template-based search repair (deterministic, no LLM).",
+     "Validate the patch: format, paths inside the workspace, protected files, size limits.",
+     "Apply it in the isolated worktree and run the reproduction test plus `python -m pytest -q tests` in the sandbox.",
+     "Stop for human review. Nothing is merged or pushed."
+    ],
+    "hypotheses": []
+   }
+  },
+  {
+   "seq": 14,
+   "ts": "2026-12-04T14:17:03.901+00:00",
+   "t_ms": 177.7,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "patching",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 15,
+   "ts": "2026-12-04T14:17:03.901+00:00",
+   "t_ms": 178.0,
+   "step": "propose_patch",
+   "kind": "step_started",
+   "data": {
+    "strategy": "template_search"
+   }
+  },
+  {
+   "seq": 16,
+   "ts": "2026-12-04T14:17:03.901+00:00",
+   "t_ms": 178.2,
+   "step": "propose_patch",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0,
+    "summary": {
+     "status": "needs_clarification"
+    }
+   }
+  },
+  {
+   "seq": 17,
+   "ts": "2026-12-04T14:17:03.901+00:00",
+   "t_ms": 178.8,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "needs_clarification",
+    "detail": "This strategy needs a failing reproduction test to validate a fix. Please provide a minimal failing example: the exact input, the observed output and the expected output."
+   }
+  },
+  {
+   "seq": 18,
+   "ts": "2026-12-04T14:17:03.901+00:00",
+   "t_ms": 179.4,
+   "step": "workflow",
+   "kind": "run_finished",
+   "data": {
+    "outcome": "needs_clarification",
+    "status": "needs_clarification",
+    "total_s": 0.179
+   }
+  }
+ ],
+ "recorded_from": {
+  "experiment_id": "exp-20261204T141544Z",
+  "config": "baseline",
+  "hidden_validation": null,
+  "evaluation_category": "correct_clarification"
+ }
+}

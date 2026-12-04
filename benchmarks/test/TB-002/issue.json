@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "case_id": "TB-002",
+  "repository": "taskboard",
+  "title": "Each page returns one fewer item than page_size",
+  "body": "With 45 tasks and page_size=20, page 1 contains 19 tasks, and the 20th task never appears on\nany page. Pagination should return exactly page_size items on every full page.\n",
+  "reproduction_steps": [
+    "paginate(list(range(45)), page=1, page_size=20)",
+    "Observe 19 items"
+  ],
+  "expected_behavior": "Full pages contain page_size items and every item appears exactly once.",
+  "has_reproduction_test": true
+}

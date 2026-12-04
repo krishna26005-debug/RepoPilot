@@ -1,0 +1,1166 @@
+{
+ "schema_version": 1,
+ "run_id": "run-20261204141647-322b00",
+ "created_at": "2026-12-04T14:16:47.878+00:00",
+ "finished_at": "2026-12-04T14:16:52.576+00:00",
+ "execution_mode": "offline_deterministic",
+ "recorded": true,
+ "case_id": "TB-004",
+ "source": "benchmark",
+ "issue": {
+  "case_id": "TB-004",
+  "title": "Filtering the task list by status returns the wrong tasks",
+  "body": "`GET /tasks?status=done` returns every task that is *not* done. Without a filter the list\nis correct. We expected only tasks whose status equals the filter value.\n",
+  "reproduction_steps": [
+   "Add tasks with statuses todo, doing, done",
+   "list_tasks(store, {'status': 'done'})",
+   "Observe todo/doing tasks returned"
+  ],
+  "expected_behavior": "Only tasks matching the status filter are returned.",
+  "reproduction_test": "from taskboard.handlers import list_tasks\nfrom taskboard.store import InMemoryTaskStore\n\n\ndef test_status_filter_returns_matching_tasks():\n    store = InMemoryTaskStore()\n    store.add(\"a\", \"todo\")\n    store.add(\"b\", \"done\")\n    body = list_tasks(store, {\"status\": \"done\"}).body\n    assert [t[\"title\"] for t in body[\"items\"]] == [\"b\"]\n"
+ },
+ "strategy": {
+  "name": "template_search",
+  "label": "Template-based search repair (deterministic, no LLM)",
+  "uses_model": false,
+  "operators": [
+   "cmp",
+   "bool",
+   "arith",
+   "const",
+   "not"
+  ],
+  "top_k_files": 3
+ },
+ "retriever": "keyword_baseline",
+ "status": "awaiting_review",
+ "status_history": [
+  {
+   "status": "created",
+   "at": "2026-12-04T14:16:47.878+00:00"
+  },
+  {
+   "status": "preparing",
+   "at": "2026-12-04T14:16:47.878+00:00",
+   "detail": ""
+  },
+  {
+   "status": "retrieving",
+   "at": "2026-12-04T14:16:48.032+00:00",
+   "detail": ""
+  },
+  {
+   "status": "planning",
+   "at": "2026-12-04T14:16:48.070+00:00",
+   "detail": ""
+  },
+  {
+   "status": "reproducing",
+   "at": "2026-12-04T14:16:48.074+00:00",
+   "detail": ""
+  },
+  {
+   "status": "patching",
+   "at": "2026-12-04T14:16:48.565+00:00",
+   "detail": ""
+  },
+  {
+   "status": "validating",
+   "at": "2026-12-04T14:16:51.915+00:00",
+   "detail": ""
+  },
+  {
+   "status": "testing",
+   "at": "2026-12-04T14:16:51.949+00:00",
+   "detail": ""
+  },
+  {
+   "status": "awaiting_review",
+   "at": "2026-12-04T14:16:52.576+00:00",
+   "detail": "all allow-listed tests passed in the sandbox"
+  }
+ ],
+ "outcome": "patch_ready_for_review",
+ "outcome_detail": "Patch applied in the isolated workspace; reproduction and regression tests passed in the sandbox. Awaiting human review.",
+ "repository": {
+  "name": "taskboard",
+  "kind": "sample",
+  "base_commit": "2262f8c2c19c9701bd45aa04b273bbb5dac13238",
+  "files_total": 14,
+  "files_included": 14,
+  "files_excluded": 0,
+  "excluded_examples": []
+ },
+ "workspace": {
+  "run_id": "run-20261204141647-322b00",
+  "path_name": "run-20261204141647-322b00",
+  "base_commit": "2262f8c2c19c9701bd45aa04b273bbb5dac13238",
+  "created_at": "2026-12-04T14:16:48.032984+00:00",
+  "state": "active",
+  "isolation": "git worktree (file isolation only)"
+ },
+ "index": {
+  "files_indexed": 14,
+  "python_modules": 13,
+  "test_modules": 5,
+  "symbols": 35,
+  "classes": 5,
+  "functions": 24,
+  "methods": 6,
+  "chunks": 49,
+  "parse_errors": [],
+  "test_links": 6,
+  "skipped": 0,
+  "build_seconds": 0.0333
+ },
+ "retrieval": {
+  "retriever": "keyword_baseline",
+  "files": [
+   {
+    "path": "taskboard/handlers.py",
+    "score": 96.0,
+    "rank": 1,
+    "reasons": [
+     "96 keyword hits (task, store, status, tasks, get, inmemorytaskstore)"
+    ]
+   },
+   {
+    "path": "taskboard/store.py",
+    "score": 48.0,
+    "rank": 2,
+    "reasons": [
+     "48 keyword hits (task, tasks, def, list, status, get)"
+    ]
+   },
+   {
+    "path": "taskboard/router.py",
+    "score": 45.0,
+    "rank": 3,
+    "reasons": [
+     "45 keyword hits (task, store, handlers, tasks, import, get)"
+    ]
+   },
+   {
+    "path": "taskboard/models.py",
+    "score": 40.0,
+    "rank": 4,
+    "reasons": [
+     "40 keyword hits (title, status, task, list, get, statuses)"
+    ]
+   },
+   {
+    "path": "taskboard/http.py",
+    "score": 10.0,
+    "rank": 5,
+    "reasons": [
+     "10 keyword hits (status, def, import, body)"
+    ]
+   },
+   {
+    "path": "taskboard/pagination.py",
+    "score": 10.0,
+    "rank": 6,
+    "reasons": [
+     "10 keyword hits (items, list, import, def)"
+    ]
+   },
+   {
+    "path": "taskboard/__init__.py",
+    "score": 3.0,
+    "rank": 7,
+    "reasons": [
+     "3 keyword hits (task, taskboard)"
+    ]
+   },
+   {
+    "path": "taskboard/auth.py",
+    "score": 3.0,
+    "rank": 8,
+    "reasons": [
+     "3 keyword hits (get, import, def)"
+    ]
+   }
+  ],
+  "symbols": [],
+  "tests": [
+   {
+    "path": "tests/test_handlers.py",
+    "score": 64.0,
+    "rank": 1,
+    "reasons": [
+     "64 keyword hits (task, store, assert, status, def, list)"
+    ]
+   },
+   {
+    "path": "tests/test_router.py",
+    "score": 29.0,
+    "rank": 2,
+    "reasons": [
+     "29 keyword hits (store, task, status, get, def, assert)"
+    ]
+   },
+   {
+    "path": "tests/conftest.py",
+    "score": 20.0,
+    "rank": 3,
+    "reasons": [
+     "20 keyword hits (store, task, add, tasks, import, inmemorytaskstore)"
+    ]
+   },
+   {
+    "path": "tests/test_models.py",
+    "score": 20.0,
+    "rank": 4,
+    "reasons": [
+     "20 keyword hits (task, status, def, assert, title, doing)"
+    ]
+   },
+   {
+    "path": "tests/test_pagination.py",
+    "score": 13.0,
+    "rank": 5,
+    "reasons": [
+     "13 keyword hits (def, assert, list, import, task, taskboard)"
+    ]
+   }
+  ],
+  "context": [
+   {
+    "path": "taskboard/handlers.py",
+    "start_line": 1,
+    "end_line": 44,
+    "label": "whole file (truncated to budget)",
+    "text": "   1 | \"\"\"HTTP handlers for the task API.\"\"\"\n   2 | \n   3 | from .http import Response, json_error\n   4 | from .models import VALID_STATUSES, validate_task_payload\n   5 | from .pagination import PaginationError, paginate\n   6 | from .store import InMemoryTaskStore\n   7 | \n   8 | \n   9 | def get_task(store: InMemoryTaskStore, task_id: int) -> Response:\n  10 |     task = store.get(task_id)\n  11 |     if task is None:\n  12 |         return json_error(404, f\"task {task_id} not found\")\n  13 |     return Response(200, task.to_dict())\n  14 | \n  15 | \n  16 | def create_task(store: InMemoryTaskStore, body) -> Response:\n  17 |     errors = validate_task_payload(body)\n  18 |     if errors:\n  19 |         return json_error(422, \"invalid task\", errors)\n  20 |     task = store.add(body[\"title\"].strip(), body.get(\"status\", \"todo\"), body.get(\"priority\", 3))\n  21 |     return Response(201, task.to_dict())\n  22 | \n  23 | \n  24 | def list_tasks(store: InMemoryTaskStore, query: dict) -> Response:\n  25 |     status = query.get(\"status\")\n  26 |     if status is not None and status not in VALID_STATUSES:\n  27 |         return json_error(400, f\"unknown status filter: {status}\")\n  28 |     tasks = [t for t in store.all() if status is None or t.status != status]\n  29 |     try:\n  30 |         page = paginate(\n  31 |             [t.to_dict() for t in tasks],\n  32 |             int(query.get(\"page\", 1)),\n  33 |             int(query.get(\"page_size\", 20)),\n  34 |         )\n  35 |     except (PaginationError, ValueError) as exc:\n  36 |         return json_error(400, str(exc))\n  37 |     return Response(200, page)\n  38 | \n  39 | \n  40 | def delete_task(store: InMemoryTaskStore, task_id: int) -> Response:\n  41 |     if not store.delete(task_id):\n  42 |         return json_error(404, f\"task {task_id} not found\")\n  43 |     return Response(204, None)\n  44 | "
+   },
+   {
+    "path": "taskboard/store.py",
+    "start_line": 1,
+    "end_line": 27,
+    "label": "whole file (truncated to budget)",
+    "text": "   1 | \"\"\"In-memory task storage.\"\"\"\n   2 | \n   3 | from typing import Dict, List, Optional\n   4 | \n   5 | from .models import Task\n   6 | \n   7 | \n   8 | class InMemoryTaskStore:\n   9 |     def __init__(self):\n  10 |         self._tasks: Dict[int, Task] = {}\n  11 |         self._next_id = 1\n  12 | \n  13 |     def add(self, title: str, status: str = \"todo\", priority: int = 3) -> Task:\n  14 |         task = Task(self._next_id, title, status, priority)\n  15 |         self._tasks[task.id] = task\n  16 |         self._next_id += 1\n  17 |         return task\n  18 | \n  19 |     def get(self, task_id: int) -> Optional[Task]:\n  20 |         return self._tasks.get(task_id)\n  21 | \n  22 |     def all(self) -> List[Task]:\n  23 |         return [self._tasks[k] for k in sorted(self._tasks)]\n  24 | \n  25 |     def delete(self, task_id: int) -> bool:\n  26 |         return self._tasks.pop(task_id, None) is not None\n  27 | "
+   },
+   {
+    "path": "taskboard/router.py",
+    "start_line": 1,
+    "end_line": 28,
+    "label": "whole file (truncated to budget)",
+    "text": "   1 | \"\"\"Tiny regex router dispatching requests to handlers.\"\"\"\n   2 | \n   3 | import re\n   4 | \n   5 | from . import handlers\n   6 | from .http import Request, Response, json_error\n   7 | from .store import InMemoryTaskStore\n   8 | \n   9 | _TASK_ID = re.compile(r\"^/tasks/(\\d+)$\")\n  10 | \n  11 | \n  12 | def dispatch(store: InMemoryTaskStore, request: Request) -> Response:\n  13 |     if request.path == \"/tasks\":\n  14 |         if request.method == \"GET\":\n  15 |             return handlers.list_tasks(store, request.query)\n  16 |         if request.method == \"POST\":\n  17 |             return handlers.create_task(store, request.body)\n  18 |         return json_error(405, \"method not allowed\")\n  19 |     match = _TASK_ID.match(request.path)\n  20 |     if match:\n  21 |         task_id = int(match.group(1))\n  22 |         if request.method == \"GET\":\n  23 |             return handlers.get_task(store, task_id)\n  24 |         if request.method == \"DELETE\":\n  25 |             return handlers.delete_task(store, task_id)\n  26 |         return json_error(405, \"method not allowed\")\n  27 |     return json_error(404, \"route not found\")\n  28 | "
+   }
+  ],
+  "query_terms": [
+   "filtering",
+   "task",
+   "list",
+   "status",
+   "wrong",
+   "tasks",
+   "get",
+   "without",
+   "filter",
+   "correct",
+   "whose",
+   "equals",
+   "add",
+   "statuses",
+   "todo",
+   "doing",
+   "list_tasks",
+   "store",
+   "observe",
+   "matching",
+   "taskboard",
+   "handlers",
+   "import",
+   "inmemorytaskstore",
+   "def",
+   "test_status_filter_returns_matching_tasks",
+   "body",
+   "assert",
+   "title",
+   "items"
+  ],
+  "seconds": 0.0008076999802142382,
+  "context_chars": 3920,
+  "approx_tokens": 980,
+  "approx_tokens_method": "characters/4 heuristic (no tokenizer)"
+ },
+ "plan": {
+  "generated_by": "deterministic template (no model)",
+  "steps": [
+   "Reproduce the issue in the sandbox with `python -m pytest -q repopilot_checks/test_repro_issue.py` (must fail first).",
+   "Investigate the top-ranked files: `taskboard/handlers.py`, `taskboard/store.py`, `taskboard/router.py`.",
+   "Generate a candidate patch with: Template-based search repair (deterministic, no LLM).",
+   "Validate the patch: format, paths inside the workspace, protected files, size limits.",
+   "Apply it in the isolated worktree and run the reproduction test plus `python -m pytest -q tests` in the sandbox.",
+   "Stop for human review. Nothing is merged or pushed."
+  ],
+  "hypotheses": []
+ },
+ "reproduction": [
+  {
+   "command_id": "reproduction",
+   "kind": "reproduction",
+   "phase": "before_patch",
+   "command": "python -m pytest -q repopilot_checks/test_repro_issue.py",
+   "status": "failed",
+   "exit_code": 1,
+   "started_at": "2026-12-04T14:16:48.354306+00:00",
+   "ended_at": "2026-12-04T14:16:48.509310+00:00",
+   "duration_s": 0.155,
+   "counts": {
+    "passed": 0,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0
+   },
+   "tests": [
+    {
+     "name": "test_status_filter_returns_matching_tasks",
+     "classname": "repopilot_checks.test_repro_issue",
+     "outcome": "failed",
+     "message": "AssertionError: assert ['a'] == ['b']\n  \n  At index 0 diff: 'a' != 'b'\n  Use -v to get more diff",
+     "time": 0.0
+    }
+   ],
+   "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__________________ test_status_filter_returns_matching_tasks ___________________\n\n    def test_status_filter_returns_matching_tasks():\n        store = InMemoryTaskStore()\n        store.add(\"a\", \"todo\")\n        store.add(\"b\", \"done\")\n        body = list_tasks(store, {\"status\": \"done\"}).body\n>       assert [t[\"title\"] for t in body[\"items\"]] == [\"b\"]\nE       AssertionError: assert ['a'] == ['b']\nE         \nE         At index 0 diff: 'a' != 'b'\nE         Use -v to get more diff\n\nrepopilot_checks/test_repro_issue.py:10: AssertionError\n--------------- generated xml file: /tmp/rp-out/reproduction.xml ---------------\n1 failed in 0.01s\n",
+   "stderr": "",
+   "detail": "",
+   "environment": {
+    "runtime": "docker",
+    "image": "repopilot-sandbox:1",
+    "network": "none",
+    "user": "10001:10001",
+    "read_only_rootfs": true,
+    "tmpfs": "/tmp (128m)",
+    "memory": "512m",
+    "cpus": "1",
+    "pids_limit": 128,
+    "capabilities": "all dropped",
+    "no_new_privileges": true,
+    "host_mounts": "none",
+    "env_passed": "none",
+    "docker_socket": "not mounted",
+    "container": "repopilot-f4af7468d7fb",
+    "python": "3.11.18",
+    "uid": 10001
+   }
+  }
+ ],
+ "proposal": {
+  "status": "proposed",
+  "rationale": "Candidate m019 (cmp:!=->==) in `list_tasks` line 28 made the reproduction test and the existing test suite pass in the sandbox: `tasks = [t for t in store.all() if status is None or t.status != status]` \u2192 `tasks = [t for t in store.all() if status is None or t.status == status]`. Passing these tests does not prove the change is the intended fix.",
+  "question": "",
+  "metadata": {
+   "candidates_generated": 52,
+   "candidates_evaluated": 19,
+   "functions_considered": 10,
+   "search_seconds": 3.3,
+   "attempts": [
+    {
+     "id": "m001",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m002",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m003",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m004",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m005",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m006",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m007",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m008",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m009",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m010",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m011",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m012",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m013",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m014",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m015",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m016",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m017",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m018",
+     "applied": true,
+     "passed": false,
+     "failed_at": "reproduction"
+    },
+    {
+     "id": "m019",
+     "applied": true,
+     "passed": true,
+     "failed_at": null
+    }
+   ],
+   "chosen": {
+    "id": "m019",
+    "path": "taskboard/handlers.py",
+    "symbol": "list_tasks",
+    "line": 28,
+    "operator": "cmp:!=->==",
+    "before": "tasks = [t for t in store.all() if status is None or t.status != status]",
+    "after": "tasks = [t for t in store.all() if status is None or t.status == status]"
+   }
+  },
+  "usage": {}
+ },
+ "patch": {
+  "attempts": [
+   {
+    "attempt": 1,
+    "diff": "diff --git a/taskboard/handlers.py b/taskboard/handlers.py\n--- a/taskboard/handlers.py\n+++ b/taskboard/handlers.py\n@@ -25,7 +25,7 @@\n     status = query.get(\"status\")\n     if status is not None and status not in VALID_STATUSES:\n         return json_error(400, f\"unknown status filter: {status}\")\n-    tasks = [t for t in store.all() if status is None or t.status != status]\n+    tasks = [t for t in store.all() if status is None or t.status == status]\n     try:\n         page = paginate(\n             [t.to_dict() for t in tasks],\n",
+    "validation": {
+     "ok": true,
+     "errors": [],
+     "files": [
+      "taskboard/handlers.py"
+     ],
+     "added": 1,
+     "removed": 1
+    },
+    "tests": [
+     {
+      "id": "reproduction",
+      "status": "passed"
+     },
+     {
+      "id": "regression",
+      "status": "passed"
+     }
+    ]
+   }
+  ],
+  "diff": "diff --git a/taskboard/handlers.py b/taskboard/handlers.py\nindex 800076c..4dd08e9 100644\n--- a/taskboard/handlers.py\n+++ b/taskboard/handlers.py\n@@ -25,7 +25,7 @@ def list_tasks(store: InMemoryTaskStore, query: dict) -> Response:\n     status = query.get(\"status\")\n     if status is not None and status not in VALID_STATUSES:\n         return json_error(400, f\"unknown status filter: {status}\")\n-    tasks = [t for t in store.all() if status is None or t.status != status]\n+    tasks = [t for t in store.all() if status is None or t.status == status]\n     try:\n         page = paginate(\n             [t.to_dict() for t in tasks],\n",
+  "files": [
+   "taskboard/handlers.py"
+  ],
+  "added": 1,
+  "removed": 1,
+  "validation": {
+   "ok": true,
+   "errors": [],
+   "files": [
+    "taskboard/handlers.py"
+   ],
+   "added": 1,
+   "removed": 1
+  },
+  "base_commit": "2262f8c2c19c9701bd45aa04b273bbb5dac13238"
+ },
+ "tests_after": [
+  {
+   "command_id": "reproduction",
+   "kind": "reproduction",
+   "phase": "after_patch",
+   "command": "python -m pytest -q repopilot_checks/test_repro_issue.py",
+   "status": "passed",
+   "exit_code": 0,
+   "started_at": "2026-12-04T14:16:52.207390+00:00",
+   "ended_at": "2026-12-04T14:16:52.349006+00:00",
+   "duration_s": 0.142,
+   "counts": {
+    "passed": 1,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+   },
+   "tests": [
+    {
+     "name": "test_status_filter_returns_matching_tasks",
+     "classname": "repopilot_checks.test_repro_issue",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    }
+   ],
+   "stdout": ".                                                                        [100%]\n--------------- generated xml file: /tmp/rp-out/reproduction.xml ---------------\n1 passed in 0.01s\n",
+   "stderr": "",
+   "detail": "",
+   "environment": {
+    "runtime": "docker",
+    "image": "repopilot-sandbox:1",
+    "network": "none",
+    "user": "10001:10001",
+    "read_only_rootfs": true,
+    "tmpfs": "/tmp (128m)",
+    "memory": "512m",
+    "cpus": "1",
+    "pids_limit": 128,
+    "capabilities": "all dropped",
+    "no_new_privileges": true,
+    "host_mounts": "none",
+    "env_passed": "none",
+    "docker_socket": "not mounted",
+    "container": "repopilot-43d9ac05e237",
+    "python": "3.11.18",
+    "uid": 10001
+   }
+  },
+  {
+   "command_id": "regression",
+   "kind": "regression",
+   "phase": "after_patch",
+   "command": "python -m pytest -q tests",
+   "status": "passed",
+   "exit_code": 0,
+   "started_at": "2026-12-04T14:16:52.349139+00:00",
+   "ended_at": "2026-12-04T14:16:52.499115+00:00",
+   "duration_s": 0.15,
+   "counts": {
+    "passed": 14,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+   },
+   "tests": [
+    {
+     "name": "test_get_existing_task",
+     "classname": "tests.test_handlers",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_create_task",
+     "classname": "tests.test_handlers",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_create_task_missing_title",
+     "classname": "tests.test_handlers",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_list_all",
+     "classname": "tests.test_handlers",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_delete",
+     "classname": "tests.test_handlers",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_valid_payload",
+     "classname": "tests.test_models",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_bad_status",
+     "classname": "tests.test_models",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_not_a_dict",
+     "classname": "tests.test_models",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_first_page",
+     "classname": "tests.test_pagination",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_bad_page",
+     "classname": "tests.test_pagination",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_empty",
+     "classname": "tests.test_pagination",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_route_not_found",
+     "classname": "tests.test_router",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_route_get_task",
+     "classname": "tests.test_router",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_method_not_allowed",
+     "classname": "tests.test_router",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    }
+   ],
+   "stdout": "..............                                                           [100%]\n---------------- generated xml file: /tmp/rp-out/regression.xml ----------------\n14 passed in 0.02s\n",
+   "stderr": "",
+   "detail": "",
+   "environment": {
+    "runtime": "docker",
+    "image": "repopilot-sandbox:1",
+    "network": "none",
+    "user": "10001:10001",
+    "read_only_rootfs": true,
+    "tmpfs": "/tmp (128m)",
+    "memory": "512m",
+    "cpus": "1",
+    "pids_limit": 128,
+    "capabilities": "all dropped",
+    "no_new_privileges": true,
+    "host_mounts": "none",
+    "env_passed": "none",
+    "docker_socket": "not mounted",
+    "container": "repopilot-43d9ac05e237",
+    "python": "3.11.18",
+    "uid": 10001
+   }
+  }
+ ],
+ "review": {
+  "status": "pending",
+  "history": []
+ },
+ "sandbox": {
+  "runtime": "docker",
+  "image": "repopilot-sandbox:1",
+  "network": "none",
+  "user": "10001:10001",
+  "read_only_rootfs": true,
+  "tmpfs": "/tmp (128m)",
+  "memory": "512m",
+  "cpus": "1",
+  "pids_limit": 128,
+  "capabilities": "all dropped",
+  "no_new_privileges": true,
+  "host_mounts": "none",
+  "env_passed": "none",
+  "docker_socket": "not mounted"
+ },
+ "usage": {},
+ "timings": {
+  "total_s": 4.698,
+  "steps_s": {
+   "ingest": 0.045,
+   "create_workspace": 0.107,
+   "index": 0.033,
+   "retrieve": 0.001,
+   "reproduce": 0.489,
+   "propose_patch": 3.349,
+   "validate_patch": 0.002,
+   "apply_patch": 0.031,
+   "run_tests_after_patch": 0.625
+  }
+ },
+ "limitations": [
+  "Passing the reproduction and regression tests is evidence about those tests only; it does not prove the patch is correct.",
+  "A git worktree isolates files, not execution. Tests ran in a Docker container with network disabled; container isolation is not a guarantee against every attack.",
+  "Nothing is merged or pushed. Review decisions are recorded locally only."
+ ],
+ "trace": [
+  {
+   "seq": 1,
+   "ts": "2026-12-04T14:16:47.878+00:00",
+   "t_ms": 0.2,
+   "step": "workflow",
+   "kind": "run_started",
+   "data": {
+    "run_id": "run-20261204141647-322b00",
+    "case_id": "TB-004",
+    "strategy": "template_search",
+    "retriever": "keyword_baseline",
+    "execution_mode": "offline_deterministic"
+   }
+  },
+  {
+   "seq": 2,
+   "ts": "2026-12-04T14:16:47.878+00:00",
+   "t_ms": 2.3,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "preparing",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 3,
+   "ts": "2026-12-04T14:16:47.878+00:00",
+   "t_ms": 2.6,
+   "step": "ingest",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 4,
+   "ts": "2026-12-04T14:16:47.926+00:00",
+   "t_ms": 47.8,
+   "step": "ingest",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0451,
+    "summary": {
+     "base_commit": "2262f8c2c19c9701bd45aa04b273bbb5dac13238",
+     "files_included": 14
+    }
+   }
+  },
+  {
+   "seq": 5,
+   "ts": "2026-12-04T14:16:47.928+00:00",
+   "t_ms": 48.9,
+   "step": "create_workspace",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 6,
+   "ts": "2026-12-04T14:16:48.032+00:00",
+   "t_ms": 155.7,
+   "step": "create_workspace",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.1067,
+    "summary": {
+     "workspace": "run-20261204141647-322b00"
+    }
+   }
+  },
+  {
+   "seq": 7,
+   "ts": "2026-12-04T14:16:48.032+00:00",
+   "t_ms": 156.6,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "retrieving",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 8,
+   "ts": "2026-12-04T14:16:48.032+00:00",
+   "t_ms": 156.9,
+   "step": "index",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 9,
+   "ts": "2026-12-04T14:16:48.062+00:00",
+   "t_ms": 190.4,
+   "step": "index",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0334,
+    "summary": {
+     "files_indexed": 14,
+     "symbols": 35,
+     "test_links": 6
+    }
+   }
+  },
+  {
+   "seq": 10,
+   "ts": "2026-12-04T14:16:48.062+00:00",
+   "t_ms": 190.7,
+   "step": "retrieve",
+   "kind": "step_started",
+   "data": {
+    "retriever": "keyword_baseline"
+   }
+  },
+  {
+   "seq": 11,
+   "ts": "2026-12-04T14:16:48.070+00:00",
+   "t_ms": 192.0,
+   "step": "retrieve",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0011,
+    "summary": {
+     "top_files": [
+      "taskboard/handlers.py",
+      "taskboard/store.py",
+      "taskboard/router.py"
+     ],
+     "context_chars": 3920,
+     "seconds": 0.0008
+    }
+   }
+  },
+  {
+   "seq": 12,
+   "ts": "2026-12-04T14:16:48.070+00:00",
+   "t_ms": 193.1,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "planning",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 13,
+   "ts": "2026-12-04T14:16:48.070+00:00",
+   "t_ms": 193.4,
+   "step": "planning",
+   "kind": "plan",
+   "data": {
+    "generated_by": "deterministic template (no model)",
+    "steps": [
+     "Reproduce the issue in the sandbox with `python -m pytest -q repopilot_checks/test_repro_issue.py` (must fail first).",
+     "Investigate the top-ranked files: `taskboard/handlers.py`, `taskboard/store.py`, `taskboard/router.py`.",
+     "Generate a candidate patch with: Template-based search repair (deterministic, no LLM).",
+     "Validate the patch: format, paths inside the workspace, protected files, size limits.",
+     "Apply it in the isolated worktree and run the reproduction test plus `python -m pytest -q tests` in the sandbox.",
+     "Stop for human review. Nothing is merged or pushed."
+    ],
+    "hypotheses": []
+   }
+  },
+  {
+   "seq": 14,
+   "ts": "2026-12-04T14:16:48.074+00:00",
+   "t_ms": 195.4,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "reproducing",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 15,
+   "ts": "2026-12-04T14:16:48.074+00:00",
+   "t_ms": 195.7,
+   "step": "reproduce",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 16,
+   "ts": "2026-12-04T14:16:48.564+00:00",
+   "t_ms": 685.1,
+   "step": "reproduce",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.4894,
+    "summary": {
+     "status": "failed",
+     "exit_code": 1
+    }
+   }
+  },
+  {
+   "seq": 17,
+   "ts": "2026-12-04T14:16:48.565+00:00",
+   "t_ms": 685.5,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "patching",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 18,
+   "ts": "2026-12-04T14:16:48.565+00:00",
+   "t_ms": 685.8,
+   "step": "propose_patch",
+   "kind": "step_started",
+   "data": {
+    "strategy": "template_search"
+   }
+  },
+  {
+   "seq": 19,
+   "ts": "2026-12-04T14:16:48.578+00:00",
+   "t_ms": 710.9,
+   "step": "patching",
+   "kind": "tool_call",
+   "data": {
+    "tool": "generate_mutation_candidates",
+    "args": {
+     "files": [
+      "taskboard/handlers.py",
+      "taskboard/store.py",
+      "taskboard/router.py"
+     ],
+     "functions": 10,
+     "limit": 80
+    },
+    "result": {
+     "candidates": 52
+    }
+   }
+  },
+  {
+   "seq": 20,
+   "ts": "2026-12-04T14:16:51.913+00:00",
+   "t_ms": 4033.5,
+   "step": "patching",
+   "kind": "tool_call",
+   "data": {
+    "tool": "sandbox_candidate_search",
+    "args": {
+     "candidates": 52,
+     "commands": [
+      "python -m pytest -q repopilot_checks/test_repro_issue.py",
+      "python -m pytest -q tests"
+     ]
+    },
+    "result": {
+     "ok": true,
+     "evaluated": 19,
+     "first_passing": "m019",
+     "duration_s": 3.3,
+     "error": ""
+    }
+   }
+  },
+  {
+   "seq": 21,
+   "ts": "2026-12-04T14:16:51.914+00:00",
+   "t_ms": 4035.0,
+   "step": "propose_patch",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 3.3489,
+    "summary": {
+     "status": "proposed"
+    }
+   }
+  },
+  {
+   "seq": 22,
+   "ts": "2026-12-04T14:16:51.915+00:00",
+   "t_ms": 4035.8,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "validating",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 23,
+   "ts": "2026-12-04T14:16:51.915+00:00",
+   "t_ms": 4036.0,
+   "step": "validate_patch",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 24,
+   "ts": "2026-12-04T14:16:51.917+00:00",
+   "t_ms": 4037.7,
+   "step": "validate_patch",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0016,
+    "summary": {
+     "ok": true,
+     "errors": [],
+     "files": [
+      "taskboard/handlers.py"
+     ],
+     "added": 1,
+     "removed": 1
+    }
+   }
+  },
+  {
+   "seq": 25,
+   "ts": "2026-12-04T14:16:51.917+00:00",
+   "t_ms": 4038.2,
+   "step": "apply_patch",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 26,
+   "ts": "2026-12-04T14:16:51.949+00:00",
+   "t_ms": 4069.6,
+   "step": "apply_patch",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0313,
+    "summary": {
+     "files": [
+      "taskboard/handlers.py"
+     ]
+    }
+   }
+  },
+  {
+   "seq": 27,
+   "ts": "2026-12-04T14:16:51.949+00:00",
+   "t_ms": 4070.2,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "testing",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 28,
+   "ts": "2026-12-04T14:16:51.950+00:00",
+   "t_ms": 4070.6,
+   "step": "run_tests_after_patch",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 29,
+   "ts": "2026-12-04T14:16:52.575+00:00",
+   "t_ms": 4696.1,
+   "step": "run_tests_after_patch",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.6254,
+    "summary": {
+     "reproduction": "passed",
+     "regression": "passed"
+    }
+   }
+  },
+  {
+   "seq": 30,
+   "ts": "2026-12-04T14:16:52.576+00:00",
+   "t_ms": 4696.8,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "awaiting_review",
+    "detail": "all allow-listed tests passed in the sandbox"
+   }
+  },
+  {
+   "seq": 31,
+   "ts": "2026-12-04T14:16:52.576+00:00",
+   "t_ms": 4697.5,
+   "step": "workflow",
+   "kind": "run_finished",
+   "data": {
+    "outcome": "patch_ready_for_review",
+    "status": "awaiting_review",
+    "total_s": 4.698
+   }
+  }
+ ],
+ "recorded_from": {
+  "experiment_id": "exp-20261204T141544Z",
+  "config": "baseline",
+  "hidden_validation": "passed",
+  "evaluation_category": "passed_hidden_validation"
+ }
+}

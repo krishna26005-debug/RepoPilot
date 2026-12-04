@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "case_id": "TB-004",
+  "repository": "taskboard",
+  "title": "Filtering the task list by status returns the wrong tasks",
+  "body": "`GET /tasks?status=done` returns every task that is *not* done. Without a filter the list\nis correct. We expected only tasks whose status equals the filter value.\n",
+  "reproduction_steps": [
+    "Add tasks with statuses todo, doing, done",
+    "list_tasks(store, {'status': 'done'})",
+    "Observe todo/doing tasks returned"
+  ],
+  "expected_behavior": "Only tasks matching the status filter are returned.",
+  "has_reproduction_test": true
+}

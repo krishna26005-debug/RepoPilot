@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "case_id": "IK-003",
+  "repository": "invoicekit",
+  "title": "LineItem accepts negative unit prices",
+  "body": "`LineItem(\"X1\", \"Adjustment\", \"-5.00\", 1)` is accepted and produces invoices with negative\ntotals. Negative prices must be rejected with a ValueError (refunds go through a separate\ncredit-note flow). Zero-priced items (free samples) must still be allowed.\n",
+  "reproduction_steps": [
+    "LineItem('X1', 'Adjustment', '-5.00', 1)",
+    "Observe no error"
+  ],
+  "expected_behavior": "Negative unit_price raises ValueError; zero is allowed.",
+  "has_reproduction_test": true
+}

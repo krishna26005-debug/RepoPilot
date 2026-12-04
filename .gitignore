@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.data/
+*.egg-info/
+build/
+dist/
+.env
+.env.*
+*.sqlite3
+.streamlit/secrets.toml
+reports/screenshots/_tmp/
+
+# personal notes and raw local logs (kept locally, never published)
+private/
+# generated locally by the scripts
+reports/results/*_tables*.md
+reports/screenshots/investigate_code.png
+reports/screenshots/investigate_run.png
+reports/screenshots/methodology.png
+reports/screenshots/overview_mobile.png

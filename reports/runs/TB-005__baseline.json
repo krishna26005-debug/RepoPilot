@@ -1,0 +1,538 @@
+{
+ "schema_version": 1,
+ "run_id": "run-20261204141739-a1e68d",
+ "created_at": "2026-12-04T14:17:39.083+00:00",
+ "finished_at": "2026-12-04T14:17:39.271+00:00",
+ "execution_mode": "offline_deterministic",
+ "recorded": true,
+ "case_id": "TB-005",
+ "source": "benchmark",
+ "issue": {
+  "case_id": "TB-005",
+  "title": "Task list ordering is wrong",
+  "body": "The order of tasks in the list endpoint is wrong. It should be sorted properly. Please fix.\n",
+  "reproduction_steps": [],
+  "expected_behavior": "Ambiguous: the desired sort key and direction are not specified.",
+  "reproduction_test": null
+ },
+ "strategy": {
+  "name": "template_search",
+  "label": "Template-based search repair (deterministic, no LLM)",
+  "uses_model": false,
+  "operators": [
+   "cmp",
+   "bool",
+   "arith",
+   "const",
+   "not"
+  ],
+  "top_k_files": 3
+ },
+ "retriever": "keyword_baseline",
+ "status": "needs_clarification",
+ "status_history": [
+  {
+   "status": "created",
+   "at": "2026-12-04T14:17:39.083+00:00"
+  },
+  {
+   "status": "preparing",
+   "at": "2026-12-04T14:17:39.083+00:00",
+   "detail": ""
+  },
+  {
+   "status": "retrieving",
+   "at": "2026-12-04T14:17:39.241+00:00",
+   "detail": ""
+  },
+  {
+   "status": "planning",
+   "at": "2026-12-04T14:17:39.271+00:00",
+   "detail": ""
+  },
+  {
+   "status": "patching",
+   "at": "2026-12-04T14:17:39.271+00:00",
+   "detail": ""
+  },
+  {
+   "status": "needs_clarification",
+   "at": "2026-12-04T14:17:39.271+00:00",
+   "detail": "This strategy needs a failing reproduction test to validate a fix. Please provide a minimal failing example: the exact input, the observed output and the expected output."
+  }
+ ],
+ "outcome": "needs_clarification",
+ "outcome_detail": "This strategy needs a failing reproduction test to validate a fix. Please provide a minimal failing example: the exact input, the observed output and the expected output.",
+ "repository": {
+  "name": "taskboard",
+  "kind": "sample",
+  "base_commit": "69ecc26ae1b086f3acea217d82eedd6af94e4f59",
+  "files_total": 14,
+  "files_included": 14,
+  "files_excluded": 0,
+  "excluded_examples": []
+ },
+ "workspace": {
+  "run_id": "run-20261204141739-a1e68d",
+  "path_name": "run-20261204141739-a1e68d",
+  "base_commit": "69ecc26ae1b086f3acea217d82eedd6af94e4f59",
+  "created_at": "2026-12-04T14:17:39.241112+00:00",
+  "state": "active",
+  "isolation": "git worktree (file isolation only)"
+ },
+ "index": {
+  "files_indexed": 14,
+  "python_modules": 13,
+  "test_modules": 5,
+  "symbols": 35,
+  "classes": 5,
+  "functions": 24,
+  "methods": 6,
+  "chunks": 49,
+  "parse_errors": [],
+  "test_links": 6,
+  "skipped": 0,
+  "build_seconds": 0.0297
+ },
+ "retrieval": {
+  "retriever": "keyword_baseline",
+  "files": [
+   {
+    "path": "taskboard/handlers.py",
+    "score": 37.0,
+    "rank": 1,
+    "reasons": [
+     "37 keyword hits (task, tasks, list)"
+    ]
+   },
+   {
+    "path": "taskboard/store.py",
+    "score": 33.0,
+    "rank": 2,
+    "reasons": [
+     "33 keyword hits (task, tasks, list, sorted, sort)"
+    ]
+   },
+   {
+    "path": "taskboard/router.py",
+    "score": 19.0,
+    "rank": 3,
+    "reasons": [
+     "19 keyword hits (task, tasks, list)"
+    ]
+   },
+   {
+    "path": "taskboard/auth.py",
+    "score": 7.0,
+    "rank": 4,
+    "reasons": [
+     "7 keyword hits (key)"
+    ]
+   },
+   {
+    "path": "taskboard/models.py",
+    "score": 6.0,
+    "rank": 5,
+    "reasons": [
+     "6 keyword hits (task, list)"
+    ]
+   },
+   {
+    "path": "taskboard/__init__.py",
+    "score": 2.0,
+    "rank": 6,
+    "reasons": [
+     "2 keyword hits (task)"
+    ]
+   },
+   {
+    "path": "taskboard/pagination.py",
+    "score": 2.0,
+    "rank": 7,
+    "reasons": [
+     "2 keyword hits (list)"
+    ]
+   }
+  ],
+  "symbols": [],
+  "tests": [
+   {
+    "path": "tests/test_handlers.py",
+    "score": 19.0,
+    "rank": 1,
+    "reasons": [
+     "19 keyword hits (task, list, tasks)"
+    ]
+   },
+   {
+    "path": "tests/test_router.py",
+    "score": 7.0,
+    "rank": 2,
+    "reasons": [
+     "7 keyword hits (task, tasks)"
+    ]
+   },
+   {
+    "path": "tests/conftest.py",
+    "score": 5.0,
+    "rank": 3,
+    "reasons": [
+     "5 keyword hits (task, tasks)"
+    ]
+   },
+   {
+    "path": "tests/test_models.py",
+    "score": 5.0,
+    "rank": 4,
+    "reasons": [
+     "5 keyword hits (task)"
+    ]
+   },
+   {
+    "path": "tests/test_pagination.py",
+    "score": 3.0,
+    "rank": 5,
+    "reasons": [
+     "3 keyword hits (list, task)"
+    ]
+   }
+  ],
+  "context": [
+   {
+    "path": "taskboard/handlers.py",
+    "start_line": 1,
+    "end_line": 44,
+    "label": "whole file (truncated to budget)",
+    "text": "   1 | \"\"\"HTTP handlers for the task API.\"\"\"\n   2 | \n   3 | from .http import Response, json_error\n   4 | from .models import VALID_STATUSES, validate_task_payload\n   5 | from .pagination import PaginationError, paginate\n   6 | from .store import InMemoryTaskStore\n   7 | \n   8 | \n   9 | def get_task(store: InMemoryTaskStore, task_id: int) -> Response:\n  10 |     task = store.get(task_id)\n  11 |     if task is None:\n  12 |         return json_error(404, f\"task {task_id} not found\")\n  13 |     return Response(200, task.to_dict())\n  14 | \n  15 | \n  16 | def create_task(store: InMemoryTaskStore, body) -> Response:\n  17 |     errors = validate_task_payload(body)\n  18 |     if errors:\n  19 |         return json_error(422, \"invalid task\", errors)\n  20 |     task = store.add(body[\"title\"].strip(), body.get(\"status\", \"todo\"), body.get(\"priority\", 3))\n  21 |     return Response(201, task.to_dict())\n  22 | \n  23 | \n  24 | def list_tasks(store: InMemoryTaskStore, query: dict) -> Response:\n  25 |     status = query.get(\"status\")\n  26 |     if status is not None and status not in VALID_STATUSES:\n  27 |         return json_error(400, f\"unknown status filter: {status}\")\n  28 |     tasks = [t for t in store.all() if status is None or t.status == status]\n  29 |     try:\n  30 |         page = paginate(\n  31 |             [t.to_dict() for t in tasks],\n  32 |             int(query.get(\"page\", 1)),\n  33 |             int(query.get(\"page_size\", 20)),\n  34 |         )\n  35 |     except (PaginationError, ValueError) as exc:\n  36 |         return json_error(400, str(exc))\n  37 |     return Response(200, page)\n  38 | \n  39 | \n  40 | def delete_task(store: InMemoryTaskStore, task_id: int) -> Response:\n  41 |     if not store.delete(task_id):\n  42 |         return json_error(404, f\"task {task_id} not found\")\n  43 |     return Response(204, None)\n  44 | "
+   },
+   {
+    "path": "taskboard/store.py",
+    "start_line": 1,
+    "end_line": 27,
+    "label": "whole file (truncated to budget)",
+    "text": "   1 | \"\"\"In-memory task storage.\"\"\"\n   2 | \n   3 | from typing import Dict, List, Optional\n   4 | \n   5 | from .models import Task\n   6 | \n   7 | \n   8 | class InMemoryTaskStore:\n   9 |     def __init__(self):\n  10 |         self._tasks: Dict[int, Task] = {}\n  11 |         self._next_id = 1\n  12 | \n  13 |     def add(self, title: str, status: str = \"todo\", priority: int = 3) -> Task:\n  14 |         task = Task(self._next_id, title, status, priority)\n  15 |         self._tasks[task.id] = task\n  16 |         self._next_id += 1\n  17 |         return task\n  18 | \n  19 |     def get(self, task_id: int) -> Optional[Task]:\n  20 |         return self._tasks.get(task_id)\n  21 | \n  22 |     def all(self) -> List[Task]:\n  23 |         return [self._tasks[k] for k in sorted(self._tasks)]\n  24 | \n  25 |     def delete(self, task_id: int) -> bool:\n  26 |         return self._tasks.pop(task_id, None) is not None\n  27 | "
+   },
+   {
+    "path": "taskboard/router.py",
+    "start_line": 1,
+    "end_line": 28,
+    "label": "whole file (truncated to budget)",
+    "text": "   1 | \"\"\"Tiny regex router dispatching requests to handlers.\"\"\"\n   2 | \n   3 | import re\n   4 | \n   5 | from . import handlers\n   6 | from .http import Request, Response, json_error\n   7 | from .store import InMemoryTaskStore\n   8 | \n   9 | _TASK_ID = re.compile(r\"^/tasks/(\\d+)$\")\n  10 | \n  11 | \n  12 | def dispatch(store: InMemoryTaskStore, request: Request) -> Response:\n  13 |     if request.path == \"/tasks\":\n  14 |         if request.method == \"GET\":\n  15 |             return handlers.list_tasks(store, request.query)\n  16 |         if request.method == \"POST\":\n  17 |             return handlers.create_task(store, request.body)\n  18 |         return json_error(405, \"method not allowed\")\n  19 |     match = _TASK_ID.match(request.path)\n  20 |     if match:\n  21 |         task_id = int(match.group(1))\n  22 |         if request.method == \"GET\":\n  23 |             return handlers.get_task(store, task_id)\n  24 |         if request.method == \"DELETE\":\n  25 |             return handlers.delete_task(store, task_id)\n  26 |         return json_error(405, \"method not allowed\")\n  27 |     return json_error(404, \"route not found\")\n  28 | "
+   }
+  ],
+  "query_terms": [
+   "task",
+   "list",
+   "ordering",
+   "wrong",
+   "order",
+   "tasks",
+   "endpoint",
+   "sorted",
+   "properly",
+   "ambiguous",
+   "desired",
+   "sort",
+   "key",
+   "direction",
+   "specified"
+  ],
+  "seconds": 0.0004569000448100269,
+  "context_chars": 3920,
+  "approx_tokens": 980,
+  "approx_tokens_method": "characters/4 heuristic (no tokenizer)"
+ },
+ "plan": {
+  "generated_by": "deterministic template (no model)",
+  "steps": [
+   "No reproduction test supplied: the fix cannot be validated against a failing test.",
+   "Investigate the top-ranked files: `taskboard/handlers.py`, `taskboard/store.py`, `taskboard/router.py`.",
+   "Generate a candidate patch with: Template-based search repair (deterministic, no LLM).",
+   "Validate the patch: format, paths inside the workspace, protected files, size limits.",
+   "Apply it in the isolated worktree and run the reproduction test plus `python -m pytest -q tests` in the sandbox.",
+   "Stop for human review. Nothing is merged or pushed."
+  ],
+  "hypotheses": []
+ },
+ "reproduction": [],
+ "proposal": {
+  "status": "needs_clarification",
+  "rationale": "",
+  "question": "This strategy needs a failing reproduction test to validate a fix. Please provide a minimal failing example: the exact input, the observed output and the expected output.",
+  "metadata": {
+   "reason": "no reproduction test supplied"
+  },
+  "usage": {}
+ },
+ "patch": {
+  "attempts": []
+ },
+ "tests_after": [],
+ "review": {
+  "status": "not_requested",
+  "history": []
+ },
+ "sandbox": {
+  "runtime": "docker",
+  "image": "repopilot-sandbox:1",
+  "network": "none",
+  "user": "10001:10001",
+  "read_only_rootfs": true,
+  "tmpfs": "/tmp (128m)",
+  "memory": "512m",
+  "cpus": "1",
+  "pids_limit": 128,
+  "capabilities": "all dropped",
+  "no_new_privileges": true,
+  "host_mounts": "none",
+  "env_passed": "none",
+  "docker_socket": "not mounted"
+ },
+ "usage": {},
+ "timings": {
+  "total_s": 0.193,
+  "steps_s": {
+   "ingest": 0.055,
+   "create_workspace": 0.099,
+   "index": 0.03,
+   "retrieve": 0.001,
+   "propose_patch": 0.0
+  }
+ },
+ "limitations": [
+  "Passing the reproduction and regression tests is evidence about those tests only; it does not prove the patch is correct.",
+  "A git worktree isolates files, not execution. Tests ran in a Docker container with network disabled; container isolation is not a guarantee against every attack.",
+  "Nothing is merged or pushed. Review decisions are recorded locally only."
+ ],
+ "trace": [
+  {
+   "seq": 1,
+   "ts": "2026-12-04T14:17:39.083+00:00",
+   "t_ms": 0.1,
+   "step": "workflow",
+   "kind": "run_started",
+   "data": {
+    "run_id": "run-20261204141739-a1e68d",
+    "case_id": "TB-005",
+    "strategy": "template_search",
+    "retriever": "keyword_baseline",
+    "execution_mode": "offline_deterministic"
+   }
+  },
+  {
+   "seq": 2,
+   "ts": "2026-12-04T14:17:39.083+00:00",
+   "t_ms": 1.5,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "preparing",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 3,
+   "ts": "2026-12-04T14:17:39.083+00:00",
+   "t_ms": 1.9,
+   "step": "ingest",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 4,
+   "ts": "2026-12-04T14:17:39.142+00:00",
+   "t_ms": 56.9,
+   "step": "ingest",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0549,
+    "summary": {
+     "base_commit": "69ecc26ae1b086f3acea217d82eedd6af94e4f59",
+     "files_included": 14
+    }
+   }
+  },
+  {
+   "seq": 5,
+   "ts": "2026-12-04T14:17:39.142+00:00",
+   "t_ms": 57.4,
+   "step": "create_workspace",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 6,
+   "ts": "2026-12-04T14:17:39.241+00:00",
+   "t_ms": 156.5,
+   "step": "create_workspace",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0991,
+    "summary": {
+     "workspace": "run-20261204141739-a1e68d"
+    }
+   }
+  },
+  {
+   "seq": 7,
+   "ts": "2026-12-04T14:17:39.241+00:00",
+   "t_ms": 157.2,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "retrieving",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 8,
+   "ts": "2026-12-04T14:17:39.241+00:00",
+   "t_ms": 157.5,
+   "step": "index",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 9,
+   "ts": "2026-12-04T14:17:39.271+00:00",
+   "t_ms": 187.2,
+   "step": "index",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0297,
+    "summary": {
+     "files_indexed": 14,
+     "symbols": 35,
+     "test_links": 6
+    }
+   }
+  },
+  {
+   "seq": 10,
+   "ts": "2026-12-04T14:17:39.271+00:00",
+   "t_ms": 187.5,
+   "step": "retrieve",
+   "kind": "step_started",
+   "data": {
+    "retriever": "keyword_baseline"
+   }
+  },
+  {
+   "seq": 11,
+   "ts": "2026-12-04T14:17:39.271+00:00",
+   "t_ms": 188.4,
+   "step": "retrieve",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0007,
+    "summary": {
+     "top_files": [
+      "taskboard/handlers.py",
+      "taskboard/store.py",
+      "taskboard/router.py"
+     ],
+     "context_chars": 3920,
+     "seconds": 0.0005
+    }
+   }
+  },
+  {
+   "seq": 12,
+   "ts": "2026-12-04T14:17:39.271+00:00",
+   "t_ms": 189.4,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "planning",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 13,
+   "ts": "2026-12-04T14:17:39.271+00:00",
+   "t_ms": 189.6,
+   "step": "planning",
+   "kind": "plan",
+   "data": {
+    "generated_by": "deterministic template (no model)",
+    "steps": [
+     "No reproduction test supplied: the fix cannot be validated against a failing test.",
+     "Investigate the top-ranked files: `taskboard/handlers.py`, `taskboard/store.py`, `taskboard/router.py`.",
+     "Generate a candidate patch with: Template-based search repair (deterministic, no LLM).",
+     "Validate the patch: format, paths inside the workspace, protected files, size limits.",
+     "Apply it in the isolated worktree and run the reproduction test plus `python -m pytest -q tests` in the sandbox.",
+     "Stop for human review. Nothing is merged or pushed."
+    ],
+    "hypotheses": []
+   }
+  },
+  {
+   "seq": 14,
+   "ts": "2026-12-04T14:17:39.271+00:00",
+   "t_ms": 191.4,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "patching",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 15,
+   "ts": "2026-12-04T14:17:39.271+00:00",
+   "t_ms": 191.7,
+   "step": "propose_patch",
+   "kind": "step_started",
+   "data": {
+    "strategy": "template_search"
+   }
+  },
+  {
+   "seq": 16,
+   "ts": "2026-12-04T14:17:39.271+00:00",
+   "t_ms": 192.0,
+   "step": "propose_patch",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0,
+    "summary": {
+     "status": "needs_clarification"
+    }
+   }
+  },
+  {
+   "seq": 17,
+   "ts": "2026-12-04T14:17:39.271+00:00",
+   "t_ms": 192.5,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "needs_clarification",
+    "detail": "This strategy needs a failing reproduction test to validate a fix. Please provide a minimal failing example: the exact input, the observed output and the expected output."
+   }
+  },
+  {
+   "seq": 18,
+   "ts": "2026-12-04T14:17:39.271+00:00",
+   "t_ms": 193.1,
+   "step": "workflow",
+   "kind": "run_finished",
+   "data": {
+    "outcome": "needs_clarification",
+    "status": "needs_clarification",
+    "total_s": 0.193
+   }
+  }
+ ],
+ "recorded_from": {
+  "experiment_id": "exp-20261204T141544Z",
+  "config": "baseline",
+  "hidden_validation": null,
+  "evaluation_category": "correct_clarification"
+ }
+}

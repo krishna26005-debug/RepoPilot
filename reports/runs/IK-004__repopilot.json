@@ -1,0 +1,1387 @@
+{
+ "schema_version": 1,
+ "run_id": "run-20261204141829-cbfda2",
+ "created_at": "2026-12-04T14:18:29.071+00:00",
+ "finished_at": "2026-12-04T14:18:31.144+00:00",
+ "execution_mode": "offline_deterministic",
+ "recorded": true,
+ "case_id": "IK-004",
+ "source": "benchmark",
+ "issue": {
+  "case_id": "IK-004",
+  "title": "Invoices are flagged overdue on their due date",
+  "body": "Customers are receiving overdue reminders on the day their invoice is due. Per our terms an\ninvoice becomes overdue only after the due date. `is_overdue(date(2024, 5, 31), date(2024, 5, 31))`\nreturns True.\n",
+  "reproduction_steps": [
+   "is_overdue(date(2024, 5, 31), date(2024, 5, 31))",
+   "Observe True"
+  ],
+  "expected_behavior": "is_overdue is False on the due date and True from the following day.",
+  "reproduction_test": "from datetime import date\n\nfrom invoicekit.dates import is_overdue\n\n\ndef test_not_overdue_on_due_date():\n    assert is_overdue(date(2024, 5, 31), date(2024, 5, 31)) is False\n"
+ },
+ "strategy": {
+  "name": "template_search",
+  "label": "Template-based search repair (deterministic, no LLM)",
+  "uses_model": false,
+  "operators": [
+   "cmp",
+   "bool",
+   "arith",
+   "const",
+   "not"
+  ],
+  "top_k_files": 3
+ },
+ "retriever": "repopilot_symbol_aware",
+ "status": "awaiting_review",
+ "status_history": [
+  {
+   "status": "created",
+   "at": "2026-12-04T14:18:29.071+00:00"
+  },
+  {
+   "status": "preparing",
+   "at": "2026-12-04T14:18:29.071+00:00",
+   "detail": ""
+  },
+  {
+   "status": "retrieving",
+   "at": "2026-12-04T14:18:29.223+00:00",
+   "detail": ""
+  },
+  {
+   "status": "planning",
+   "at": "2026-12-04T14:18:29.271+00:00",
+   "detail": ""
+  },
+  {
+   "status": "reproducing",
+   "at": "2026-12-04T14:18:29.286+00:00",
+   "detail": ""
+  },
+  {
+   "status": "patching",
+   "at": "2026-12-04T14:18:29.805+00:00",
+   "detail": ""
+  },
+  {
+   "status": "validating",
+   "at": "2026-12-04T14:18:30.461+00:00",
+   "detail": ""
+  },
+  {
+   "status": "testing",
+   "at": "2026-12-04T14:18:30.495+00:00",
+   "detail": ""
+  },
+  {
+   "status": "awaiting_review",
+   "at": "2026-12-04T14:18:31.142+00:00",
+   "detail": "all allow-listed tests passed in the sandbox"
+  }
+ ],
+ "outcome": "patch_ready_for_review",
+ "outcome_detail": "Patch applied in the isolated workspace; reproduction and regression tests passed in the sandbox. Awaiting human review.",
+ "repository": {
+  "name": "invoicekit",
+  "kind": "sample",
+  "base_commit": "271e841532cd661b606529b107a055496984ad22",
+  "files_total": 15,
+  "files_included": 15,
+  "files_excluded": 0,
+  "excluded_examples": []
+ },
+ "workspace": {
+  "run_id": "run-20261204141829-cbfda2",
+  "path_name": "run-20261204141829-cbfda2",
+  "base_commit": "271e841532cd661b606529b107a055496984ad22",
+  "created_at": "2026-12-04T14:18:29.223882+00:00",
+  "state": "active",
+  "isolation": "git worktree (file isolation only)"
+ },
+ "index": {
+  "files_indexed": 15,
+  "python_modules": 14,
+  "test_modules": 6,
+  "symbols": 43,
+  "classes": 4,
+  "functions": 36,
+  "methods": 3,
+  "chunks": 58,
+  "parse_errors": [],
+  "test_links": 8,
+  "skipped": 0,
+  "build_seconds": 0.0493
+ },
+ "retrieval": {
+  "retriever": "repopilot_symbol_aware",
+  "files": [
+   {
+    "path": "invoicekit/dates.py",
+    "score": 2.9641,
+    "rank": 1,
+    "reasons": [
+     "module-level lexical match (BM25 0.85)",
+     "imported by the reproduction test (invoicekit.dates)",
+     "contains `is_overdue` (lexical match (BM25 1.00); `is_overdue` is named in the issue)",
+     "contains `due_date` (lexical match (BM25 0.95))"
+    ]
+   },
+   {
+    "path": "invoicekit/models.py",
+    "score": 0.3423,
+    "rank": 2,
+    "reasons": [
+     "module-level lexical match (BM25 0.12)",
+     "contains `Invoice` (lexical match (BM25 0.25))",
+     "contains `Invoice.add_item` (lexical match (BM25 0.13))"
+    ]
+   },
+   {
+    "path": "invoicekit/formatting.py",
+    "score": 0.3213,
+    "rank": 3,
+    "reasons": [
+     "module-level lexical match (BM25 0.13)",
+     "contains `render_invoice` (lexical match (BM25 0.26))"
+    ]
+   },
+   {
+    "path": "invoicekit/totals.py",
+    "score": 0.2995,
+    "rank": 4,
+    "reasons": [
+     "module-level lexical match (BM25 0.13)",
+     "contains `line_total` (lexical match (BM25 0.20))",
+     "contains `invoice_total` (lexical match (BM25 0.15))"
+    ]
+   },
+   {
+    "path": "invoicekit/__init__.py",
+    "score": 0.0614,
+    "rank": 5,
+    "reasons": [
+     "module-level lexical match (BM25 0.12)"
+    ]
+   },
+   {
+    "path": "invoicekit/discounts.py",
+    "score": 0.0,
+    "rank": 6,
+    "reasons": [
+     "module-level lexical match (BM25 0.00)",
+     "contains `InvalidDiscountCode` (lexical match (BM25 0.00))",
+     "contains `bulk_discount_rate` (lexical match (BM25 0.00))"
+    ]
+   },
+   {
+    "path": "invoicekit/money.py",
+    "score": 0.0,
+    "rank": 7,
+    "reasons": [
+     "module-level lexical match (BM25 0.00)",
+     "contains `to_decimal` (lexical match (BM25 0.00))",
+     "contains `round_money` (lexical match (BM25 0.00))"
+    ]
+   },
+   {
+    "path": "invoicekit/tax.py",
+    "score": 0.0,
+    "rank": 8,
+    "reasons": [
+     "module-level lexical match (BM25 0.00)",
+     "contains `UnknownRegion` (lexical match (BM25 0.00))",
+     "contains `tax_rate` (lexical match (BM25 0.00))"
+    ]
+   }
+  ],
+  "symbols": [
+   {
+    "id": "invoicekit/dates.py::is_overdue",
+    "path": "invoicekit/dates.py",
+    "qualname": "is_overdue",
+    "kind": "function",
+    "start_line": 14,
+    "end_line": 16,
+    "score": 2.2,
+    "reasons": [
+     "lexical match (BM25 1.00)",
+     "`is_overdue` is named in the issue",
+     "called/imported by the reproduction test"
+    ]
+   },
+   {
+    "id": "invoicekit/dates.py::due_date",
+    "path": "invoicekit/dates.py",
+    "qualname": "due_date",
+    "kind": "function",
+    "start_line": 8,
+    "end_line": 11,
+    "score": 0.9514,
+    "reasons": [
+     "lexical match (BM25 0.95)"
+    ]
+   },
+   {
+    "id": "invoicekit/dates.py::days_overdue",
+    "path": "invoicekit/dates.py",
+    "qualname": "days_overdue",
+    "kind": "function",
+    "start_line": 19,
+    "end_line": 20,
+    "score": 0.9409,
+    "reasons": [
+     "lexical match (BM25 0.94)"
+    ]
+   },
+   {
+    "id": "invoicekit/formatting.py::render_invoice",
+    "path": "invoicekit/formatting.py",
+    "qualname": "render_invoice",
+    "kind": "function",
+    "start_line": 8,
+    "end_line": 17,
+    "score": 0.2557,
+    "reasons": [
+     "lexical match (BM25 0.26)"
+    ]
+   },
+   {
+    "id": "invoicekit/models.py::Invoice",
+    "path": "invoicekit/models.py",
+    "qualname": "Invoice",
+    "kind": "class",
+    "start_line": 30,
+    "end_line": 42,
+    "score": 0.2466,
+    "reasons": [
+     "lexical match (BM25 0.25)"
+    ]
+   },
+   {
+    "id": "invoicekit/totals.py::line_total",
+    "path": "invoicekit/totals.py",
+    "qualname": "line_total",
+    "kind": "function",
+    "start_line": 11,
+    "end_line": 14,
+    "score": 0.1951,
+    "reasons": [
+     "lexical match (BM25 0.20)"
+    ]
+   },
+   {
+    "id": "invoicekit/totals.py::invoice_total",
+    "path": "invoicekit/totals.py",
+    "qualname": "invoice_total",
+    "kind": "function",
+    "start_line": 21,
+    "end_line": 26,
+    "score": 0.1515,
+    "reasons": [
+     "lexical match (BM25 0.15)"
+    ]
+   },
+   {
+    "id": "invoicekit/totals.py::subtotal",
+    "path": "invoicekit/totals.py",
+    "qualname": "subtotal",
+    "kind": "function",
+    "start_line": 17,
+    "end_line": 18,
+    "score": 0.1471,
+    "reasons": [
+     "lexical match (BM25 0.15)"
+    ]
+   },
+   {
+    "id": "invoicekit/totals.py::breakdown",
+    "path": "invoicekit/totals.py",
+    "qualname": "breakdown",
+    "kind": "function",
+    "start_line": 29,
+    "end_line": 39,
+    "score": 0.1393,
+    "reasons": [
+     "lexical match (BM25 0.14)"
+    ]
+   },
+   {
+    "id": "invoicekit/models.py::Invoice.add_item",
+    "path": "invoicekit/models.py",
+    "qualname": "Invoice.add_item",
+    "kind": "method",
+    "start_line": 41,
+    "end_line": 42,
+    "score": 0.134,
+    "reasons": [
+     "lexical match (BM25 0.13)"
+    ]
+   },
+   {
+    "id": "invoicekit/models.py::Invoice.__post_init__",
+    "path": "invoicekit/models.py",
+    "qualname": "Invoice.__post_init__",
+    "kind": "method",
+    "start_line": 37,
+    "end_line": 39,
+    "score": 0.1322,
+    "reasons": [
+     "lexical match (BM25 0.13)"
+    ]
+   },
+   {
+    "id": "invoicekit/discounts.py::InvalidDiscountCode",
+    "path": "invoicekit/discounts.py",
+    "qualname": "InvalidDiscountCode",
+    "kind": "class",
+    "start_line": 12,
+    "end_line": 13,
+    "score": 0.0,
+    "reasons": [
+     "lexical match (BM25 0.00)"
+    ]
+   },
+   {
+    "id": "invoicekit/discounts.py::bulk_discount_rate",
+    "path": "invoicekit/discounts.py",
+    "qualname": "bulk_discount_rate",
+    "kind": "function",
+    "start_line": 16,
+    "end_line": 25,
+    "score": 0.0,
+    "reasons": [
+     "lexical match (BM25 0.00)"
+    ]
+   },
+   {
+    "id": "invoicekit/discounts.py::code_discount_rate",
+    "path": "invoicekit/discounts.py",
+    "qualname": "code_discount_rate",
+    "kind": "function",
+    "start_line": 28,
+    "end_line": 35,
+    "score": 0.0,
+    "reasons": [
+     "lexical match (BM25 0.00)"
+    ]
+   },
+   {
+    "id": "invoicekit/models.py::LineItem",
+    "path": "invoicekit/models.py",
+    "qualname": "LineItem",
+    "kind": "class",
+    "start_line": 13,
+    "end_line": 26,
+    "score": 0.0,
+    "reasons": [
+     "lexical match (BM25 0.00)"
+    ]
+   }
+  ],
+  "tests": [
+   {
+    "path": "tests/test_dates.py",
+    "score": 2.9641,
+    "rank": 1,
+    "reasons": [
+     "tests `invoicekit/dates.py` (import or naming link)"
+    ]
+   },
+   {
+    "path": "tests/test_formatting.py",
+    "score": 0.3423,
+    "rank": 2,
+    "reasons": [
+     "tests `invoicekit/models.py` (import or naming link)",
+     "tests `invoicekit/formatting.py`"
+    ]
+   },
+   {
+    "path": "tests/test_models.py",
+    "score": 0.3423,
+    "rank": 3,
+    "reasons": [
+     "tests `invoicekit/models.py` (import or naming link)"
+    ]
+   },
+   {
+    "path": "tests/test_totals.py",
+    "score": 0.3423,
+    "rank": 4,
+    "reasons": [
+     "tests `invoicekit/models.py` (import or naming link)"
+    ]
+   }
+  ],
+  "context": [
+   {
+    "path": "invoicekit/dates.py",
+    "start_line": 14,
+    "end_line": 16,
+    "label": "function is_overdue",
+    "text": "  14 | def is_overdue(due: date, today: date) -> bool:\n  15 |     \"\"\"An invoice is overdue only after its due date has passed.\"\"\"\n  16 |     return today >= due"
+   },
+   {
+    "path": "invoicekit/dates.py",
+    "start_line": 8,
+    "end_line": 11,
+    "label": "function due_date",
+    "text": "   8 | def due_date(issue_date: date, terms_days: int = DEFAULT_TERMS_DAYS) -> date:\n   9 |     if terms_days < 0:\n  10 |         raise ValueError(\"terms_days cannot be negative\")\n  11 |     return issue_date + timedelta(days=terms_days)"
+   },
+   {
+    "path": "invoicekit/dates.py",
+    "start_line": 19,
+    "end_line": 20,
+    "label": "function days_overdue",
+    "text": "  19 | def days_overdue(due: date, today: date) -> int:\n  20 |     return max(0, (today - due).days)"
+   },
+   {
+    "path": "invoicekit/formatting.py",
+    "start_line": 8,
+    "end_line": 17,
+    "label": "function render_invoice",
+    "text": "   8 | def render_invoice(invoice: Invoice) -> str:\n   9 |     lines = [f\"INVOICE for {invoice.customer}\", \"-\" * 40]\n  10 |     for item in invoice.items:\n  11 |         amount = format_money(line_total(item), invoice.currency)\n  12 |         lines.append(f\"{item.quantity:>4} x {item.description:<20} {amount:>12}\")\n  13 |     parts = breakdown(invoice)\n  14 |     lines.append(\"-\" * 40)\n  15 |     for label in (\"subtotal\", \"discount\", \"tax\", \"total\"):\n  16 |         lines.append(f\"{label.upper():<26} {format_money(parts[label], invoice.currency):>12}\")\n  17 |     return \"\\n\".join(lines)"
+   },
+   {
+    "path": "invoicekit/models.py",
+    "start_line": 30,
+    "end_line": 42,
+    "label": "class Invoice",
+    "text": "  30 | class Invoice:\n  31 |     customer: str\n  32 |     items: List[LineItem] = field(default_factory=list)\n  33 |     discount_code: Optional[str] = None\n  34 |     region: str = \"US\"\n  35 |     currency: str = \"USD\"\n  36 | \n  37 |     def __post_init__(self):\n  38 |         if self.region not in SUPPORTED_REGIONS:\n  39 |             raise ValueError(f\"unsupported region: {self.region}\")\n  40 | \n  41 |     def add_item(self, item: LineItem) -> None:\n  42 |         self.items.append(item)"
+   },
+   {
+    "path": "invoicekit/models.py",
+    "start_line": 41,
+    "end_line": 42,
+    "label": "method Invoice.add_item",
+    "text": "  41 |     def add_item(self, item: LineItem) -> None:\n  42 |         self.items.append(item)"
+   },
+   {
+    "path": "invoicekit/models.py",
+    "start_line": 37,
+    "end_line": 39,
+    "label": "method Invoice.__post_init__",
+    "text": "  37 |     def __post_init__(self):\n  38 |         if self.region not in SUPPORTED_REGIONS:\n  39 |             raise ValueError(f\"unsupported region: {self.region}\")"
+   },
+   {
+    "path": "invoicekit/models.py",
+    "start_line": 13,
+    "end_line": 26,
+    "label": "class LineItem",
+    "text": "  13 | class LineItem:\n  14 |     sku: str\n  15 |     description: str\n  16 |     unit_price: Decimal\n  17 |     quantity: int = 1\n  18 | \n  19 |     def __post_init__(self):\n  20 |         self.unit_price = to_decimal(self.unit_price)\n  21 |         if not self.sku:\n  22 |             raise ValueError(\"sku is required\")\n  23 |         if self.quantity < 1:\n  24 |             raise ValueError(\"quantity must be at least 1\")\n  25 |         if self.unit_price < 0:\n  26 |             raise ValueError(\"unit_price cannot be negative\")"
+   },
+   {
+    "path": "invoicekit/models.py",
+    "start_line": 19,
+    "end_line": 26,
+    "label": "method LineItem.__post_init__",
+    "text": "  19 |     def __post_init__(self):\n  20 |         self.unit_price = to_decimal(self.unit_price)\n  21 |         if not self.sku:\n  22 |             raise ValueError(\"sku is required\")\n  23 |         if self.quantity < 1:\n  24 |             raise ValueError(\"quantity must be at least 1\")\n  25 |         if self.unit_price < 0:\n  26 |             raise ValueError(\"unit_price cannot be negative\")"
+   },
+   {
+    "path": "invoicekit/dates.py",
+    "start_line": 1,
+    "end_line": 21,
+    "label": "module-level code (outside functions)",
+    "text": "\"\"\"Payment terms and due dates.\"\"\"\n\n\nDEFAULT_TERMS_DAYS = 30"
+   },
+   {
+    "path": "invoicekit/models.py",
+    "start_line": 1,
+    "end_line": 43,
+    "label": "module-level code (outside functions)",
+    "text": "\"\"\"Invoice data model.\"\"\"\n\n\n\nSUPPORTED_REGIONS = (\"US\", \"EU\", \"IN\", \"UK\")\n\n\n@dataclass\n\n\n@dataclass"
+   },
+   {
+    "path": "invoicekit/formatting.py",
+    "start_line": 1,
+    "end_line": 18,
+    "label": "module-level code (outside functions)",
+    "text": "\"\"\"Plain-text invoice rendering.\"\"\""
+   }
+  ],
+  "query_terms": [
+   "after",
+   "assert",
+   "becomes",
+   "customers",
+   "date",
+   "dates",
+   "datetime",
+   "day",
+   "def",
+   "due",
+   "false",
+   "flagged",
+   "following",
+   "import",
+   "invoice",
+   "invoicekit",
+   "invoices",
+   "is_overdue",
+   "observe",
+   "overdue",
+   "per",
+   "receiving",
+   "reminders",
+   "terms",
+   "test",
+   "test_not_overdue_on_due_date",
+   "true"
+  ],
+  "seconds": 0.002049800008535385,
+  "context_chars": 2965,
+  "approx_tokens": 741,
+  "approx_tokens_method": "characters/4 heuristic (no tokenizer)"
+ },
+ "plan": {
+  "generated_by": "deterministic template (no model)",
+  "steps": [
+   "Reproduce the issue in the sandbox with `python -m pytest -q repopilot_checks/test_repro_issue.py` (must fail first).",
+   "Investigate the top-ranked files: `invoicekit/dates.py`, `invoicekit/models.py`, `invoicekit/formatting.py`.",
+   "Generate a candidate patch with: Template-based search repair (deterministic, no LLM).",
+   "Validate the patch: format, paths inside the workspace, protected files, size limits.",
+   "Apply it in the isolated worktree and run the reproduction test plus `python -m pytest -q tests` in the sandbox.",
+   "Stop for human review. Nothing is merged or pushed."
+  ],
+  "hypotheses": [
+   {
+    "symbol": "is_overdue",
+    "path": "invoicekit/dates.py",
+    "lines": "14-16",
+    "why": "lexical match (BM25 1.00); `is_overdue` is named in the issue; called/imported by the reproduction test"
+   },
+   {
+    "symbol": "due_date",
+    "path": "invoicekit/dates.py",
+    "lines": "8-11",
+    "why": "lexical match (BM25 0.95)"
+   },
+   {
+    "symbol": "days_overdue",
+    "path": "invoicekit/dates.py",
+    "lines": "19-20",
+    "why": "lexical match (BM25 0.94)"
+   }
+  ]
+ },
+ "reproduction": [
+  {
+   "command_id": "reproduction",
+   "kind": "reproduction",
+   "phase": "before_patch",
+   "command": "python -m pytest -q repopilot_checks/test_repro_issue.py",
+   "status": "failed",
+   "exit_code": 1,
+   "started_at": "2026-12-04T14:18:29.597723+00:00",
+   "ended_at": "2026-12-04T14:18:29.747018+00:00",
+   "duration_s": 0.149,
+   "counts": {
+    "passed": 0,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0
+   },
+   "tests": [
+    {
+     "name": "test_not_overdue_on_due_date",
+     "classname": "repopilot_checks.test_repro_issue",
+     "outcome": "failed",
+     "message": "assert True is False\n +  where True = is_overdue(datetime.date(2024, 5, 31), datetime.date(2024, 5, 31))\n +    where datetime.date(2024, 5, 31) = date(2024, 5, 31)\n +    and   datetime.date(2024, 5, 31) = date(2024, 5, 31)",
+     "time": 0.0
+    }
+   ],
+   "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________________ test_not_overdue_on_due_date _________________________\n\n    def test_not_overdue_on_due_date():\n>       assert is_overdue(date(2024, 5, 31), date(2024, 5, 31)) is False\nE       assert True is False\nE        +  where True = is_overdue(datetime.date(2024, 5, 31), datetime.date(2024, 5, 31))\nE        +    where datetime.date(2024, 5, 31) = date(2024, 5, 31)\nE        +    and   datetime.date(2024, 5, 31) = date(2024, 5, 31)\n\nrepopilot_checks/test_repro_issue.py:7: AssertionError\n--------------- generated xml file: /tmp/rp-out/reproduction.xml ---------------\n1 failed in 0.01s\n",
+   "stderr": "",
+   "detail": "",
+   "environment": {
+    "runtime": "docker",
+    "image": "repopilot-sandbox:1",
+    "network": "none",
+    "user": "10001:10001",
+    "read_only_rootfs": true,
+    "tmpfs": "/tmp (128m)",
+    "memory": "512m",
+    "cpus": "1",
+    "pids_limit": 128,
+    "capabilities": "all dropped",
+    "no_new_privileges": true,
+    "host_mounts": "none",
+    "env_passed": "none",
+    "docker_socket": "not mounted",
+    "container": "repopilot-227d9f783d98",
+    "python": "3.11.18",
+    "uid": 10001
+   }
+  }
+ ],
+ "proposal": {
+  "status": "proposed",
+  "rationale": "Candidate m001 (cmp:>=->>) in `is_overdue` line 16 made the reproduction test and the existing test suite pass in the sandbox: `return today >= due` \u2192 `return today > due`. Passing these tests does not prove the change is the intended fix.",
+  "question": "",
+  "metadata": {
+   "candidates_generated": 26,
+   "candidates_evaluated": 1,
+   "functions_considered": 7,
+   "search_seconds": 0.61,
+   "attempts": [
+    {
+     "id": "m001",
+     "applied": true,
+     "passed": true,
+     "failed_at": null
+    }
+   ],
+   "chosen": {
+    "id": "m001",
+    "path": "invoicekit/dates.py",
+    "symbol": "is_overdue",
+    "line": 16,
+    "operator": "cmp:>=->>",
+    "before": "return today >= due",
+    "after": "return today > due"
+   }
+  },
+  "usage": {}
+ },
+ "patch": {
+  "attempts": [
+   {
+    "attempt": 1,
+    "diff": "diff --git a/invoicekit/dates.py b/invoicekit/dates.py\n--- a/invoicekit/dates.py\n+++ b/invoicekit/dates.py\n@@ -13,7 +13,7 @@\n \n def is_overdue(due: date, today: date) -> bool:\n     \"\"\"An invoice is overdue only after its due date has passed.\"\"\"\n-    return today >= due\n+    return today > due\n \n \n def days_overdue(due: date, today: date) -> int:\n",
+    "validation": {
+     "ok": true,
+     "errors": [],
+     "files": [
+      "invoicekit/dates.py"
+     ],
+     "added": 1,
+     "removed": 1
+    },
+    "tests": [
+     {
+      "id": "reproduction",
+      "status": "passed"
+     },
+     {
+      "id": "regression",
+      "status": "passed"
+     }
+    ]
+   }
+  ],
+  "diff": "diff --git a/invoicekit/dates.py b/invoicekit/dates.py\nindex 35f83a9..698f3f6 100644\n--- a/invoicekit/dates.py\n+++ b/invoicekit/dates.py\n@@ -13,7 +13,7 @@ def due_date(issue_date: date, terms_days: int = DEFAULT_TERMS_DAYS) -> date:\n \n def is_overdue(due: date, today: date) -> bool:\n     \"\"\"An invoice is overdue only after its due date has passed.\"\"\"\n-    return today >= due\n+    return today > due\n \n \n def days_overdue(due: date, today: date) -> int:\n",
+  "files": [
+   "invoicekit/dates.py"
+  ],
+  "added": 1,
+  "removed": 1,
+  "validation": {
+   "ok": true,
+   "errors": [],
+   "files": [
+    "invoicekit/dates.py"
+   ],
+   "added": 1,
+   "removed": 1
+  },
+  "base_commit": "271e841532cd661b606529b107a055496984ad22"
+ },
+ "tests_after": [
+  {
+   "command_id": "reproduction",
+   "kind": "reproduction",
+   "phase": "after_patch",
+   "command": "python -m pytest -q repopilot_checks/test_repro_issue.py",
+   "status": "passed",
+   "exit_code": 0,
+   "started_at": "2026-12-04T14:18:30.773269+00:00",
+   "ended_at": "2026-12-04T14:18:30.914367+00:00",
+   "duration_s": 0.141,
+   "counts": {
+    "passed": 1,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+   },
+   "tests": [
+    {
+     "name": "test_not_overdue_on_due_date",
+     "classname": "repopilot_checks.test_repro_issue",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    }
+   ],
+   "stdout": ".                                                                        [100%]\n--------------- generated xml file: /tmp/rp-out/reproduction.xml ---------------\n1 passed in 0.01s\n",
+   "stderr": "",
+   "detail": "",
+   "environment": {
+    "runtime": "docker",
+    "image": "repopilot-sandbox:1",
+    "network": "none",
+    "user": "10001:10001",
+    "read_only_rootfs": true,
+    "tmpfs": "/tmp (128m)",
+    "memory": "512m",
+    "cpus": "1",
+    "pids_limit": 128,
+    "capabilities": "all dropped",
+    "no_new_privileges": true,
+    "host_mounts": "none",
+    "env_passed": "none",
+    "docker_socket": "not mounted",
+    "container": "repopilot-9987e7dbcb1c",
+    "python": "3.11.18",
+    "uid": 10001
+   }
+  },
+  {
+   "command_id": "regression",
+   "kind": "regression",
+   "phase": "after_patch",
+   "command": "python -m pytest -q tests",
+   "status": "passed",
+   "exit_code": 0,
+   "started_at": "2026-12-04T14:18:30.914504+00:00",
+   "ended_at": "2026-12-04T14:18:31.070382+00:00",
+   "duration_s": 0.156,
+   "counts": {
+    "passed": 20,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+   },
+   "tests": [
+    {
+     "name": "test_due_date_default_terms",
+     "classname": "tests.test_dates",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_negative_terms",
+     "classname": "tests.test_dates",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_clearly_overdue",
+     "classname": "tests.test_dates",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_days_overdue_not_negative",
+     "classname": "tests.test_dates",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_small_quantity_no_bulk_discount",
+     "classname": "tests.test_discounts",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_large_quantity_bulk_discount",
+     "classname": "tests.test_discounts",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_code_case_insensitive",
+     "classname": "tests.test_discounts",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_unknown_code",
+     "classname": "tests.test_discounts",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_render_contains_total",
+     "classname": "tests.test_formatting",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_quantity_must_be_positive",
+     "classname": "tests.test_models",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_unknown_region_rejected",
+     "classname": "tests.test_models",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_add_item",
+     "classname": "tests.test_models",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_round_half_up",
+     "classname": "tests.test_money",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_to_cents",
+     "classname": "tests.test_money",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_float_rejected",
+     "classname": "tests.test_money",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_format_money_thousands",
+     "classname": "tests.test_money",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_format_negative",
+     "classname": "tests.test_money",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_line_total_simple",
+     "classname": "tests.test_totals",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_invoice_total_no_discount_us",
+     "classname": "tests.test_totals",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    },
+    {
+     "name": "test_breakdown_keys",
+     "classname": "tests.test_totals",
+     "outcome": "passed",
+     "message": "",
+     "time": 0.0
+    }
+   ],
+   "stdout": "....................                                                     [100%]\n---------------- generated xml file: /tmp/rp-out/regression.xml ----------------\n20 passed in 0.02s\n",
+   "stderr": "",
+   "detail": "",
+   "environment": {
+    "runtime": "docker",
+    "image": "repopilot-sandbox:1",
+    "network": "none",
+    "user": "10001:10001",
+    "read_only_rootfs": true,
+    "tmpfs": "/tmp (128m)",
+    "memory": "512m",
+    "cpus": "1",
+    "pids_limit": 128,
+    "capabilities": "all dropped",
+    "no_new_privileges": true,
+    "host_mounts": "none",
+    "env_passed": "none",
+    "docker_socket": "not mounted",
+    "container": "repopilot-9987e7dbcb1c",
+    "python": "3.11.18",
+    "uid": 10001
+   }
+  }
+ ],
+ "review": {
+  "status": "pending",
+  "history": []
+ },
+ "sandbox": {
+  "runtime": "docker",
+  "image": "repopilot-sandbox:1",
+  "network": "none",
+  "user": "10001:10001",
+  "read_only_rootfs": true,
+  "tmpfs": "/tmp (128m)",
+  "memory": "512m",
+  "cpus": "1",
+  "pids_limit": 128,
+  "capabilities": "all dropped",
+  "no_new_privileges": true,
+  "host_mounts": "none",
+  "env_passed": "none",
+  "docker_socket": "not mounted"
+ },
+ "usage": {},
+ "timings": {
+  "total_s": 2.07,
+  "steps_s": {
+   "ingest": 0.055,
+   "create_workspace": 0.095,
+   "index": 0.049,
+   "retrieve": 0.003,
+   "reproduce": 0.513,
+   "propose_patch": 0.655,
+   "validate_patch": 0.003,
+   "apply_patch": 0.034,
+   "run_tests_after_patch": 0.642
+  }
+ },
+ "limitations": [
+  "Passing the reproduction and regression tests is evidence about those tests only; it does not prove the patch is correct.",
+  "A git worktree isolates files, not execution. Tests ran in a Docker container with network disabled; container isolation is not a guarantee against every attack.",
+  "Nothing is merged or pushed. Review decisions are recorded locally only."
+ ],
+ "trace": [
+  {
+   "seq": 1,
+   "ts": "2026-12-04T14:18:29.071+00:00",
+   "t_ms": 0.2,
+   "step": "workflow",
+   "kind": "run_started",
+   "data": {
+    "run_id": "run-20261204141829-cbfda2",
+    "case_id": "IK-004",
+    "strategy": "template_search",
+    "retriever": "repopilot_symbol_aware",
+    "execution_mode": "offline_deterministic"
+   }
+  },
+  {
+   "seq": 2,
+   "ts": "2026-12-04T14:18:29.071+00:00",
+   "t_ms": 2.0,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "preparing",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 3,
+   "ts": "2026-12-04T14:18:29.071+00:00",
+   "t_ms": 2.2,
+   "step": "ingest",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 4,
+   "ts": "2026-12-04T14:18:29.128+00:00",
+   "t_ms": 57.0,
+   "step": "ingest",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0547,
+    "summary": {
+     "base_commit": "271e841532cd661b606529b107a055496984ad22",
+     "files_included": 15
+    }
+   }
+  },
+  {
+   "seq": 5,
+   "ts": "2026-12-04T14:18:29.128+00:00",
+   "t_ms": 57.6,
+   "step": "create_workspace",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 6,
+   "ts": "2026-12-04T14:18:29.223+00:00",
+   "t_ms": 152.8,
+   "step": "create_workspace",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0952,
+    "summary": {
+     "workspace": "run-20261204141829-cbfda2"
+    }
+   }
+  },
+  {
+   "seq": 7,
+   "ts": "2026-12-04T14:18:29.223+00:00",
+   "t_ms": 153.8,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "retrieving",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 8,
+   "ts": "2026-12-04T14:18:29.223+00:00",
+   "t_ms": 154.1,
+   "step": "index",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 9,
+   "ts": "2026-12-04T14:18:29.271+00:00",
+   "t_ms": 203.5,
+   "step": "index",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0494,
+    "summary": {
+     "files_indexed": 15,
+     "symbols": 43,
+     "test_links": 8
+    }
+   }
+  },
+  {
+   "seq": 10,
+   "ts": "2026-12-04T14:18:29.271+00:00",
+   "t_ms": 203.9,
+   "step": "retrieve",
+   "kind": "step_started",
+   "data": {
+    "retriever": "repopilot_symbol_aware"
+   }
+  },
+  {
+   "seq": 11,
+   "ts": "2026-12-04T14:18:29.271+00:00",
+   "t_ms": 207.2,
+   "step": "retrieve",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.003,
+    "summary": {
+     "top_files": [
+      "invoicekit/dates.py",
+      "invoicekit/models.py",
+      "invoicekit/formatting.py"
+     ],
+     "context_chars": 2965,
+     "seconds": 0.002
+    }
+   }
+  },
+  {
+   "seq": 12,
+   "ts": "2026-12-04T14:18:29.271+00:00",
+   "t_ms": 208.4,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "planning",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 13,
+   "ts": "2026-12-04T14:18:29.271+00:00",
+   "t_ms": 208.7,
+   "step": "planning",
+   "kind": "plan",
+   "data": {
+    "generated_by": "deterministic template (no model)",
+    "steps": [
+     "Reproduce the issue in the sandbox with `python -m pytest -q repopilot_checks/test_repro_issue.py` (must fail first).",
+     "Investigate the top-ranked files: `invoicekit/dates.py`, `invoicekit/models.py`, `invoicekit/formatting.py`.",
+     "Generate a candidate patch with: Template-based search repair (deterministic, no LLM).",
+     "Validate the patch: format, paths inside the workspace, protected files, size limits.",
+     "Apply it in the isolated worktree and run the reproduction test plus `python -m pytest -q tests` in the sandbox.",
+     "Stop for human review. Nothing is merged or pushed."
+    ],
+    "hypotheses": [
+     {
+      "symbol": "is_overdue",
+      "path": "invoicekit/dates.py",
+      "lines": "14-16",
+      "why": "lexical match (BM25 1.00); `is_overdue` is named in the issue; called/imported by the reproduction test"
+     },
+     {
+      "symbol": "due_date",
+      "path": "invoicekit/dates.py",
+      "lines": "8-11",
+      "why": "lexical match (BM25 0.95)"
+     },
+     {
+      "symbol": "days_overdue",
+      "path": "invoicekit/dates.py",
+      "lines": "19-20",
+      "why": "lexical match (BM25 0.94)"
+     }
+    ]
+   }
+  },
+  {
+   "seq": 14,
+   "ts": "2026-12-04T14:18:29.286+00:00",
+   "t_ms": 216.0,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "reproducing",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 15,
+   "ts": "2026-12-04T14:18:29.286+00:00",
+   "t_ms": 216.4,
+   "step": "reproduce",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 16,
+   "ts": "2026-12-04T14:18:29.804+00:00",
+   "t_ms": 730.0,
+   "step": "reproduce",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.5135,
+    "summary": {
+     "status": "failed",
+     "exit_code": 1
+    }
+   }
+  },
+  {
+   "seq": 17,
+   "ts": "2026-12-04T14:18:29.805+00:00",
+   "t_ms": 730.6,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "patching",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 18,
+   "ts": "2026-12-04T14:18:29.805+00:00",
+   "t_ms": 730.9,
+   "step": "propose_patch",
+   "kind": "step_started",
+   "data": {
+    "strategy": "template_search"
+   }
+  },
+  {
+   "seq": 19,
+   "ts": "2026-12-04T14:18:29.820+00:00",
+   "t_ms": 745.0,
+   "step": "patching",
+   "kind": "tool_call",
+   "data": {
+    "tool": "generate_mutation_candidates",
+    "args": {
+     "files": [
+      "invoicekit/dates.py",
+      "invoicekit/models.py",
+      "invoicekit/formatting.py"
+     ],
+     "functions": 7,
+     "limit": 80
+    },
+    "result": {
+     "candidates": 26
+    }
+   }
+  },
+  {
+   "seq": 20,
+   "ts": "2026-12-04T14:18:30.459+00:00",
+   "t_ms": 1385.0,
+   "step": "patching",
+   "kind": "tool_call",
+   "data": {
+    "tool": "sandbox_candidate_search",
+    "args": {
+     "candidates": 26,
+     "commands": [
+      "python -m pytest -q repopilot_checks/test_repro_issue.py",
+      "python -m pytest -q tests"
+     ]
+    },
+    "result": {
+     "ok": true,
+     "evaluated": 1,
+     "first_passing": "m001",
+     "duration_s": 0.61,
+     "error": ""
+    }
+   }
+  },
+  {
+   "seq": 21,
+   "ts": "2026-12-04T14:18:30.460+00:00",
+   "t_ms": 1386.1,
+   "step": "propose_patch",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.6549,
+    "summary": {
+     "status": "proposed"
+    }
+   }
+  },
+  {
+   "seq": 22,
+   "ts": "2026-12-04T14:18:30.461+00:00",
+   "t_ms": 1386.8,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "validating",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 23,
+   "ts": "2026-12-04T14:18:30.461+00:00",
+   "t_ms": 1387.0,
+   "step": "validate_patch",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 24,
+   "ts": "2026-12-04T14:18:30.465+00:00",
+   "t_ms": 1390.3,
+   "step": "validate_patch",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0033,
+    "summary": {
+     "ok": true,
+     "errors": [],
+     "files": [
+      "invoicekit/dates.py"
+     ],
+     "added": 1,
+     "removed": 1
+    }
+   }
+  },
+  {
+   "seq": 25,
+   "ts": "2026-12-04T14:18:30.465+00:00",
+   "t_ms": 1390.9,
+   "step": "apply_patch",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 26,
+   "ts": "2026-12-04T14:18:30.495+00:00",
+   "t_ms": 1424.6,
+   "step": "apply_patch",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.0336,
+    "summary": {
+     "files": [
+      "invoicekit/dates.py"
+     ]
+    }
+   }
+  },
+  {
+   "seq": 27,
+   "ts": "2026-12-04T14:18:30.495+00:00",
+   "t_ms": 1425.2,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "testing",
+    "detail": ""
+   }
+  },
+  {
+   "seq": 28,
+   "ts": "2026-12-04T14:18:30.495+00:00",
+   "t_ms": 1425.5,
+   "step": "run_tests_after_patch",
+   "kind": "step_started",
+   "data": {}
+  },
+  {
+   "seq": 29,
+   "ts": "2026-12-04T14:18:31.141+00:00",
+   "t_ms": 2067.3,
+   "step": "run_tests_after_patch",
+   "kind": "step_finished",
+   "data": {
+    "status": "ok",
+    "duration_s": 0.6418,
+    "summary": {
+     "reproduction": "passed",
+     "regression": "passed"
+    }
+   }
+  },
+  {
+   "seq": 30,
+   "ts": "2026-12-04T14:18:31.142+00:00",
+   "t_ms": 2068.2,
+   "step": "workflow",
+   "kind": "state_change",
+   "data": {
+    "status": "awaiting_review",
+    "detail": "all allow-listed tests passed in the sandbox"
+   }
+  },
+  {
+   "seq": 31,
+   "ts": "2026-12-04T14:18:31.144+00:00",
+   "t_ms": 2069.6,
+   "step": "workflow",
+   "kind": "run_finished",
+   "data": {
+    "outcome": "patch_ready_for_review",
+    "status": "awaiting_review",
+    "total_s": 2.07
+   }
+  }
+ ],
+ "recorded_from": {
+  "experiment_id": "exp-20261204T141544Z",
+  "config": "repopilot",
+  "hidden_validation": "passed",
+  "evaluation_category": "passed_hidden_validation"
+ }
+}

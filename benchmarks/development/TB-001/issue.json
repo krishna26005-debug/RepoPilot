@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "case_id": "TB-001",
+  "repository": "taskboard",
+  "title": "GET /tasks/{id} crashes for unknown ids instead of returning 404",
+  "body": "Requesting a task id that does not exist raises\n`AttributeError: 'NoneType' object has no attribute 'to_dict'` from the handler and the\nserver returns a 500. Clients expect a 404 with a JSON error body, like DELETE does.\n",
+  "reproduction_steps": [
+    "dispatch(store, Request('GET', '/tasks/999'))",
+    "Observe AttributeError"
+  ],
+  "expected_behavior": "Unknown task ids return status 404 with an error message in the body.",
+  "has_reproduction_test": true
+}

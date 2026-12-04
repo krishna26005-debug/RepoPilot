@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "case_id": "TB-004",
+  "split": "development",
+  "category": "incorrect_api_response",
+  "difficulty": "easy",
+  "expected_outcome": "patch",
+  "relevant_files": [
+    "taskboard/handlers.py"
+  ],
+  "relevant_symbols": [
+    "list_tasks"
+  ],
+  "bug_injection": [
+    {
+      "path": "taskboard/handlers.py",
+      "find": "status is None or t.status == status",
+      "replace": "status is None or t.status != status"
+    }
+  ],
+  "provenance": "Synthetic. Authored for RepoPilot on 2026-12-04 (AI-assisted, by the project author). Not a real-world issue.",
+  "limitations": "Small synthetic repository; bug injected by text replacement; authored by the same person who built the system."
+}

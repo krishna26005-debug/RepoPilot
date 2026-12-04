@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "case_id": "IK-005",
+  "repository": "invoicekit",
+  "title": "Cannot create invoices for UK customers (20% VAT)",
+  "body": "We started selling to the United Kingdom. `Invoice(\"Acme UK\", region=\"UK\")` raises\n`ValueError: unsupported region: UK`. Finance confirmed UK VAT is 20%, applied the same way\nas EU VAT. A $100.00 UK order should total $120.00.\n",
+  "reproduction_steps": [
+    "Invoice('Acme UK', [LineItem('A1', 'Widget', '100.00', 1)], region='UK')",
+    "Observe ValueError"
+  ],
+  "expected_behavior": "Region 'UK' is supported and taxed at 20%.",
+  "has_reproduction_test": true
+}
